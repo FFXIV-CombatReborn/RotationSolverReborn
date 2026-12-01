@@ -30,9 +30,15 @@ namespace RotationSolver.Commands
 
 		internal static void Disable()
 		{
+			var wasEnabled = _commandsEnabled;
 			_commandsEnabled = false;
 			started = false;
 			_targetDelayPending = false;
+			if (!wasEnabled)
+			{
+				return;
+			}
+
 			_ = Svc.Commands.RemoveHandler(Service.COMMAND);
 			_ = Svc.Commands.RemoveHandler(Service.ALTCOMMAND);
 		}
