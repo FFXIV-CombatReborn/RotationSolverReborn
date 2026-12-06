@@ -8,13 +8,13 @@ public enum TargetHostileType : byte
 	/// <summary>
 	/// All targets that are in range for any abilities (Tanks/Autoduty).
 	/// </summary>
-	[Description("All targets that are in range for any abilities (Tanks/Autoduty)")]
+	[Description("All targets in range of any action (tanks, AutoDuty)")]
 	AllTargetsCanAttack,
 
 	/// <summary>
 	/// Previously engaged targets (Non-Tanks).
 	/// </summary>
-	[Description("Previously engaged targets (Non-Tanks)")]
+	[Description("Previously engaged targets (non-tanks)")]
 	TargetsHaveTarget,
 
 	/// <summary>
@@ -32,6 +32,6 @@ public enum TargetHostileType : byte
 	/// <summary>
 	/// Solo Deep Dungeons: out of combat pull the nearest single enemy; in combat only previously engaged.
 	/// </summary>
-	[Description("Solo Deep Dungeons: if solo, out of combat pull the nearest single enemy; in combat only previously engaged.")]
+	[Description("Solo deep dungeons: out of combat, pull the nearest single enemy; in combat, only previously engaged targets.")]
 	SoloDeepDungeonSmart,
 }

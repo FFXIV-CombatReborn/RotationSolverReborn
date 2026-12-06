@@ -8,18 +8,18 @@ public enum TinctureUseType : byte
 	/// <summary>
 	/// Do not use tinctures.
 	/// </summary>
-	[Description("Do not use Gemdraughts/Tinctures/Pots")]
+	[Description("Don't use")]
 	Nowhere,
 
 	/// <summary>
 	/// Only use tinctures in high-end duties.
 	/// </summary>
-	[Description("Use Gemdraughts/Tinctures/Pots in High-End Duties")]
+	[Description("Use in high-end duties")]
 	InHighEndDuty,
 
 	/// <summary>
 	/// Use tinctures anywhere.
 	/// </summary>
-	[Description("Use Gemdraughts/Tinctures/Pots Anywhere")]
+	[Description("Use anywhere")]
 	Anywhere,
 }

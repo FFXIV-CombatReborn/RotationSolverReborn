@@ -117,7 +117,7 @@ internal sealed class FirstStartTutorialWindow : Window
 				DrawWelcome),
 
 			new("UI Customization", FontAwesomeIcon.Palette, Chapter.GettingStarted,
-				"Every RSR window takes its colours from a single accent colour. Pick one you like and set the text and element sizes; this tour updates as you go.",
+				"Every RSR window takes its colors from a single accent color. Pick one you like and set the text and element sizes; this tour updates as you go.",
 				DrawAppearance,
 				[new("Open the UI page", MainWindowTab.UI)]),
 
@@ -131,7 +131,7 @@ internal sealed class FirstStartTutorialWindow : Window
 				[new("Open the settings", MainWindowTab.Main)]),
 
 			new("Job Rotation", FontAwesomeIcon.UserShield, Chapter.Configure,
-				"Each combat job has one or more rotations to choose from. Rotations called 'Reborn' or 'Evolved' (Starting with Evercold) are the default rotations, other rotations are designed by not-me and are not tested, your mileage may vary.",
+				"Each combat job has one or more rotations to choose from. Rotations called 'Reborn' or 'Evolved' (starting with Evercold) are the default rotations. Other rotations are designed by not-me and are not tested, so your mileage may vary.",
 				DrawRotationStep,
 				[new("Open the rotation page", MainWindowTab.Rotation)]),
 
@@ -711,8 +711,8 @@ internal sealed class FirstStartTutorialWindow : Window
 
 	private static void DrawAppearance()
 	{
-		using (M3Card.Begin("tutorial_accent", "Accent colour", FontAwesomeIcon.Palette,
-			subtitle: "Every other colour in the interface is derived from this one: surfaces, buttons, highlights and the overlays."))
+		using (M3Card.Begin("tutorial_accent", "Accent color", FontAwesomeIcon.Palette,
+			subtitle: "Every other color in the interface comes from this one: surfaces, buttons, highlights and the overlays."))
 		{
 			DrawAccentPicker();
 		}
@@ -730,7 +730,7 @@ internal sealed class FirstStartTutorialWindow : Window
 		}
 
 		if (M3Widgets.Button("##tutorial_appearance_reset", "Reset to defaults", M3ButtonStyle.Text, FontAwesomeIcon.UndoAlt,
-			tooltip: "Puts the accent colour, text size and control size back to how they started."))
+			tooltip: "Puts the accent color, text size and control size back to how they started."))
 		{
 			Service.Config.UiAccentColor = M3.DefaultSeed;
 			Service.Config.UiTextScale = 1f;
@@ -738,7 +738,7 @@ internal sealed class FirstStartTutorialWindow : Window
 		}
 
 		Gap(8f);
-		DrawNote("All of these are on the UI page too: the colour, sizes and descriptions under Customize UI, and the tips under Information.");
+		DrawNote("All of these are on the UI page too: the color, sizes and descriptions under Customize UI, and the tips under Information.");
 	}
 
 	private static void DrawModes()
@@ -752,9 +752,9 @@ internal sealed class FirstStartTutorialWindow : Window
 		DrawTiles(
 		[
 			new(FontAwesomeIcon.Robot, "Auto",
-				"Auto activates the autorotation algorithm and allows RSR to set targets for you based on the next calculated action. Run /rotation Auto again to step to the next targeting rule.", s.Primary),
+				"RSR runs the rotation and picks targets for you, based on the action it will use next. Run /rotation Auto again to step to the next targeting rule.", s.Primary),
 			new(FontAwesomeIcon.HandPointer, "Manual",
-				"Manual activates the autorotation algorithm but does not allow RSR to set targets and locks the hostile target list to only the selected target. Party healing is still possible on Manual mode as RSR uses soft targeting for that.", s.Tertiary),
+				"RSR runs the rotation but doesn't change your target, and only attacks the enemy you have selected. It still heals the party in Manual, because it uses soft targeting for heals.", s.Tertiary),
 			new(FontAwesomeIcon.Crosshairs, "Target Only",
 				"RSR chooses targets as in Auto but never uses an action. You press every button yourself.", s.Secondary),
 			new(FontAwesomeIcon.PowerOff, "Off",
@@ -762,7 +762,7 @@ internal sealed class FirstStartTutorialWindow : Window
 		], 170f);
 
 		Gap(12f);
-		using (M3Card.Begin("tutorial_modes_switching", "Different ways to control RSR autorotation states", FontAwesomeIcon.ToggleOn))
+		using (M3Card.Begin("tutorial_modes_switching", "Ways to switch RSR's state", FontAwesomeIcon.ToggleOn))
 		{
 			DrawBullets(
 				"From chat or a macro: /rotation Auto, /rotation Manual, /rotation TargetOnly and /rotation Off. /rsr works anywhere /rotation does.",
@@ -1074,7 +1074,7 @@ internal sealed class FirstStartTutorialWindow : Window
 				Service.Config.TeachingMode);
 		}
 
-		DrawNote("Sizes, colours and locks for all of these are on the UI page, along with the server info bar entry and toast notifications.");
+		DrawNote("Sizes, colors and locks for all of these are on the UI page, along with the server info bar entry and toast notifications.");
 	}
 
 	private static void DrawListsStep()

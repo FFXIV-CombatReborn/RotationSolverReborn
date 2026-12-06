@@ -26,13 +26,13 @@ public enum RaiseType : byte
 	/// <summary>
 	/// Raise All In Duty.
 	/// </summary>
-	[Description("Raise All In Duty.")]
+	[Description("Raise everyone in the duty.")]
 	All,
 
 	/// <summary>
 	/// Raise all.
 	/// </summary>
-	[Description("Raise All.")]
+	[Description("Raise everyone.")]
 	AllOutOfDuty,
 
 	/// <summary>

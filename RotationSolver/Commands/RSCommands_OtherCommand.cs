@@ -197,7 +197,7 @@ public static partial class RSCommands
 			return;
 		}
 
-		Svc.Chat.PrintError("Failed to find the config in this rotation, please check it.");
+		Svc.Chat.PrintError("Couldn't find that setting in this rotation. Check the name.");
 	}
 
 	private static bool TryConvertValue(Type type, string? command, out object? convertedValue)
@@ -330,7 +330,7 @@ public static partial class RSCommands
 				Service.Config.TargetingTypes.Clear();
 				if (DataCenter.IsActivated())
 				{
-					Svc.Chat.Print("Removed all TargetingTypes and reset to default list.");
+					Svc.Chat.Print("Removed all TargetingTypes and restored the default list.");
 				}
 				else
 				{

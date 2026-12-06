@@ -8,91 +8,91 @@ public enum SpecialCommandType : byte
 	/// <summary>
 	/// To end this special duration before the set time.
 	/// </summary>
-	[Description("To end this special duration before the set time.")]
+	[Description("End the special state before its time runs out.")]
 	EndSpecial,
 
 	/// <summary>
 	/// Open a window to use AoE heal.
 	/// </summary>
-	[Description("Open a window to use AoE heal.")]
+	[Description("Start a timed window for AoE heals.")]
 	HealArea,
 
 	/// <summary>
 	/// Open a window to use single heal.
 	/// </summary>
-	[Description("Open a window to use single heal.")]
+	[Description("Start a timed window for single-target heals.")]
 	HealSingle,
 
 	/// <summary>
 	/// Open a window to use AoE defense.
 	/// </summary>
-	[Description("Open a window to use AoE defense.")]
+	[Description("Start a timed window for AoE mitigation.")]
 	DefenseArea,
 
 	/// <summary>
 	/// Open a window to use single defense.
 	/// </summary>
-	[Description("Open a window to use single defense.")]
+	[Description("Start a timed window for single-target mitigation.")]
 	DefenseSingle,
 
 	/// <summary>
 	/// Open a window to use Esuna, tank stance actions or True North.
 	/// </summary>
-	[Description("Open a window to use Esuna, tank stance actions or True North.")]
+	[Description("Start a timed window for Esuna, tank stance or True North.")]
 	DispelStancePositional,
 
 	/// <summary>
 	/// Open a window to use Raise or Shirk.
 	/// </summary>
-	[Description("Open a window to use Raise or Shirk.")]
+	[Description("Start a timed window for Raise or Shirk.")]
 	RaiseShirk,
 
 	/// <summary>
 	/// Open a window to move forward.
 	/// </summary>
-	[Description("Open a window to move forward.")]
+	[Description("Start a timed window for moving forward.")]
 	MoveForward,
 
 	/// <summary>
 	/// Open a window to move back.
 	/// </summary>
-	[Description("Open a window to move back.")]
+	[Description("Start a timed window for moving back.")]
 	MoveBack,
 
 	/// <summary>
 	/// Open a window to use knockback immunity actions.
 	/// </summary>
-	[Description("Open a window to use knockback immunity actions.")]
+	[Description("Start a timed window for anti-knockback actions.")]
 	AntiKnockback,
 
 	/// <summary>
 	/// Open a window to burst.
 	/// </summary>
-	[Description("Open a window to burst.")]
+	[Description("Start a timed window for burst.")]
 	Burst,
 
 	/// <summary>
 	/// Open a window to speed up.
 	/// </summary>
-	[Description("Open a window to speed up.")]
+	[Description("Start a timed window for speed buffs.")]
 	Speed,
 
 	/// <summary>
 	/// Open a window to use limit break.
 	/// </summary>
-	[Description("Open a window to use limit break.")]
+	[Description("Start a timed window for limit break.")]
 	LimitBreak,
 
 	/// <summary>
 	/// Open a window to do not use the casting action.
 	/// </summary>
-	[Description("Open a window to do not use the casting action.")]
+	[Description("Start a timed window in which RSR doesn't cast.")]
 	NoCasting,
 
 	/// <summary>
 	/// Intercepting action.
 	/// </summary>
-	[Description("Indicator for when RSR is intercepting action.")]
+	[Description("Shown while RSR is intercepting an action.")]
 	Intercepting,
 }
 
@@ -104,44 +104,44 @@ public enum StateCommandType : byte
 	/// <summary>
 	/// Stop the addon. Always remember to turn it off when it is not in use!
 	/// </summary>
-	[Description("Stop the addon. Always remember to turn it off when it is not in use!")]
+	[Description("Turn RSR off. Turn it off whenever you're not using it.")]
 	Off,
 
 	/// <summary>
 	/// Start the addon in Auto mode. When out of combat or when combat starts, switches the target according to the set condition.
 	/// </summary>
-	[Description("Start the addon in Auto mode. When out of combat or when combat starts, switches the target according to the set condition. " +
-		"\r\n Optionally: You can add the target type to the end of the command you want RSR to do. For example: /rotation Auto Big")]
+	[Description("Turn on Auto mode. Out of combat and when combat starts, RSR switches targets according to your targeting rules." +
+		"\r\nYou can add a targeting type to the end of the command, for example /rotation Auto Big.")]
 	Auto,
 
 	/// <summary>
 	/// Start the addon in Target-Only mode. RSR will auto-select targets per normal logic but will not perform any actions.
 	/// </summary>
-	[Description("Start in Target-Only mode. RSR will auto-select targets per normal logic but will not perform any actions.")]
+	[Description("Turn on Target Only mode. RSR picks targets as usual but doesn't use any actions.")]
 	TargetOnly,
 
 	/// <summary>
 	/// Start the addon in Manual mode. You need to choose the target manually. This will bypass any engage settings that you have set up and will start attacking immediately once something is targeted.
 	/// </summary>
-	[Description("Start the addon in Manual mode. You need to choose the target manually. This will bypass any engage settings that you have set up and will start attacking immediately once something is targeted.")]
+	[Description("Turn on Manual mode. You choose the target yourself. RSR ignores your engage settings and attacks as soon as something is targeted.")]
 	Manual,
 
 	/// <summary>
 	/// 
 	/// </summary>
-	[Description("This mode is managed by the Autoduty plugin")]
+	[Description("This mode is managed by the AutoDuty plugin.")]
 	AutoDuty,
 
 	/// <summary>
 	/// 
 	/// </summary>
-	[Description("This mode is managed by the Henchman plugin, or any other plugin that requires RSR just do rotation and not targetting.")]
+	[Description("This mode is managed by Henchman, or any other plugin that needs RSR to run the rotation without targeting.")]
 	Henched,
 
 	/// <summary>
 	/// 
 	/// </summary>
-	[Description("Optional mode for PvP specific activities.")]
+	[Description("Optional mode for PvP-specific activities.")]
 	PvP,
 }
 
@@ -209,7 +209,7 @@ public enum OtherCommandType : byte
 	/// <summary>
 	/// Cycles between states following the /rotation Cycle behavior setting in Basic > Commands.
 	/// </summary>
-	[Description("Cycles between states following the /rotation Cycle behavior setting in Basic > Commands.")]
+	[Description("Cycle between states, following the /rotation Cycle behavior setting in Basic > Commands.")]
 	Cycle,
 
 	/// <summary>

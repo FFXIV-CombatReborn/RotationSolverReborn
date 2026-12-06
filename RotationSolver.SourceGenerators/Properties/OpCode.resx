@@ -63,912 +63,917 @@
 ///Aoe Effect 32
 /// &lt;/summary&gt;
 [Description("Aoe Effect 32")]
-AoeEffect32 = 221,
-/// &lt;summary&gt;
-///Actor Cast
-/// &lt;/summary&gt;
-[Description("Actor Cast")]
-ActorCast = 352,
-/// &lt;summary&gt;
-///Actor Control
-/// &lt;/summary&gt;
-[Description("Actor Control")]
-ActorControl = 735,
-/// &lt;summary&gt;
-///Airship Status List
-/// &lt;/summary&gt;
-[Description("Airship Status List")]
-AirshipStatusList = 758,
-/// &lt;summary&gt;
-///Aoe Effect 16
-/// &lt;/summary&gt;
-[Description("Aoe Effect 16")]
-AoeEffect16 = 281,
-/// &lt;summary&gt;
-///Actor Gauge
-/// &lt;/summary&gt;
-[Description("Actor Gauge")]
-ActorGauge = 803,
+AoeEffect32 = 105,
 /// &lt;summary&gt;
 ///Actor Control Target
 /// &lt;/summary&gt;
 [Description("Actor Control Target")]
-ActorControlTarget = 256,
-/// &lt;summary&gt;
-///Airship Exploration Result
-/// &lt;/summary&gt;
-[Description("Airship Exploration Result")]
-AirshipExplorationResult = 211,
-/// &lt;summary&gt;
-///Aoe Effect 24
-/// &lt;/summary&gt;
-[Description("Aoe Effect 24")]
-AoeEffect24 = 924,
-/// &lt;summary&gt;
-///Actor Move
-/// &lt;/summary&gt;
-[Description("Actor Move")]
-ActorMove = 174,
-/// &lt;summary&gt;
-///Actor Control Self
-/// &lt;/summary&gt;
-[Description("Actor Control Self")]
-ActorControlSelf = 169,
+ActorControlTarget = 639,
 /// &lt;summary&gt;
 ///Airship Timers
 /// &lt;/summary&gt;
 [Description("Airship Timers")]
-AirshipTimers = 335,
+AirshipTimers = 645,
 /// &lt;summary&gt;
-///Aoe Effect 8
+///Airship Status List
 /// &lt;/summary&gt;
-[Description("Aoe Effect 8")]
-AoeEffect8 = 563,
+[Description("Airship Status List")]
+AirshipStatusList = 651,
+/// &lt;summary&gt;
+///Aoe Effect 16
+/// &lt;/summary&gt;
+[Description("Aoe Effect 16")]
+AoeEffect16 = 700,
 /// &lt;summary&gt;
 ///Airship Status
 /// &lt;/summary&gt;
 [Description("Airship Status")]
-AirshipStatus = 490,
+AirshipStatus = 783,
+/// &lt;summary&gt;
+///Actor Cast
+/// &lt;/summary&gt;
+[Description("Actor Cast")]
+ActorCast = 804,
+/// &lt;summary&gt;
+///Airship Exploration Result
+/// &lt;/summary&gt;
+[Description("Airship Exploration Result")]
+AirshipExplorationResult = 825,
+/// &lt;summary&gt;
+///Actor Control Self
+/// &lt;/summary&gt;
+[Description("Actor Control Self")]
+ActorControlSelf = 846,
+/// &lt;summary&gt;
+///Aoe Effect 8
+/// &lt;/summary&gt;
+[Description("Aoe Effect 8")]
+AoeEffect8 = 872,
+/// &lt;summary&gt;
+///Actor Gauge
+/// &lt;/summary&gt;
+[Description("Actor Gauge")]
+ActorGauge = 922,
+/// &lt;summary&gt;
+///Actor Control
+/// &lt;/summary&gt;
+[Description("Actor Control")]
+ActorControl = 373,
+/// &lt;summary&gt;
+///Aoe Effect 24
+/// &lt;/summary&gt;
+[Description("Aoe Effect 24")]
+AoeEffect24 = 120,
 /// &lt;summary&gt;
 ///Actor Set Pos
 /// &lt;/summary&gt;
 [Description("Actor Set Pos")]
-ActorSetPos = 934,
+ActorSetPos = 939,
+/// &lt;summary&gt;
+///Actor Move
+/// &lt;/summary&gt;
+[Description("Actor Move")]
+ActorMove = 962,
+/// &lt;summary&gt;
+///Battle Talk 8
+/// &lt;/summary&gt;
+[Description("Battle Talk 8")]
+BattleTalk8 = 916,
+/// &lt;summary&gt;
+///Battle Talk 4
+/// &lt;/summary&gt;
+[Description("Battle Talk 4")]
+BattleTalk4 = 286,
+/// &lt;summary&gt;
+///Black List
+/// &lt;/summary&gt;
+[Description("Black List")]
+BlackList = 603,
 /// &lt;summary&gt;
 ///Balloon Talk 4
 /// &lt;/summary&gt;
 [Description("Balloon Talk 4")]
 BalloonTalk4 = 793,
 /// &lt;summary&gt;
-///Balloon Talk 2
+///Boss Spawn
 /// &lt;/summary&gt;
-[Description("Balloon Talk 2")]
-BalloonTalk2 = 107,
-/// &lt;summary&gt;
-///Battle Talk 8
-/// &lt;/summary&gt;
-[Description("Battle Talk 8")]
-BattleTalk8 = 560,
-/// &lt;summary&gt;
-///Black List
-/// &lt;/summary&gt;
-[Description("Black List")]
-BlackList = 142,
-/// &lt;summary&gt;
-///Battle Talk 4
-/// &lt;/summary&gt;
-[Description("Battle Talk 4")]
-BattleTalk4 = 364,
+[Description("Boss Spawn")]
+BossSpawn = 415,
 /// &lt;summary&gt;
 ///Balloon Talk 8
 /// &lt;/summary&gt;
 [Description("Balloon Talk 8")]
-BalloonTalk8 = 620,
-/// &lt;summary&gt;
-///Boss Spawn
-/// &lt;/summary&gt;
-[Description("Boss Spawn")]
-BossSpawn = 765,
+BalloonTalk8 = 377,
 /// &lt;summary&gt;
 ///Battle Talk 2
 /// &lt;/summary&gt;
 [Description("Battle Talk 2")]
-BattleTalk2 = 236,
+BattleTalk2 = 847,
 /// &lt;summary&gt;
-///CFNotify
+///Balloon Talk 2
 /// &lt;/summary&gt;
-[Description("CFNotify")]
-CFNotify = 959,
-/// &lt;summary&gt;
-///CFPreferred Role
-/// &lt;/summary&gt;
-[Description("CFPreferred Role")]
-CFPreferredRole = 818,
-/// &lt;summary&gt;
-///CEDirector
-/// &lt;/summary&gt;
-[Description("CEDirector")]
-CEDirector = 622,
-/// &lt;summary&gt;
-///Container Info
-/// &lt;/summary&gt;
-[Description("Container Info")]
-ContainerInfo = 408,
-/// &lt;summary&gt;
-///Crafting Log
-/// &lt;/summary&gt;
-[Description("Crafting Log")]
-CraftingLog = 419,
+[Description("Balloon Talk 2")]
+BalloonTalk2 = 153,
 /// &lt;summary&gt;
 ///CFRegistered
 /// &lt;/summary&gt;
 [Description("CFRegistered")]
-CFRegistered = 752,
-/// &lt;summary&gt;
-///Countdown Cancel
-/// &lt;/summary&gt;
-[Description("Countdown Cancel")]
-CountdownCancel = 137,
-/// &lt;summary&gt;
-///CFDuty Info
-/// &lt;/summary&gt;
-[Description("CFDuty Info")]
-CFDutyInfo = 207,
-/// &lt;summary&gt;
-///Currency Crystal Info
-/// &lt;/summary&gt;
-[Description("Currency Crystal Info")]
-CurrencyCrystalInfo = 748,
+CFRegistered = 517,
 /// &lt;summary&gt;
 ///Countdown
 /// &lt;/summary&gt;
 [Description("Countdown")]
-Countdown = 604,
+Countdown = 612,
+/// &lt;summary&gt;
+///Countdown Cancel
+/// &lt;/summary&gt;
+[Description("Countdown Cancel")]
+CountdownCancel = 981,
+/// &lt;summary&gt;
+///CFPreferred Role
+/// &lt;/summary&gt;
+[Description("CFPreferred Role")]
+CFPreferredRole = 650,
 /// &lt;summary&gt;
 ///CFCancel
 /// &lt;/summary&gt;
 [Description("CFCancel")]
-CFCancel = 103,
+CFCancel = 858,
+/// &lt;summary&gt;
+///Crafting Log
+/// &lt;/summary&gt;
+[Description("Crafting Log")]
+CraftingLog = 391,
+/// &lt;summary&gt;
+///CFDuty Info
+/// &lt;/summary&gt;
+[Description("CFDuty Info")]
+CFDutyInfo = 743,
+/// &lt;summary&gt;
+///CEDirector
+/// &lt;/summary&gt;
+[Description("CEDirector")]
+CEDirector = 772,
+/// &lt;summary&gt;
+///Currency Crystal Info
+/// &lt;/summary&gt;
+[Description("Currency Crystal Info")]
+CurrencyCrystalInfo = 380,
+/// &lt;summary&gt;
+///Container Info
+/// &lt;/summary&gt;
+[Description("Container Info")]
+ContainerInfo = 245,
+/// &lt;summary&gt;
+///CFNotify
+/// &lt;/summary&gt;
+[Description("CFNotify")]
+CFNotify = 139,
 /// &lt;summary&gt;
 ///Despawn Character
 /// &lt;/summary&gt;
 [Description("Despawn Character")]
-DespawnCharacter = 442,
+DespawnCharacter = 805,
 /// &lt;summary&gt;
 ///Desynth Result
 /// &lt;/summary&gt;
 [Description("Desynth Result")]
-DesynthResult = 165,
-/// &lt;summary&gt;
-///Environment Control 8
-/// &lt;/summary&gt;
-[Description("Environment Control 8")]
-EnvironmentControl8 = 357,
-/// &lt;summary&gt;
-///Effect Result
-/// &lt;/summary&gt;
-[Description("Effect Result")]
-EffectResult = 659,
-/// &lt;summary&gt;
-///Event Play 8
-/// &lt;/summary&gt;
-[Description("Event Play 8")]
-EventPlay8 = 561,
-/// &lt;summary&gt;
-///Effect
-/// &lt;/summary&gt;
-[Description("Effect")]
-Effect = 400,
-/// &lt;summary&gt;
-///Environment Control 12
-/// &lt;/summary&gt;
-[Description("Environment Control 12")]
-EnvironmentControl12 = 394,
-/// &lt;summary&gt;
-///Event Play 128
-/// &lt;/summary&gt;
-[Description("Event Play 128")]
-EventPlay128 = 703,
-/// &lt;summary&gt;
-///Effect Result Basic 64
-/// &lt;/summary&gt;
-[Description("Effect Result Basic 64")]
-EffectResultBasic64 = 422,
-/// &lt;summary&gt;
-///Effect Result Basic 16
-/// &lt;/summary&gt;
-[Description("Effect Result Basic 16")]
-EffectResultBasic16 = 607,
-/// &lt;summary&gt;
-///Effect Result Basic 8
-/// &lt;/summary&gt;
-[Description("Effect Result Basic 8")]
-EffectResultBasic8 = 431,
-/// &lt;summary&gt;
-///Event Play 255
-/// &lt;/summary&gt;
-[Description("Event Play 255")]
-EventPlay255 = 485,
-/// &lt;summary&gt;
-///Environment Control 4
-/// &lt;/summary&gt;
-[Description("Environment Control 4")]
-EnvironmentControl4 = 583,
-/// &lt;summary&gt;
-///Examine
-/// &lt;/summary&gt;
-[Description("Examine")]
-Examine = 649,
-/// &lt;summary&gt;
-///Effect Result Basic
-/// &lt;/summary&gt;
-[Description("Effect Result Basic")]
-EffectResultBasic = 586,
-/// &lt;summary&gt;
-///Event Play
-/// &lt;/summary&gt;
-[Description("Event Play")]
-EventPlay = 523,
-/// &lt;summary&gt;
-///Effect Result 8
-/// &lt;/summary&gt;
-[Description("Effect Result 8")]
-EffectResult8 = 713,
-/// &lt;summary&gt;
-///Event Play 16
-/// &lt;/summary&gt;
-[Description("Event Play 16")]
-EventPlay16 = 109,
-/// &lt;summary&gt;
-///Event Play 32
-/// &lt;/summary&gt;
-[Description("Event Play 32")]
-EventPlay32 = 114,
+DesynthResult = 379,
 /// &lt;summary&gt;
 ///Effect Result Basic 32
 /// &lt;/summary&gt;
 [Description("Effect Result Basic 32")]
-EffectResultBasic32 = 119,
+EffectResultBasic32 = 448,
 /// &lt;summary&gt;
-///Examine Free Company Info
+///Effect Result Basic 64
 /// &lt;/summary&gt;
-[Description("Examine Free Company Info")]
-ExamineFreeCompanyInfo = 941,
+[Description("Effect Result Basic 64")]
+EffectResultBasic64 = 453,
 /// &lt;summary&gt;
-///Environment Control
+///Event Play 255
 /// &lt;/summary&gt;
-[Description("Environment Control")]
-EnvironmentControl = 151,
-/// &lt;summary&gt;
-///Examine Search Info
-/// &lt;/summary&gt;
-[Description("Examine Search Info")]
-ExamineSearchInfo = 930,
-/// &lt;summary&gt;
-///Event Start
-/// &lt;/summary&gt;
-[Description("Event Start")]
-EventStart = 927,
-/// &lt;summary&gt;
-///Event Finish
-/// &lt;/summary&gt;
-[Description("Event Finish")]
-EventFinish = 182,
-/// &lt;summary&gt;
-///Effect Result 4
-/// &lt;/summary&gt;
-[Description("Effect Result 4")]
-EffectResult4 = 853,
-/// &lt;summary&gt;
-///Event Play 64
-/// &lt;/summary&gt;
-[Description("Event Play 64")]
-EventPlay64 = 836,
+[Description("Event Play 255")]
+EventPlay255 = 436,
 /// &lt;summary&gt;
 ///Effect Result 16
 /// &lt;/summary&gt;
 [Description("Effect Result 16")]
-EffectResult16 = 891,
+EffectResult16 = 524,
 /// &lt;summary&gt;
 ///Effect Result Basic 4
 /// &lt;/summary&gt;
 [Description("Effect Result Basic 4")]
-EffectResultBasic4 = 827,
+EffectResultBasic4 = 669,
+/// &lt;summary&gt;
+///Event Play 8
+/// &lt;/summary&gt;
+[Description("Event Play 8")]
+EventPlay8 = 558,
+/// &lt;summary&gt;
+///Effect Result
+/// &lt;/summary&gt;
+[Description("Effect Result")]
+EffectResult = 605,
+/// &lt;summary&gt;
+///Examine Search Info
+/// &lt;/summary&gt;
+[Description("Examine Search Info")]
+ExamineSearchInfo = 965,
+/// &lt;summary&gt;
+///Event Finish
+/// &lt;/summary&gt;
+[Description("Event Finish")]
+EventFinish = 740,
+/// &lt;summary&gt;
+///Environment Control 12
+/// &lt;/summary&gt;
+[Description("Environment Control 12")]
+EnvironmentControl12 = 780,
+/// &lt;summary&gt;
+///Environment Control 8
+/// &lt;/summary&gt;
+[Description("Environment Control 8")]
+EnvironmentControl8 = 955,
 /// &lt;summary&gt;
 ///Event Play 4
 /// &lt;/summary&gt;
 [Description("Event Play 4")]
-EventPlay4 = 264,
+EventPlay4 = 948,
 /// &lt;summary&gt;
-///First Attack
+///Effect
 /// &lt;/summary&gt;
-[Description("First Attack")]
-FirstAttack = 739,
+[Description("Effect")]
+Effect = 842,
 /// &lt;summary&gt;
-///Fashion Report
+///Effect Result 4
 /// &lt;/summary&gt;
-[Description("Fashion Report")]
-FashionReport = 365,
+[Description("Effect Result 4")]
+EffectResult4 = 943,
 /// &lt;summary&gt;
-///Free Company Dialog
+///Effect Result Basic 8
 /// &lt;/summary&gt;
-[Description("Free Company Dialog")]
-FreeCompanyDialog = 565,
+[Description("Effect Result Basic 8")]
+EffectResultBasic8 = 551,
+/// &lt;summary&gt;
+///Event Play 32
+/// &lt;/summary&gt;
+[Description("Event Play 32")]
+EventPlay32 = 774,
+/// &lt;summary&gt;
+///Event Play 16
+/// &lt;/summary&gt;
+[Description("Event Play 16")]
+EventPlay16 = 570,
+/// &lt;summary&gt;
+///Examine Free Company Info
+/// &lt;/summary&gt;
+[Description("Examine Free Company Info")]
+ExamineFreeCompanyInfo = 293,
+/// &lt;summary&gt;
+///Effect Result Basic
+/// &lt;/summary&gt;
+[Description("Effect Result Basic")]
+EffectResultBasic = 294,
+/// &lt;summary&gt;
+///Event Start
+/// &lt;/summary&gt;
+[Description("Event Start")]
+EventStart = 338,
+/// &lt;summary&gt;
+///Event Play 128
+/// &lt;/summary&gt;
+[Description("Event Play 128")]
+EventPlay128 = 302,
+/// &lt;summary&gt;
+///Event Play
+/// &lt;/summary&gt;
+[Description("Event Play")]
+EventPlay = 348,
+/// &lt;summary&gt;
+///Event Play 64
+/// &lt;/summary&gt;
+[Description("Event Play 64")]
+EventPlay64 = 201,
+/// &lt;summary&gt;
+///Environment Control 4
+/// &lt;/summary&gt;
+[Description("Environment Control 4")]
+EnvironmentControl4 = 187,
+/// &lt;summary&gt;
+///Effect Result 8
+/// &lt;/summary&gt;
+[Description("Effect Result 8")]
+EffectResult8 = 309,
+/// &lt;summary&gt;
+///Effect Result Basic 16
+/// &lt;/summary&gt;
+[Description("Effect Result Basic 16")]
+EffectResultBasic16 = 340,
+/// &lt;summary&gt;
+///Environment Control
+/// &lt;/summary&gt;
+[Description("Environment Control")]
+EnvironmentControl = 334,
+/// &lt;summary&gt;
+///Examine
+/// &lt;/summary&gt;
+[Description("Examine")]
+Examine = 138,
 /// &lt;summary&gt;
 ///Free Company Info
 /// &lt;/summary&gt;
 [Description("Free Company Info")]
-FreeCompanyInfo = 202,
+FreeCompanyInfo = 693,
 /// &lt;summary&gt;
 ///Fish Caught
 /// &lt;/summary&gt;
 [Description("Fish Caught")]
-FishCaught = 295,
+FishCaught = 565,
 /// &lt;summary&gt;
-///Gathering Log
+///First Attack
 /// &lt;/summary&gt;
-[Description("Gathering Log")]
-GatheringLog = 585,
+[Description("First Attack")]
+FirstAttack = 681,
+/// &lt;summary&gt;
+///Fashion Report
+/// &lt;/summary&gt;
+[Description("Fashion Report")]
+FashionReport = 513,
+/// &lt;summary&gt;
+///Free Company Dialog
+/// &lt;/summary&gt;
+[Description("Free Company Dialog")]
+FreeCompanyDialog = 892,
 /// &lt;summary&gt;
 ///GCAffiliation
 /// &lt;/summary&gt;
 [Description("GCAffiliation")]
-GCAffiliation = 909,
+GCAffiliation = 425,
+/// &lt;summary&gt;
+///Gathering Log
+/// &lt;/summary&gt;
+[Description("Gathering Log")]
+GatheringLog = 957,
 /// &lt;summary&gt;
 ///Housing Ward Info
 /// &lt;/summary&gt;
 [Description("Housing Ward Info")]
-HousingWardInfo = 624,
-/// &lt;summary&gt;
-///Island Workshop Supply Demand
-/// &lt;/summary&gt;
-[Description("Island Workshop Supply Demand")]
-IslandWorkshopSupplyDemand = 805,
+HousingWardInfo = 196,
 /// &lt;summary&gt;
 ///Inventory Transaction
 /// &lt;/summary&gt;
 [Description("Inventory Transaction")]
-InventoryTransaction = 829,
-/// &lt;summary&gt;
-///Island Workshop Granary Result
-/// &lt;/summary&gt;
-[Description("Island Workshop Granary Result")]
-IslandWorkshopGranaryResult = 682,
-/// &lt;summary&gt;
-///Inventory Action Ack
-/// &lt;/summary&gt;
-[Description("Inventory Action Ack")]
-InventoryActionAck = 705,
-/// &lt;summary&gt;
-///Inventory Transaction Finish
-/// &lt;/summary&gt;
-[Description("Inventory Transaction Finish")]
-InventoryTransactionFinish = 944,
-/// &lt;summary&gt;
-///Init Search Info
-/// &lt;/summary&gt;
-[Description("Init Search Info")]
-InitSearchInfo = 540,
+InventoryTransaction = 573,
 /// &lt;summary&gt;
 ///Island Workshop Demand Research
 /// &lt;/summary&gt;
 [Description("Island Workshop Demand Research")]
-IslandWorkshopDemandResearch = 847,
+IslandWorkshopDemandResearch = 594,
 /// &lt;summary&gt;
-///Item Market Board Summary
+///Island Workshop Granary Result
 /// &lt;/summary&gt;
-[Description("Item Market Board Summary")]
-ItemMarketBoardSummary = 636,
+[Description("Island Workshop Granary Result")]
+IslandWorkshopGranaryResult = 627,
 /// &lt;summary&gt;
-///Item Market Board Info
+///Island Workshop Supply Demand
 /// &lt;/summary&gt;
-[Description("Item Market Board Info")]
-ItemMarketBoardInfo = 762,
+[Description("Island Workshop Supply Demand")]
+IslandWorkshopSupplyDemand = 664,
+/// &lt;summary&gt;
+///Init Search Info
+/// &lt;/summary&gt;
+[Description("Init Search Info")]
+InitSearchInfo = 758,
 /// &lt;summary&gt;
 ///Item Info
 /// &lt;/summary&gt;
 [Description("Item Info")]
-ItemInfo = 986,
+ItemInfo = 752,
 /// &lt;summary&gt;
 ///Island Workshop Favors
 /// &lt;/summary&gt;
 [Description("Island Workshop Favors")]
-IslandWorkshopFavors = 316,
+IslandWorkshopFavors = 318,
 /// &lt;summary&gt;
 ///Init
 /// &lt;/summary&gt;
 [Description("Init")]
-Init = 146,
+Init = 798,
+/// &lt;summary&gt;
+///Inventory Action Ack
+/// &lt;/summary&gt;
+[Description("Inventory Action Ack")]
+InventoryActionAck = 460,
 /// &lt;summary&gt;
 ///Init Zone
 /// &lt;/summary&gt;
 [Description("Init Zone")]
-InitZone = 171,
+InitZone = 202,
 /// &lt;summary&gt;
-///Log Message
+///Item Market Board Info
 /// &lt;/summary&gt;
-[Description("Log Message")]
-LogMessage = 545,
+[Description("Item Market Board Info")]
+ItemMarketBoardInfo = 913,
+/// &lt;summary&gt;
+///Item Market Board Summary
+/// &lt;/summary&gt;
+[Description("Item Market Board Summary")]
+ItemMarketBoardSummary = 152,
+/// &lt;summary&gt;
+///Inventory Transaction Finish
+/// &lt;/summary&gt;
+[Description("Inventory Transaction Finish")]
+InventoryTransactionFinish = 147,
 /// &lt;summary&gt;
 ///Logout
 /// &lt;/summary&gt;
 [Description("Logout")]
-Logout = 199,
+Logout = 456,
 /// &lt;summary&gt;
-///Model Equip
+///Log Message
 /// &lt;/summary&gt;
-[Description("Model Equip")]
-ModelEquip = 370,
-/// &lt;summary&gt;
-///Map Update 4
-/// &lt;/summary&gt;
-[Description("Map Update 4")]
-MapUpdate4 = 297,
-/// &lt;summary&gt;
-///Market Board Purchase
-/// &lt;/summary&gt;
-[Description("Market Board Purchase")]
-MarketBoardPurchase = 263,
-/// &lt;summary&gt;
-///Map Update
-/// &lt;/summary&gt;
-[Description("Map Update")]
-MapUpdate = 825,
-/// &lt;summary&gt;
-///Map Update 16
-/// &lt;/summary&gt;
-[Description("Map Update 16")]
-MapUpdate16 = 250,
-/// &lt;summary&gt;
-///Map Update 128
-/// &lt;/summary&gt;
-[Description("Map Update 128")]
-MapUpdate128 = 828,
-/// &lt;summary&gt;
-///Map Update 32
-/// &lt;/summary&gt;
-[Description("Map Update 32")]
-MapUpdate32 = 247,
-/// &lt;summary&gt;
-///Market Board Sale
-/// &lt;/summary&gt;
-[Description("Market Board Sale")]
-MarketBoardSale = 695,
+[Description("Log Message")]
+LogMessage = 593,
 /// &lt;summary&gt;
 ///Market Board Item Listing Count
 /// &lt;/summary&gt;
 [Description("Market Board Item Listing Count")]
-MarketBoardItemListingCount = 613,
-/// &lt;summary&gt;
-///Map Update 8
-/// &lt;/summary&gt;
-[Description("Map Update 8")]
-MapUpdate8 = 328,
-/// &lt;summary&gt;
-///Market Board Search Result
-/// &lt;/summary&gt;
-[Description("Market Board Search Result")]
-MarketBoardSearchResult = 954,
+MarketBoardItemListingCount = 680,
 /// &lt;summary&gt;
 ///Map Update 64
 /// &lt;/summary&gt;
 [Description("Map Update 64")]
-MapUpdate64 = 896,
+MapUpdate64 = 766,
+/// &lt;summary&gt;
+///Model Equip
+/// &lt;/summary&gt;
+[Description("Model Equip")]
+ModelEquip = 875,
+/// &lt;summary&gt;
+///Map Update 8
+/// &lt;/summary&gt;
+[Description("Map Update 8")]
+MapUpdate8 = 925,
+/// &lt;summary&gt;
+///Map Update 16
+/// &lt;/summary&gt;
+[Description("Map Update 16")]
+MapUpdate16 = 727,
+/// &lt;summary&gt;
+///Map Update 32
+/// &lt;/summary&gt;
+[Description("Map Update 32")]
+MapUpdate32 = 616,
+/// &lt;summary&gt;
+///Market Board Purchase
+/// &lt;/summary&gt;
+[Description("Market Board Purchase")]
+MarketBoardPurchase = 363,
+/// &lt;summary&gt;
+///Market Board Sale
+/// &lt;/summary&gt;
+[Description("Market Board Sale")]
+MarketBoardSale = 997,
+/// &lt;summary&gt;
+///Map Update 4
+/// &lt;/summary&gt;
+[Description("Map Update 4")]
+MapUpdate4 = 354,
 /// &lt;summary&gt;
 ///Mini Cactpot Init
 /// &lt;/summary&gt;
 [Description("Mini Cactpot Init")]
-MiniCactpotInit = 945,
+MiniCactpotInit = 544,
 /// &lt;summary&gt;
-///Market Board Item Listing
+///Map Update 128
 /// &lt;/summary&gt;
-[Description("Market Board Item Listing")]
-MarketBoardItemListing = 181,
+[Description("Map Update 128")]
+MapUpdate128 = 547,
 /// &lt;summary&gt;
 ///Market Board Item Listing History
 /// &lt;/summary&gt;
 [Description("Market Board Item Listing History")]
-MarketBoardItemListingHistory = 491,
+MarketBoardItemListingHistory = 986,
+/// &lt;summary&gt;
+///Market Board Item Listing
+/// &lt;/summary&gt;
+[Description("Market Board Item Listing")]
+MarketBoardItemListing = 355,
+/// &lt;summary&gt;
+///Map Update
+/// &lt;/summary&gt;
+[Description("Map Update")]
+MapUpdate = 598,
+/// &lt;summary&gt;
+///Market Board Search Result
+/// &lt;/summary&gt;
+[Description("Market Board Search Result")]
+MarketBoardSearchResult = 349,
 /// &lt;summary&gt;
 ///Npc Spawn
 /// &lt;/summary&gt;
 [Description("Npc Spawn")]
-NpcSpawn = 374,
+NpcSpawn = 300,
 /// &lt;summary&gt;
 ///Npc Yell
 /// &lt;/summary&gt;
 [Description("Npc Yell")]
-NpcYell = 837,
+NpcYell = 185,
 /// &lt;summary&gt;
 ///Object Despawn
 /// &lt;/summary&gt;
 [Description("Object Despawn")]
-ObjectDespawn = 267,
+ObjectDespawn = 129,
 /// &lt;summary&gt;
 ///Object Spawn
 /// &lt;/summary&gt;
 [Description("Object Spawn")]
-ObjectSpawn = 219,
-/// &lt;summary&gt;
-///Place Field Marker
-/// &lt;/summary&gt;
-[Description("Place Field Marker")]
-PlaceFieldMarker = 233,
-/// &lt;summary&gt;
-///Player Added To Blacklist
-/// &lt;/summary&gt;
-[Description("Player Added To Blacklist")]
-PlayerAddedToBlacklist = 913,
-/// &lt;summary&gt;
-///Party Finder List
-/// &lt;/summary&gt;
-[Description("Party Finder List")]
-PartyFinderList = 537,
-/// &lt;summary&gt;
-///Player Class Info
-/// &lt;/summary&gt;
-[Description("Player Class Info")]
-PlayerClassInfo = 301,
-/// &lt;summary&gt;
-///Playtime
-/// &lt;/summary&gt;
-[Description("Playtime")]
-Playtime = 246,
-/// &lt;summary&gt;
-///Player State Flags
-/// &lt;/summary&gt;
-[Description("Player State Flags")]
-PlayerStateFlags = 122,
-/// &lt;summary&gt;
-///Party Message
-/// &lt;/summary&gt;
-[Description("Party Message")]
-PartyMessage = 325,
-/// &lt;summary&gt;
-///Player Title List
-/// &lt;/summary&gt;
-[Description("Player Title List")]
-PlayerTitleList = 159,
-/// &lt;summary&gt;
-///Player Spawn
-/// &lt;/summary&gt;
-[Description("Player Spawn")]
-PlayerSpawn = 764,
-/// &lt;summary&gt;
-///Player Retainer Info
-/// &lt;/summary&gt;
-[Description("Player Retainer Info")]
-PlayerRetainerInfo = 539,
-/// &lt;summary&gt;
-///Player Blue Mage Actions
-/// &lt;/summary&gt;
-[Description("Player Blue Mage Actions")]
-PlayerBlueMageActions = 697,
-/// &lt;summary&gt;
-///Prepare Zoning
-/// &lt;/summary&gt;
-[Description("Prepare Zoning")]
-PrepareZoning = 688,
-/// &lt;summary&gt;
-///Player Removed From Blacklist
-/// &lt;/summary&gt;
-[Description("Player Removed From Blacklist")]
-PlayerRemovedFromBlacklist = 676,
-/// &lt;summary&gt;
-///Player Setup
-/// &lt;/summary&gt;
-[Description("Player Setup")]
-PlayerSetup = 430,
+ObjectSpawn = 568,
 /// &lt;summary&gt;
 ///Player Stats
 /// &lt;/summary&gt;
 [Description("Player Stats")]
-PlayerStats = 398,
+PlayerStats = 439,
+/// &lt;summary&gt;
+///Player Class Info
+/// &lt;/summary&gt;
+[Description("Player Class Info")]
+PlayerClassInfo = 901,
+/// &lt;summary&gt;
+///Place Field Marker
+/// &lt;/summary&gt;
+[Description("Place Field Marker")]
+PlaceFieldMarker = 342,
+/// &lt;summary&gt;
+///Player Setup
+/// &lt;/summary&gt;
+[Description("Player Setup")]
+PlayerSetup = 351,
+/// &lt;summary&gt;
+///Player Removed From Blacklist
+/// &lt;/summary&gt;
+[Description("Player Removed From Blacklist")]
+PlayerRemovedFromBlacklist = 897,
+/// &lt;summary&gt;
+///Player Spawn
+/// &lt;/summary&gt;
+[Description("Player Spawn")]
+PlayerSpawn = 209,
+/// &lt;summary&gt;
+///Player Retainer Info
+/// &lt;/summary&gt;
+[Description("Player Retainer Info")]
+PlayerRetainerInfo = 739,
 /// &lt;summary&gt;
 ///Place Field Marker Preset
 /// &lt;/summary&gt;
 [Description("Place Field Marker Preset")]
-PlaceFieldMarkerPreset = 375,
+PlaceFieldMarkerPreset = 827,
+/// &lt;summary&gt;
+///Party Finder List
+/// &lt;/summary&gt;
+[Description("Party Finder List")]
+PartyFinderList = 795,
+/// &lt;summary&gt;
+///Party Finder List Count
+/// &lt;/summary&gt;
+[Description("Party Finder List Count")]
+PartyFinderListCount = 179,
+/// &lt;summary&gt;
+///Player Blue Mage Actions
+/// &lt;/summary&gt;
+[Description("Player Blue Mage Actions")]
+PlayerBlueMageActions = 548,
+/// &lt;summary&gt;
+///Player State Flags
+/// &lt;/summary&gt;
+[Description("Player State Flags")]
+PlayerStateFlags = 974,
+/// &lt;summary&gt;
+///Party Message
+/// &lt;/summary&gt;
+[Description("Party Message")]
+PartyMessage = 295,
+/// &lt;summary&gt;
+///Player Title List
+/// &lt;/summary&gt;
+[Description("Player Title List")]
+PlayerTitleList = 672,
+/// &lt;summary&gt;
+///Player Added To Blacklist
+/// &lt;/summary&gt;
+[Description("Player Added To Blacklist")]
+PlayerAddedToBlacklist = 457,
+/// &lt;summary&gt;
+///Playtime
+/// &lt;/summary&gt;
+[Description("Playtime")]
+Playtime = 353,
+/// &lt;summary&gt;
+///Prepare Zoning
+/// &lt;/summary&gt;
+[Description("Prepare Zoning")]
+PrepareZoning = 703,
 /// &lt;summary&gt;
 ///Retainer State
 /// &lt;/summary&gt;
 [Description("Retainer State")]
-RetainerState = 664,
-/// &lt;summary&gt;
-///Result Dialog
-/// &lt;/summary&gt;
-[Description("Result Dialog")]
-ResultDialog = 603,
-/// &lt;summary&gt;
-///Retainer Summary
-/// &lt;/summary&gt;
-[Description("Retainer Summary")]
-RetainerSummary = 593,
-/// &lt;summary&gt;
-///RSVData
-/// &lt;/summary&gt;
-[Description("RSVData")]
-RSVData = 594,
-/// &lt;summary&gt;
-///RSFData
-/// &lt;/summary&gt;
-[Description("RSFData")]
-RSFData = 903,
-/// &lt;summary&gt;
-///Retainer Information
-/// &lt;/summary&gt;
-[Description("Retainer Information")]
-RetainerInformation = 502,
+RetainerState = 146,
 /// &lt;summary&gt;
 ///Retainer Sale History
 /// &lt;/summary&gt;
 [Description("Retainer Sale History")]
-RetainerSaleHistory = 517,
+RetainerSaleHistory = 682,
 /// &lt;summary&gt;
-///Submarine Status List
+///Result Dialog
 /// &lt;/summary&gt;
-[Description("Submarine Status List")]
-SubmarineStatusList = 242,
+[Description("Result Dialog")]
+ResultDialog = 421,
 /// &lt;summary&gt;
-///Status Effect List Player
+///RSFData
 /// &lt;/summary&gt;
-[Description("Status Effect List Player")]
-StatusEffectListPlayer = 861,
+[Description("RSFData")]
+RSFData = 350,
 /// &lt;summary&gt;
-///Status Effect List Eureka
+///RSVData
 /// &lt;/summary&gt;
-[Description("Status Effect List Eureka")]
-StatusEffectListEureka = 452,
+[Description("RSVData")]
+RSVData = 360,
 /// &lt;summary&gt;
-///Status Effect List
+///Retainer Summary
 /// &lt;/summary&gt;
-[Description("Status Effect List")]
-StatusEffectList = 349,
+[Description("Retainer Summary")]
+RetainerSummary = 274,
+/// &lt;summary&gt;
+///Retainer Information
+/// &lt;/summary&gt;
+[Description("Retainer Information")]
+RetainerInformation = 197,
 /// &lt;summary&gt;
 ///System Log Message 2
 /// &lt;/summary&gt;
 [Description("System Log Message 2")]
-SystemLogMessage2 = 466,
-/// &lt;summary&gt;
-///Social Request Response
-/// &lt;/summary&gt;
-[Description("Social Request Response")]
-SocialRequestResponse = 908,
-/// &lt;summary&gt;
-///System Log Message
-/// &lt;/summary&gt;
-[Description("System Log Message")]
-SystemLogMessage = 478,
-/// &lt;summary&gt;
-///Status Effect List Bozja
-/// &lt;/summary&gt;
-[Description("Status Effect List Bozja")]
-StatusEffectListBozja = 164,
-/// &lt;summary&gt;
-///Social Message
-/// &lt;/summary&gt;
-[Description("Social Message")]
-SocialMessage = 488,
-/// &lt;summary&gt;
-///System Log Message 4
-/// &lt;/summary&gt;
-[Description("System Log Message 4")]
-SystemLogMessage4 = 907,
-/// &lt;summary&gt;
-///Social Message 2
-/// &lt;/summary&gt;
-[Description("Social Message 2")]
-SocialMessage2 = 831,
-/// &lt;summary&gt;
-///Submarine Timers
-/// &lt;/summary&gt;
-[Description("Submarine Timers")]
-SubmarineTimers = 608,
-/// &lt;summary&gt;
-///Server Notice
-/// &lt;/summary&gt;
-[Description("Server Notice")]
-ServerNotice = 763,
-/// &lt;summary&gt;
-///System Log Message 16
-/// &lt;/summary&gt;
-[Description("System Log Message 16")]
-SystemLogMessage16 = 303,
-/// &lt;summary&gt;
-///Submarine Exploration Result
-/// &lt;/summary&gt;
-[Description("Submarine Exploration Result")]
-SubmarineExplorationResult = 661,
-/// &lt;summary&gt;
-///Submarine Progression Status
-/// &lt;/summary&gt;
-[Description("Submarine Progression Status")]
-SubmarineProgressionStatus = 409,
-/// &lt;summary&gt;
-///Server Notice Short
-/// &lt;/summary&gt;
-[Description("Server Notice Short")]
-ServerNoticeShort = 648,
-/// &lt;summary&gt;
-///Set Online Status
-/// &lt;/summary&gt;
-[Description("Set Online Status")]
-SetOnlineStatus = 640,
-/// &lt;summary&gt;
-///Status Effect List Player Double
-/// &lt;/summary&gt;
-[Description("Status Effect List Player Double")]
-StatusEffectListPlayerDouble = 760,
-/// &lt;summary&gt;
-///Status Effect List Occult
-/// &lt;/summary&gt;
-[Description("Status Effect List Occult")]
-StatusEffectListOccult = 376,
-/// &lt;summary&gt;
-///Social List
-/// &lt;/summary&gt;
-[Description("Social List")]
-SocialList = 259,
+SystemLogMessage2 = 113,
 /// &lt;summary&gt;
 ///System Log Message 8
 /// &lt;/summary&gt;
 [Description("System Log Message 8")]
-SystemLogMessage8 = 625,
+SystemLogMessage8 = 398,
+/// &lt;summary&gt;
+///Set Online Status
+/// &lt;/summary&gt;
+[Description("Set Online Status")]
+SetOnlineStatus = 822,
+/// &lt;summary&gt;
+///Status Effect List Player Double
+/// &lt;/summary&gt;
+[Description("Status Effect List Player Double")]
+StatusEffectListPlayerDouble = 902,
 /// &lt;summary&gt;
 ///Status Effect List Double
 /// &lt;/summary&gt;
 [Description("Status Effect List Double")]
-StatusEffectListDouble = 800,
+StatusEffectListDouble = 157,
 /// &lt;summary&gt;
-///Update Hate
+///Status Effect List Eureka
 /// &lt;/summary&gt;
-[Description("Update Hate")]
-UpdateHate = 730,
+[Description("Status Effect List Eureka")]
+StatusEffectListEureka = 182,
 /// &lt;summary&gt;
-///Update Hater
+///System Log Message 16
 /// &lt;/summary&gt;
-[Description("Update Hater")]
-UpdateHater = 978,
+[Description("System Log Message 16")]
+SystemLogMessage16 = 195,
 /// &lt;summary&gt;
-///Update Duty Recast Times 5
+///Status Effect List
 /// &lt;/summary&gt;
-[Description("Update Duty Recast Times 5")]
-UpdateDutyRecastTimes5 = 947,
+[Description("Status Effect List")]
+StatusEffectList = 915,
 /// &lt;summary&gt;
-///Update Party Member Positions
+///Social Request Response
 /// &lt;/summary&gt;
-[Description("Update Party Member Positions")]
-UpdatePartyMemberPositions = 946,
+[Description("Social Request Response")]
+SocialRequestResponse = 252,
 /// &lt;summary&gt;
-///Update Inventory Slot
+///Social Message 2
 /// &lt;/summary&gt;
-[Description("Update Inventory Slot")]
-UpdateInventorySlot = 315,
+[Description("Social Message 2")]
+SocialMessage2 = 219,
 /// &lt;summary&gt;
-///Update Class Info Occult
+///Social List
 /// &lt;/summary&gt;
-[Description("Update Class Info Occult")]
-UpdateClassInfoOccult = 126,
+[Description("Social List")]
+SocialList = 617,
 /// &lt;summary&gt;
-///Update Class Info Bozja
+///Status Effect List Player
 /// &lt;/summary&gt;
-[Description("Update Class Info Bozja")]
-UpdateClassInfoBozja = 501,
+[Description("Status Effect List Player")]
+StatusEffectListPlayer = 625,
 /// &lt;summary&gt;
-///Update Class Info Eureka
+///Social Message
 /// &lt;/summary&gt;
-[Description("Update Class Info Eureka")]
-UpdateClassInfoEureka = 310,
+[Description("Social Message")]
+SocialMessage = 638,
 /// &lt;summary&gt;
-///Update Alliance Normal Member Positions
+///Submarine Status List
 /// &lt;/summary&gt;
-[Description("Update Alliance Normal Member Positions")]
-UpdateAllianceNormalMemberPositions = 702,
+[Description("Submarine Status List")]
+SubmarineStatusList = 336,
+/// &lt;summary&gt;
+///Submarine Progression Status
+/// &lt;/summary&gt;
+[Description("Submarine Progression Status")]
+SubmarineProgressionStatus = 365,
+/// &lt;summary&gt;
+///Server Notice
+/// &lt;/summary&gt;
+[Description("Server Notice")]
+ServerNotice = 705,
+/// &lt;summary&gt;
+///System Log Message 4
+/// &lt;/summary&gt;
+[Description("System Log Message 4")]
+SystemLogMessage4 = 706,
+/// &lt;summary&gt;
+///Submarine Exploration Result
+/// &lt;/summary&gt;
+[Description("Submarine Exploration Result")]
+SubmarineExplorationResult = 707,
+/// &lt;summary&gt;
+///System Log Message
+/// &lt;/summary&gt;
+[Description("System Log Message")]
+SystemLogMessage = 738,
+/// &lt;summary&gt;
+///Status Effect List Occult
+/// &lt;/summary&gt;
+[Description("Status Effect List Occult")]
+StatusEffectListOccult = 732,
+/// &lt;summary&gt;
+///Status Effect List Bozja
+/// &lt;/summary&gt;
+[Description("Status Effect List Bozja")]
+StatusEffectListBozja = 236,
+/// &lt;summary&gt;
+///Submarine Timers
+/// &lt;/summary&gt;
+[Description("Submarine Timers")]
+SubmarineTimers = 615,
+/// &lt;summary&gt;
+///Server Notice Short
+/// &lt;/summary&gt;
+[Description("Server Notice Short")]
+ServerNoticeShort = 757,
 /// &lt;summary&gt;
 ///Update Alliance Small
 /// &lt;/summary&gt;
 [Description("Update Alliance Small")]
-UpdateAllianceSmall = 253,
-/// &lt;summary&gt;
-///Update Class Info
-/// &lt;/summary&gt;
-[Description("Update Class Info")]
-UpdateClassInfo = 460,
-/// &lt;summary&gt;
-///Update Duty Recast Times
-/// &lt;/summary&gt;
-[Description("Update Duty Recast Times")]
-UpdateDutyRecastTimes = 911,
-/// &lt;summary&gt;
-///Update Recast Times
-/// &lt;/summary&gt;
-[Description("Update Recast Times")]
-UpdateRecastTimes = 269,
-/// &lt;summary&gt;
-///Update Alliance Normal
-/// &lt;/summary&gt;
-[Description("Update Alliance Normal")]
-UpdateAllianceNormal = 776,
+UpdateAllianceSmall = 285,
 /// &lt;summary&gt;
 ///Update Alliance Small Member Positions
 /// &lt;/summary&gt;
 [Description("Update Alliance Small Member Positions")]
-UpdateAllianceSmallMemberPositions = 779,
+UpdateAllianceSmallMemberPositions = 634,
+/// &lt;summary&gt;
+///Update Class Info Bozja
+/// &lt;/summary&gt;
+[Description("Update Class Info Bozja")]
+UpdateClassInfoBozja = 771,
+/// &lt;summary&gt;
+///Update Alliance Normal Member Positions
+/// &lt;/summary&gt;
+[Description("Update Alliance Normal Member Positions")]
+UpdateAllianceNormalMemberPositions = 487,
+/// &lt;summary&gt;
+///Update Class Info Eureka
+/// &lt;/summary&gt;
+[Description("Update Class Info Eureka")]
+UpdateClassInfoEureka = 534,
+/// &lt;summary&gt;
+///Update Class Info Occult
+/// &lt;/summary&gt;
+[Description("Update Class Info Occult")]
+UpdateClassInfoOccult = 763,
+/// &lt;summary&gt;
+///Update Duty Recast Times 5
+/// &lt;/summary&gt;
+[Description("Update Duty Recast Times 5")]
+UpdateDutyRecastTimes5 = 386,
+/// &lt;summary&gt;
+///Update Recast Times
+/// &lt;/summary&gt;
+[Description("Update Recast Times")]
+UpdateRecastTimes = 156,
+/// &lt;summary&gt;
+///Update Hate
+/// &lt;/summary&gt;
+[Description("Update Hate")]
+UpdateHate = 762,
+/// &lt;summary&gt;
+///Update Class Info
+/// &lt;/summary&gt;
+[Description("Update Class Info")]
+UpdateClassInfo = 488,
+/// &lt;summary&gt;
+///Update Inventory Slot
+/// &lt;/summary&gt;
+[Description("Update Inventory Slot")]
+UpdateInventorySlot = 919,
 /// &lt;summary&gt;
 ///Update Hp Mp Tp
 /// &lt;/summary&gt;
 [Description("Update Hp Mp Tp")]
-UpdateHpMpTp = 940,
+UpdateHpMpTp = 525,
 /// &lt;summary&gt;
 ///Update Search Info
 /// &lt;/summary&gt;
 [Description("Update Search Info")]
-UpdateSearchInfo = 403,
+UpdateSearchInfo = 461,
+/// &lt;summary&gt;
+///Update Party Member Positions
+/// &lt;/summary&gt;
+[Description("Update Party Member Positions")]
+UpdatePartyMemberPositions = 734,
+/// &lt;summary&gt;
+///Update Alliance Normal
+/// &lt;/summary&gt;
+[Description("Update Alliance Normal")]
+UpdateAllianceNormal = 745,
+/// &lt;summary&gt;
+///Update Hater
+/// &lt;/summary&gt;
+[Description("Update Hater")]
+UpdateHater = 288,
+/// &lt;summary&gt;
+///Update Duty Recast Times
+/// &lt;/summary&gt;
+[Description("Update Duty Recast Times")]
+UpdateDutyRecastTimes = 884,
 /// &lt;summary&gt;
 ///Weather Change
 /// &lt;/summary&gt;
 [Description("Weather Change")]
-WeatherChange = 960,
-/// &lt;summary&gt;
-///Action Request Ground Targeted
-/// &lt;/summary&gt;
-[Description("Action Request Ground Targeted")]
-ActionRequestGroundTargeted = 623,
+WeatherChange = 313,
 /// &lt;summary&gt;
 ///Action Request
 /// &lt;/summary&gt;
 [Description("Action Request")]
-ActionRequest = 882,
+ActionRequest = 500,
 /// &lt;summary&gt;
-///Chat Handler
+///Action Request Ground Targeted
 /// &lt;/summary&gt;
-[Description("Chat Handler")]
-ChatHandler = 443,
+[Description("Action Request Ground Targeted")]
+ActionRequestGroundTargeted = 607,
 /// &lt;summary&gt;
 ///Client Trigger
 /// &lt;/summary&gt;
 [Description("Client Trigger")]
-ClientTrigger = 565,
+ClientTrigger = 293,
+/// &lt;summary&gt;
+///Chat Handler
+/// &lt;/summary&gt;
+[Description("Chat Handler")]
+ChatHandler = 539,
 /// &lt;summary&gt;
 ///Client Countdown Initiate
 /// &lt;/summary&gt;
 [Description("Client Countdown Initiate")]
-ClientCountdownInitiate = 741,
+ClientCountdownInitiate = 966,
 /// &lt;summary&gt;
 ///Inventory Modify Handler
 /// &lt;/summary&gt;
 [Description("Inventory Modify Handler")]
-InventoryModifyHandler = 318,
+InventoryModifyHandler = 614,
 /// &lt;summary&gt;
 ///Logout Handler
 /// &lt;/summary&gt;
 [Description("Logout Handler")]
-LogoutHandler = 260,
-/// &lt;summary&gt;
-///Market Board Purchase Handler
-/// &lt;/summary&gt;
-[Description("Market Board Purchase Handler")]
-MarketBoardPurchaseHandler = 630,
+LogoutHandler = 554,
 /// &lt;summary&gt;
 ///Market Board Request Item Listing Info
 /// &lt;/summary&gt;
 [Description("Market Board Request Item Listing Info")]
-MarketBoardRequestItemListingInfo = 967,
+MarketBoardRequestItemListingInfo = 237,
+/// &lt;summary&gt;
+///Market Board Purchase Handler
+/// &lt;/summary&gt;
+[Description("Market Board Purchase Handler")]
+MarketBoardPurchaseHandler = 337,
 /// &lt;summary&gt;
 ///Set Search Info Handler
 /// &lt;/summary&gt;
 [Description("Set Search Info Handler")]
-SetSearchInfoHandler = 645,
+SetSearchInfoHandler = 792,
 /// &lt;summary&gt;
 ///Update Position Handler
 /// &lt;/summary&gt;
 [Description("Update Position Handler")]
-UpdatePositionHandler = 555,
+UpdatePositionHandler = 321,
 /// &lt;summary&gt;
 ///Update Position Instance
 /// &lt;/summary&gt;
 [Description("Update Position Instance")]
-UpdatePositionInstance = 938,
+UpdatePositionInstance = 466,
 /// &lt;summary&gt;
 ///Lobby Error
 /// &lt;/summary&gt;

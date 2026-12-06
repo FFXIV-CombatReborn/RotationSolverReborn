@@ -524,7 +524,7 @@ public partial class NinjaRotation
 	{
 		setting.ActionCheck = () => FumaShurikenPvEReady;
 		setting.MPOverride = () => 0;
-		setting.UnlockedByQuestID = 65748; // Chi quest
+		setting.UnlockedByQuestID = 65748; // Ten quest
 		setting.CreateConfig = () => new ActionConfig()
 		{
 			AoeCount = 1,
@@ -534,7 +534,7 @@ public partial class NinjaRotation
 	static partial void ModifyKatonPvE(ref ActionSetting setting)
 	{
 		setting.ActionCheck = () => KatonPvEReady;
-		setting.UnlockedByQuestID = 65750; // Ten quest
+		setting.UnlockedByQuestID = 65750; // Chi quest
 		setting.CreateConfig = () => new ActionConfig()
 		{
 			AoeCount = 3,

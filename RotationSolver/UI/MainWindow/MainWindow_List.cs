@@ -167,7 +167,7 @@ public partial class MainWindow
 	private static void FromClipBoardButton(string name, HashSet<uint> items)
 	{
 		const string CopyErrorMessage = "Failed to copy the values to the clipboard.";
-		const string PasteErrorMessage = "Failed to copy the values from the clipboard.";
+		const string PasteErrorMessage = "Failed to paste the values from the clipboard.";
 
 		if (ImGui.Button(UiString.ConfigWindow_Actions_Copy.GetDescription()))
 		{
@@ -306,7 +306,7 @@ public partial class MainWindow
 		if (popup)
 		{
 			ImGui.SetNextItemWidth(InputWidth * Scale);
-			_ = ImGui.InputTextWithHint("##Searching the status", "Enter status name/number", ref searching, InputTextLength);
+			_ = ImGui.InputTextWithHint("##Searching the status", "Status name or ID", ref searching, InputTextLength);
 
 			ImGui.Spacing();
 

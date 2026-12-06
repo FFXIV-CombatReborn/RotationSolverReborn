@@ -201,8 +201,8 @@ public partial class MainWindow
 
 	private static void DrawAboutSettingsCommands()
 	{
-		DrawPageIntro("These commands can be used to open or change plugin settings directly from chat or macros.");
-		DrawPageIntro("Right-clicking any action, setting or toggle pops up the macro associated with it.");
+		DrawPageIntro("Use these commands in chat or in macros to open or change settings.");
+		DrawPageIntro("Right-click any action, setting or toggle to see its command.");
 	}
 
 	private static void DisplayCommandHelp<T>(T commandType) where T : Enum
