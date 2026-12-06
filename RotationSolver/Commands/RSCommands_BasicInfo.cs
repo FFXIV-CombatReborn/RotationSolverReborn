@@ -89,7 +89,7 @@ namespace RotationSolver.Commands
 						}
 						else
 						{
-							Svc.Chat.PrintError($"{targetingTypeSet} is not in TargetingTypes list.");
+							Svc.Chat.PrintError($"{targetingTypeSet} is not in the TargetingTypes list.");
 							return;
 						}
 					}

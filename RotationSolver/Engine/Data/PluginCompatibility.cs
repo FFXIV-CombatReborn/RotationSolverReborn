@@ -111,7 +111,7 @@ internal static class PluginCompatibility
 			Name = "XIV Combo",
 			Icon = "https://raw.githubusercontent.com/MKhayle/XIVComboExpanded/master/res/icon.png",
 			Url = "https://github.com/attickdoor/XivComboPlugin",
-			Features = "May have issues with Auto rotation and targetting conflicts",
+			Features = "May conflict with autorotation and targeting",
 			Type = CompatibleType.Skill_Usage | CompatibleType.Broken
 		},
 		new()
@@ -119,7 +119,7 @@ internal static class PluginCompatibility
 			Name = "XIV Combo Expanded",
 			Icon = "https://raw.githubusercontent.com/MKhayle/XIVComboExpanded/master/res/icon.png",
 			Url = "https://github.com/daemitus/XIVComboPlugin",
-			Features = "Fork of XIV Combo, may have issues with auto rotation and targetting conflicts",
+			Features = "Fork of XIV Combo. May conflict with autorotation and targeting",
 			Type = CompatibleType.Skill_Usage | CompatibleType.Broken
 		},
 		new()
@@ -127,7 +127,7 @@ internal static class PluginCompatibility
 			Name = "XIVSlothCombo",
 			Icon = "https://raw.githubusercontent.com/Nik-Potokar/XIVSlothCombo/main/res/plugin/xivslothcombo.png",
 			Url = "https://github.com/Nik-Potokar/XIVSlothCombo",
-			Features = "Fork of XIV Combo Expanded, may have issues with auto rotation and targetting conflicts",
+			Features = "Fork of XIV Combo Expanded. May conflict with autorotation and targeting",
 			Type = CompatibleType.Skill_Usage | CompatibleType.Broken
 		},
 		new()
@@ -135,7 +135,7 @@ internal static class PluginCompatibility
 			Name = "Wrath Combo",
 			Icon = "https://s3.puni.sh/media/plugin/60/icon-2bwhkn3zf1f.png",
 			Url = "https://github.com/PunishXIV/WrathCombo",
-			Features = "Fork of XIVSlothCombo, may have issues with auto rotation and targetting conflicts",
+			Features = "Fork of XIVSlothCombo. May conflict with autorotation and targeting",
 			Type = CompatibleType.Skill_Usage | CompatibleType.Broken | CompatibleType.Crash
 		},
 		new()
@@ -143,7 +143,7 @@ internal static class PluginCompatibility
 			Name = "BossMod Reborn",
 			Icon = "https://raw.githubusercontent.com/FFXIV-CombatReborn/RebornAssets/main/IconAssets/BMR_Icon.png",
 			Url = "https://github.com/FFXIV-CombatReborn/BossmodReborn",
-			Features = "Combat Reborn fork of Bossmod, may have issues with auto rotation and targetting conflicts, though mitigations exist",
+			Features = "Combat Reborn's fork of Boss Mod. May conflict with autorotation and targeting, though mitigations exist",
 			Type = CompatibleType.Skill_Usage
 		},
 		new()
@@ -151,7 +151,7 @@ internal static class PluginCompatibility
 			Name = "BossMod",
 			Icon = "https://raw.githubusercontent.com/awgil/ffxiv_bossmod/master/Data/icon.png",
 			Url = "https://github.com/FFXIV-CombatReborn/BossmodReborn",
-			Features = "Auto rotation and targetting conflicts",
+			Features = "Autorotation and targeting conflicts",
 			Type = CompatibleType.Skill_Usage
 		},
 		new()
@@ -159,7 +159,7 @@ internal static class PluginCompatibility
 			Name = "Redirect",
 			Icon = "https://raw.githubusercontent.com/cairthenn/Redirect/main/Redirect/icon.png",
 			Url = "https://github.com/cairthenn/Redirect",
-			Features = "Skill targetting conflicts",
+			Features = "Skill targeting conflicts",
 			Type = CompatibleType.Skill_Usage
 		},
 		new()
@@ -191,7 +191,7 @@ internal static class PluginCompatibility
 			Name = "Auto PVP Series Grind",
 			Icon = "https://raw.githubusercontent.com/XeldarAlz/FFXIV-AutoPVPSeriesGrind/master/AutoPvpSeriesGrind/Images/Icon.png",
 			Url = "https://github.com/XeldarAlz/FFXIV-AutoPVPSeriesGrind",
-			Features = "AI slop plugin that bot-farms PvP matches, it used to use RSR and break installs, now the author ripped off RSR code with his chatbot and is now a AI slop RSR clone; RSR blocks autorotation in PvP while this is enabled",
+			Features = "AI slop plugin that bot-farms PvP matches, it used to use RSR and break installs, now the author ripped off RSR code with his chatbot and is now an AI slop RSR clone; RSR blocks autorotation in PvP while this is enabled",
 			Type = CompatibleType.Broken | CompatibleType.Crash
 		}
 	];

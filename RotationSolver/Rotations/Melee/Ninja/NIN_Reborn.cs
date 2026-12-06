@@ -42,7 +42,22 @@ public sealed class NIN_Reborn : NinjaRotation
 	private static bool GokaMekkyakuCurrent => AdjustId(ActionID.NinjutsuPvE) == ActionID.GokaMekkyakuPvE;
 	private static bool HyoshoRanryuCurrent => AdjustId(ActionID.NinjutsuPvE) == ActionID.HyoshoRanryuPvE;
 
-	private bool KeepKassatsuinBurst => !StatusHelper.PlayerWillStatusEndGCD(2, 0, true, StatusID.Kassatsu) && HasKassatsu && !InTrickAttack && !IsExecutingMudra;
+	private IBaseAction TrickAction => KunaisBanePvE.EnoughLevel ? KunaisBanePvE : TrickAttackPvE;
+	private bool SuitonWindow => ShadowWalkerNeeded && TrickAttackPvE.Cooldown.WillHaveOneCharge(10);
+	private bool KassatsuWindow => InTrickAttack || !TrickAction.IsEnabled || (IsShadowWalking && TrickAttackPvE.Cooldown.WillHaveOneCharge(5));
+
+	private bool KeepKassatsuinBurst => !StatusHelper.PlayerWillStatusEndGCD(2, 0, true, StatusID.Kassatsu) && HasKassatsu && !InTrickAttack && !IsExecutingMudra && TrickAction.IsEnabled;
+	private bool HoldEnhancedKassatsu => !IsExecutingMudra
+		&& TrickAction.IsEnabled
+		&& !StatusHelper.PlayerWillStatusEndGCD(2, 0, true, StatusID.Kassatsu)
+		&& TrickAttackPvE.Cooldown.WillHaveOneCharge(StatusHelper.PlayerStatusTime(true, StatusID.Kassatsu));
+
+	private IBaseAction FirstTen => HasKassatsu ? TenPvE_18805 : TenPvE;
+	private IBaseAction FirstChi => HasKassatsu ? ChiPvE_18806 : ChiPvE;
+
+	private static bool CanPrepare(IBaseAction action) => action.IsEnabled && action.Info.EnoughLevelAndQuest();
+
+	private static bool HasMudraTargets(IBaseAction action) => action.TargetInfo.FindTarget(false, true, true, default) != null;
 
 	public override void DisplayRotationStatus()
 	{
@@ -56,7 +71,6 @@ public sealed class NIN_Reborn : NinjaRotation
 	// Logic to determine the action to take during the countdown phase before combat starts.
 	protected override IAction? CountDownAction(float remainTime)
 	{
-		_ = IsLastAction(false, HutonPvE);
 		// Clears ninjutsu setup if countdown is more than 6 seconds or if Suiton is the aim but shouldn't be.
 		if (remainTime > 6)
 		{
@@ -64,14 +78,28 @@ public sealed class NIN_Reborn : NinjaRotation
 		}
 
 		// Decision-making for ninjutsu actions based on remaining time until combat starts.
-		if (DoSuiton(out var act))
+		if (DoSuiton(out var act) || DoRaiton(out act) || DoFumaShuriken(out act))
 		{
-			return act == SuitonPvE && remainTime > CountDownAhead ? null : act;
+			return act == _ninActionAim && remainTime > CountDownAhead ? null : act;
 		}
 
 		else if (remainTime < 5)
 		{
-			SetNinjutsu(SuitonPvE);
+			if (_ninActionAim == null && CanPrepare(TenPvE))
+			{
+				if (CanPrepare(SuitonPvE) && CanPrepare(ChiPvE) && CanPrepare(JinPvE))
+				{
+					SetNinjutsu(SuitonPvE);
+				}
+				else if (CanPrepare(RaitonPvE) && CanPrepare(ChiPvE))
+				{
+					SetNinjutsu(RaitonPvE);
+				}
+				else if (CanPrepare(FumaShurikenPvE))
+				{
+					SetNinjutsu(FumaShurikenPvE);
+				}
+			}
 		}
 		else if (remainTime < 6)
 		{
@@ -117,7 +145,7 @@ public sealed class NIN_Reborn : NinjaRotation
 			ClearNinjutsu();
 		}
 
-		if (IsLastAction(false, FumaShurikenPvE, KatonPvE, RaitonPvE, HyotonPvE, DotonPvE, SuitonPvE)
+		if (IsLastAction(false, FumaShurikenPvE, KatonPvE, RaitonPvE, HyotonPvE, HutonPvE, DotonPvE, SuitonPvE)
 			|| (IsShadowWalking && (_ninActionAim == SuitonPvE || _ninActionAim == HutonPvE))
 			|| (_ninActionAim == GokaMekkyakuPvE && IsLastGCD(false, GokaMekkyakuPvE))
 			|| (_ninActionAim == HyoshoRanryuPvE && IsLastGCD(false, HyoshoRanryuPvE))
@@ -149,7 +177,7 @@ public sealed class NIN_Reborn : NinjaRotation
 		}
 
 		// First priority is given to Kassatsu if it's available, allowing for an immediate powerful Ninjutsu.
-		if (NoNinjutsu && !nextGCD.IsTheSameTo(false, ActionID.TenPvE, ActionID.ChiPvE, ActionID.JinPvE) && IsShadowWalking && KassatsuPvE.CanUse(out act))
+		if (!nextGCD.IsTheSameTo(false, ActionID.TenPvE, ActionID.ChiPvE, ActionID.JinPvE) && KassatsuWindow && KassatsuPvE.CanUse(out act))
 		{
 			return true;
 		}
@@ -230,7 +258,7 @@ public sealed class NIN_Reborn : NinjaRotation
 
 		// If the player is within Trick Attack's effective window, and Ten Chi Jin hasn't recently been used,
 		// then Ten Chi Jin is set as the next action to perform.
-		if (InTrickAttack && !StatusHelper.PlayerHasStatus(true, StatusID.ShadowWalker) && !TenPvE.Cooldown.ElapsedAfter(30) && TenChiJinPvE.CanUse(out act))
+		if (InTrickAttack && (!IsShadowWalking || !MeisuiPvE.EnoughLevel) && !TenPvE.Cooldown.ElapsedAfter(30) && TenChiJinPvE.CanUse(out act))
 		{
 			return true;
 		}
@@ -307,7 +335,8 @@ public sealed class NIN_Reborn : NinjaRotation
 			return;
 		}
 
-		if (_ninActionAim != null && IsLastAction(false, TenPvE, JinPvE, ChiPvE, FumaShurikenPvE_18873, FumaShurikenPvE_18874, FumaShurikenPvE_18875))
+		if (_ninActionAim != null && (StatusHelper.PlayerHasStatus(true, StatusID.Mudra)
+			|| IsLastAction(false, TenPvE, JinPvE, ChiPvE, TenPvE_18805, ChiPvE_18806, JinPvE_18807, FumaShurikenPvE_18873, FumaShurikenPvE_18874, FumaShurikenPvE_18875)))
 		{
 			return;
 		}
@@ -334,67 +363,97 @@ public sealed class NIN_Reborn : NinjaRotation
 		// Checks for Kassatsu status to prioritize high-impact Ninjutsu due to its buff.
 		if (HasKassatsu)
 		{
-			if ((DeathBlossomPvE.CanUse(out _) || HakkeMujinsatsuPvE.CanUse(out _)) && GokaMekkyakuPvE.EnoughLevel && !IsLastAction(false, GokaMekkyakuPvE) && GokaMekkyakuPvE.IsEnabled && ChiPvE.Info.IsQuestUnlocked())
+			var hasKatonTargets = HasMudraTargets(KatonPvE);
+			var canGoka = CanPrepare(GokaMekkyakuPvE) && CanPrepare(ChiPvE);
+			var canHyosho = CanPrepare(HyoshoRanryuPvE) && CanPrepare(JinPvE);
+			var canKaton = CanPrepare(KatonPvE) && CanPrepare(ChiPvE);
+			var canRaiton = CanPrepare(RaitonPvE) && CanPrepare(ChiPvE);
+
+			if (!IsShadowWalking && SuitonWindow && !InTrickAttack && TrickAction.IsEnabled && CanPrepare(JinPvE))
+			{
+				if (hasKatonTargets && CanPrepare(HutonPvE))
+				{
+					SetNinjutsu(HutonPvE);
+					return;
+				}
+
+				if (CanPrepare(SuitonPvE))
+				{
+					SetNinjutsu(SuitonPvE);
+					return;
+				}
+			}
+
+			if (hasKatonTargets && canGoka)
 			{
 				SetNinjutsu(GokaMekkyakuPvE);
 			}
-			else if (!DeathBlossomPvE.CanUse(out _) && !HakkeMujinsatsuPvE.CanUse(out _) && HyoshoRanryuPvE.EnoughLevel && !IsLastAction(false, HyoshoRanryuPvE) && HyoshoRanryuPvE.IsEnabled && JinPvE.Info.IsQuestUnlocked())
+			else if (!hasKatonTargets && canHyosho)
 			{
 				SetNinjutsu(HyoshoRanryuPvE);
 			}
-			else if (!IsShadowWalking && ShadowWalkerNeeded && !HyoshoRanryuPvE.EnoughLevel && HutonPvE.EnoughLevel && HutonPvE.IsEnabled && JinPvE.Info.IsQuestUnlocked())
-			{
-				SetNinjutsu(HutonPvE);
-			}
-			else if ((DeathBlossomPvE.CanUse(out _) || HakkeMujinsatsuPvE.CanUse(out _)) && !HyoshoRanryuPvE.EnoughLevel && KatonPvE.EnoughLevel && KatonPvE.IsEnabled && ChiPvE.Info.IsQuestUnlocked())
+			else if (hasKatonTargets && canKaton)
 			{
 				SetNinjutsu(KatonPvE);
 			}
-			else if (!DeathBlossomPvE.CanUse(out _) && !HakkeMujinsatsuPvE.CanUse(out _) && !HyoshoRanryuPvE.EnoughLevel && RaitonPvE.EnoughLevel && RaitonPvE.IsEnabled && ChiPvE.Info.IsQuestUnlocked())
+			else if (canRaiton)
 			{
 				SetNinjutsu(RaitonPvE);
+			}
+			else if (canGoka)
+			{
+				SetNinjutsu(GokaMekkyakuPvE);
+			}
+			else if (canHyosho)
+			{
+				SetNinjutsu(HyoshoRanryuPvE);
+			}
+			else if (canKaton)
+			{
+				SetNinjutsu(KatonPvE);
 			}
 		}
 		else if (TenPvE.CanUse(out _, usedUp: ShadowWalkerNeeded || InTrickAttack || TenPvE.Cooldown.WillHaveXChargesGCD(2, 2, 0) || BurnMudraStacks) && _ninActionAim == null)
 		{
-			//Aoe
-			if (DeathBlossomPvE.CanUse(out _) || HakkeMujinsatsuPvE.CanUse(out _))
+			var hasKatonTargets = HasMudraTargets(KatonPvE);
+			var canUseJin = JinPvE.CanUse(out _, usedUp: true);
+			var poolForTrick = ShadowWalkerNeeded && !InTrickAttack && CanPrepare(JinPvE) && TrickAction.IsEnabled
+				&& !TenPvE.Cooldown.WillHaveXChargesGCD(TenPvE.Cooldown.MaxCharges, 1, 0);
+			if (hasKatonTargets)
 			{
-				if (!HasDoton && !IsMoving && !IsLastGCD(true, DotonPvE) && DotonPvE.EnoughLevel && (!TenChiJinPvE.EnoughLevel || !TenChiJinPvE.Cooldown.WillHaveOneCharge(6)))
+				if (canUseJin && CanPrepare(DotonPvE) && !HasDoton && !IsMoving && !IsLastGCD(true, DotonPvE)
+					&& (!TenChiJinPvE.EnoughLevel || !TenChiJinPvE.Cooldown.WillHaveOneCharge(6))
+					&& HasMudraTargets(DotonPvE))
 				{
-					if (JinPvE.CanUse(out _) && DotonPvE.IsEnabled && JinPvE.Info.IsQuestUnlocked())
-					{
-						SetNinjutsu(DotonPvE);
-					}
+					SetNinjutsu(DotonPvE);
 				}
-				else if (KatonPvE.EnoughLevel && KatonPvE.IsEnabled && ChiPvE.Info.IsQuestUnlocked())
+				else if (CanPrepare(KatonPvE) && CanPrepare(ChiPvE))
 				{
 					SetNinjutsu(KatonPvE);
 				}
 			}
 
 			//Vulnerable
-			if (ShadowWalkerNeeded && (!MeisuiPvE.Cooldown.IsCoolingDown || !TrickAttackPvE.Cooldown.IsCoolingDown || !KunaisBanePvE.Cooldown.IsCoolingDown) && !IsShadowWalking && !HasTenChiJin && SuitonPvE.EnoughLevel)
+			if (SuitonWindow && !IsShadowWalking && !HasTenChiJin && canUseJin && TrickAction.IsEnabled)
 			{
-				if (DeathBlossomPvE.CanUse(out _) && JinPvE.CanUse(out _) && JinPvE.Info.IsQuestUnlocked() && HutonPvE.IsEnabled)
+				if (hasKatonTargets && CanPrepare(HutonPvE))
 				{
 					SetNinjutsu(HutonPvE);
 				}
-				else if (JinPvE.CanUse(out _) && JinPvE.Info.IsQuestUnlocked() && SuitonPvE.IsEnabled && ((TrickAttackPvE.IsEnabled && !KunaisBanePvE.EnoughLevel) || (KunaisBanePvE.IsEnabled && KunaisBanePvE.EnoughLevel)))
+				else if (CanPrepare(SuitonPvE))
 				{
 					SetNinjutsu(SuitonPvE);
 				}
 			}
 
 			//Single
-			if (!DeathBlossomPvE.CanUse(out _) && !HakkeMujinsatsuPvE.CanUse(out _) && !ShadowWalkerNeeded)
+			if (_ninActionAim == null && !poolForTrick)
 			{
-				if (RaitonPvE.EnoughLevel && RaitonPvE.IsEnabled && ChiPvE.Info.IsQuestUnlocked() && (!StatusHelper.PlayerHasStatus(true, StatusID.RaijuReady) || (StatusHelper.PlayerHasStatus(true, StatusID.RaijuReady) && StatusHelper.PlayerStatusStack(true, StatusID.RaijuReady) < 3)))
+				if (CanPrepare(RaitonPvE) && CanPrepare(ChiPvE) && (!HasRaijuReady || RaijuStacks < 3))
 				{
 					SetNinjutsu(RaitonPvE);
 				}
-
-				if (FumaShurikenPvE.EnoughLevel && FumaShurikenPvE.IsEnabled && TenPvE.Info.IsQuestUnlocked() && (!RaitonPvE.EnoughLevel || (StatusHelper.PlayerHasStatus(true, StatusID.RaijuReady) && StatusHelper.PlayerStatusStack(true, StatusID.RaijuReady) == 3)))
+				else if (CanPrepare(FumaShurikenPvE))
 				{
 					SetNinjutsu(FumaShurikenPvE);
 				}
@@ -435,7 +494,7 @@ public sealed class NIN_Reborn : NinjaRotation
 				&& !IsLastAction(false, FumaShurikenPvE_18875, FumaShurikenPvE_18873))
 			{
 				//AOE
-				if (DeathBlossomPvE.CanUse(out _))
+				if (!HasDoton && HasMudraTargets(DotonPvE))
 				{
 					if (FumaShurikenPvE_18875.CanUse(out act))
 					{
@@ -472,7 +531,7 @@ public sealed class NIN_Reborn : NinjaRotation
 					return true;
 				}
 			}
-			else if (chiId == DotonPvE_18880.ID && !IsLastAction(false, DotonPvE_18880) && !HasDoton)
+			else if (chiId == DotonPvE_18880.ID && !IsLastAction(false, DotonPvE_18880))
 			{
 				if (DotonPvE_18880.CanUse(out act, skipAoeCheck: true, skipStatusProvideCheck: true))
 				{
@@ -487,7 +546,7 @@ public sealed class NIN_Reborn : NinjaRotation
 	{
 		act = null;
 
-		if ((!TrickAttackPvE.Cooldown.IsCoolingDown || TrickAttackPvE.Cooldown.WillHaveOneCharge(StatusHelper.PlayerStatusTime(true, StatusID.Kassatsu))) && !IsExecutingMudra)
+		if (HoldEnhancedKassatsu)
 		{
 			return false;
 		}
@@ -533,7 +592,7 @@ public sealed class NIN_Reborn : NinjaRotation
 	{
 		act = null;
 
-		if ((!TrickAttackPvE.Cooldown.IsCoolingDown || TrickAttackPvE.Cooldown.WillHaveOneCharge(StatusHelper.PlayerStatusTime(true, StatusID.Kassatsu))) && !IsExecutingMudra)
+		if (HoldEnhancedKassatsu)
 		{
 			return false;
 		}
@@ -579,11 +638,6 @@ public sealed class NIN_Reborn : NinjaRotation
 	{
 		act = null;
 
-		if (KeepKassatsuinBurst)
-		{
-			return false;
-		}
-
 		if (_ninActionAim == SuitonPvE)
 		{
 			//Failed
@@ -620,7 +674,7 @@ public sealed class NIN_Reborn : NinjaRotation
 			//First
 			else if (NoActiveNinjutsu)
 			{
-				if (TenPvE.CanUse(out act, usedUp: true))
+				if (FirstTen.CanUse(out act, usedUp: true))
 				{
 					return true;
 				}
@@ -674,7 +728,7 @@ public sealed class NIN_Reborn : NinjaRotation
 			//First
 			else if (NoActiveNinjutsu)
 			{
-				if (TenPvE.CanUse(out act, usedUp: true))
+				if (FirstTen.CanUse(out act, usedUp: true))
 				{
 					return true;
 				}
@@ -686,11 +740,6 @@ public sealed class NIN_Reborn : NinjaRotation
 	private bool DoHuton(out IAction? act)
 	{
 		act = null;
-
-		if (KeepKassatsuinBurst)
-		{
-			return false;
-		}
 
 		if (_ninActionAim == HutonPvE)
 		{
@@ -728,7 +777,7 @@ public sealed class NIN_Reborn : NinjaRotation
 			//First
 			else if (NoActiveNinjutsu)
 			{
-				if (ChiPvE.CanUse(out act, usedUp: true))
+				if (FirstChi.CanUse(out act, usedUp: true))
 				{
 					return true;
 				}
@@ -774,7 +823,7 @@ public sealed class NIN_Reborn : NinjaRotation
 			//First
 			else if (NoActiveNinjutsu)
 			{
-				if (ChiPvE.CanUse(out act, usedUp: true))
+				if (FirstChi.CanUse(out act, usedUp: true))
 				{
 					return true;
 				}
@@ -820,7 +869,7 @@ public sealed class NIN_Reborn : NinjaRotation
 			//First
 			else if (NoActiveNinjutsu)
 			{
-				if (TenPvE.CanUse(out act, usedUp: true))
+				if (FirstTen.CanUse(out act, usedUp: true))
 				{
 					return true;
 				}
@@ -866,7 +915,7 @@ public sealed class NIN_Reborn : NinjaRotation
 			//First
 			else if (NoActiveNinjutsu)
 			{
-				if (ChiPvE.CanUse(out act, usedUp: true))
+				if (FirstChi.CanUse(out act, usedUp: true))
 				{
 					return true;
 				}
@@ -904,7 +953,7 @@ public sealed class NIN_Reborn : NinjaRotation
 			//First
 			else if (NoActiveNinjutsu)
 			{
-				if (TenPvE.CanUse(out act, usedUp: true))
+				if (FirstTen.CanUse(out act, usedUp: true))
 				{
 					return true;
 				}

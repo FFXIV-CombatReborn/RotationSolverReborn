@@ -437,7 +437,7 @@ public partial class MainWindow
 		using var wrap = ImRaii.TextWrapPos(ImGui.GetCursorPosX() + wholeWidth);
 		using var color = ImRaii.PushColor(ImGuiCol.Text, M3.Scheme.Error);
 		ImGui.TextWrapped(text);
-		ImguiTooltips.HoveredTooltip("Please update your rotations!");
+		ImguiTooltips.HoveredTooltip("Update your rotations.");
 	}
 
 	internal static void DrawRotationPicker(string popupId, ICustomRotation current)

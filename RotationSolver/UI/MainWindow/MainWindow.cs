@@ -220,7 +220,7 @@ public partial class MainWindow : Window
 		{
 			ImGui.TextWrapped(CNLanguageClient
 				? "如果你在使用旧版默认配置的 RSR 时遇到问题，通常推荐执行此操作。此操作无法撤销。"
-				: "This is often recommended for users having issues while using an installation of RSR with an outdated default configuration. This cannot be undone.");
+				: "This often fixes problems caused by an older install's outdated default settings. It can't be undone.");
 		}
 
 		ImGui.Dummy(new Vector2(0f, M3.Space3));

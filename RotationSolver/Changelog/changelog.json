@@ -2,6 +2,31 @@
   "tagline": "Just minor updates til Evercold",
   "entries": [
     {
+      "version": "7.5.8.16",
+      "title": "Ninja mudra fixes",
+      "date": "December 5, 2026",
+      "sections": [
+        {
+          "title": "Fixes",
+          "icon": "Bug",
+          "items": [
+            "Below level 76, Ninja no longer gets stuck holding Kassatsu when mudra charges are empty.",
+            "Ninja saves Kassatsu for right before Trick Attack instead of pressing it early and letting mudra charges overcap.",
+            "Ninja uses Suiton closer to Trick Attack, and keeps spending mudra charges while waiting for Trick Attack when they are close to full.",
+            "Ninja falls back to another Kassatsu ninjutsu when the preferred one is disabled.",
+            "Ninja can use Ten Chi Jin at levels 70 and 71, before Meisui is learned. Woops."
+          ]
+        },
+        {
+          "title": "Changes",
+          "icon": "Edit",
+          "items": [
+            "Reworded setting descriptions, command help, tips and other UI text to be clearer and more consistent."
+          ]
+        }
+      ]
+    },
+    {
       "version": "7.5.8.14",
       "title": "Various fixes",
       "date": "November 28, 2026",

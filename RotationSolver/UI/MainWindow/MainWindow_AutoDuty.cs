@@ -64,7 +64,7 @@ public partial class MainWindow
 		var scheme = M3.Scheme;
 
 		_ = M3Widgets.Banner("##autoduty_notice",
-			"While the RSR team has made an effort to keep RSR compatible with AutoDuty, RSR is not designed with botting in mind.",
+			"The RSR team tries to keep RSR compatible with AutoDuty, but RSR is not designed for botting.",
 			M3Severity.Warning, FontAwesomeIcon.Robot);
 
 		ImGui.Dummy(new Vector2(0f, M3.Space2));
@@ -91,12 +91,12 @@ public partial class MainWindow
 			if (plugin.Name == "Boss Mod" && isBossModEnabled && isBossModRebornEnabled)
 			{
 				accent = scheme.Warning;
-				advice = "Both Boss Mods cannot be installed and enabled at the same time. Please disable Boss Mod.";
+				advice = "Boss Mod and BossModReborn can't be enabled at the same time. Disable Boss Mod.";
 			}
 			else if (plugin.Name == "Boss Mod" && isBossModEnabled)
 			{
 				accent = scheme.Warning;
-				advice = "Please use BossModReborn instead. BMR has specific integration with RSR that improves its ability to react to combat, for example gaze effects.";
+				advice = "Use BossModReborn instead. It integrates with RSR, which helps RSR react to mechanics such as gaze attacks.";
 			}
 			else
 			{

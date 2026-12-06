@@ -48,21 +48,21 @@ internal partial class Configs
 	private static readonly bool _o12sOmegaMF = true;
 
 	[ConditionBool, UI("M8S - Wolf Pack/Stone Pack logic",
-	Description = "Treat Wolf of Wind/Wolf of Stone as immune if you don't have the corresponding status for it.",
+	Description = "Treat Wolf of Wind/Wolf of Stone as immune if you don't have the matching status.",
 	Filter = DutySpecificSavage)]
 	private static readonly bool _m8sWindStone = true;
 
 	[ConditionBool, UI("M9S - Only use cleave logic",
-	Description = "This should clear up any targeting issues when a nail, the boss, and a flail are near each other at the same time.",
+	Description = "Fixes targeting when a nail, the boss and a flail are close together.",
 	Filter = DutySpecificSavage)]
 	private static readonly bool _m9sCleaveOnly = true;
 
 	[ConditionBool, UI("M9S - Cell targeting logic",
-	Description = "Treat Cells as immune if you don't have the corresponding status for it.",
+	Description = "Treat Cells as immune if you don't have the matching status.",
 	Filter = DutySpecificSavage)]
 	private static readonly bool _m9sCellTargeting = true;
 
-	[ConditionBool, UI("M9S - Ads targeting logic",
+	[ConditionBool, UI("M9S - Adds targeting logic",
 	Description = "Prioritize Doornail or Flail based on role and distance to target.",
 	Filter = DutySpecificSavage)]
 	private static readonly bool _m9sAdsTargeting = true;
@@ -78,7 +78,7 @@ internal partial class Configs
 	private static readonly bool _limitlessBlueTargeting = true;
 
 	[ConditionBool, UI("Cinder Drift Extreme - Pall targeting logic",
-	Description = "Treat Pall of Rage/Pall of Grief as immune if you don't have the corresponding status for it.",
+	Description = "Treat Pall of Rage/Pall of Grief as immune if you don't have the matching status.",
 	Filter = DutySpecificExtreme)]
 	private static readonly bool _cinderDriftPallTargeting = true;
 
@@ -88,12 +88,12 @@ internal partial class Configs
 	private static readonly bool _theUnmakingShadow = true;
 
 	[ConditionBool, UI("The Epic of Alexander (Ultimate) - Jagd Doll logic",
-	Description = "Treat Jagd Doll ads as immune when HP is less than 25%.",
+	Description = "Treat Jagd Doll adds as immune below 25% HP.",
 	Filter = DutySpecificUltimate)]
 	private static readonly bool _teaJagdDoll = true;
 
 	[ConditionBool, UI("The Epic of Alexander (Ultimate) - True Heart logic",
-	Description = "Treat True Heart ad as immune.",
+	Description = "Treat the True Heart add as immune.",
 	Filter = DutySpecificUltimate)]
 	private static readonly bool _teaTrueHeart = true;
 
@@ -103,12 +103,12 @@ internal partial class Configs
 	private static readonly bool _topOmegaMF = true;
 
 	[ConditionBool, UI("Futures Rewritten (Ultimate) - Crystal of Darkness logic",
-	Description = "Treat Crystal of Darkness ad as immune.",
+	Description = "Treat the Crystal of Darkness add as immune.",
 	Filter = DutySpecificUltimate)]
 	private static readonly bool _fruCrystalOfDarkness = true;
 
 	[ConditionBool, UI("Dancing Mad (Ultimate) - Hero/Villain logic",
-	Description = "Treat bosses as immune if you don't have the corresponding status for it.",
+	Description = "Treat bosses as immune if you don't have the matching status.",
 	Filter = DutySpecificUltimate)]
 	private static readonly bool _dmuBossImmune = true;
 
@@ -128,12 +128,12 @@ internal partial class Configs
 	private static readonly bool _jailerImmune = true;
 
 	[ConditionBool, UI("Forked Tower: Blood - Dead Stars logic",
-	Description = "Treat Triton/Nereid/Phobos as immune if you don't have the corresponding status for it.",
+	Description = "Treat Triton/Nereid/Phobos as immune if you don't have the matching status.",
 	Filter = DutySpecificFieldOps)]
 	private static readonly bool _forkedtowerDeadStar = true;
 
 	[ConditionBool, UI("Forked Tower: Magic - First boss Hero/Villain logic",
-	Description = "Treat the first boss of Forked Tower as immune if you don't have the corresponding status for it.",
+	Description = "Treat the first boss of Forked Tower as immune if you don't have the matching status.",
 	Filter = DutySpecificFieldOps)]
 	private static readonly bool _forkedtowerFirstBossVillianHero = true;
 
@@ -168,7 +168,7 @@ internal partial class Configs
 	private static readonly bool _superiorFlightUnitImmune = true;
 
 	[ConditionBool, UI("The Tower at Paradigm's Breach - Hansel and Gretel logic",
-	Description = "Treat each Hansel/Gretel as immune if you are at an angle that would cause you to take rebound damage from the shield mechanic.",
+	Description = "Treat Hansel or Gretel as immune while you're at an angle where its shield would rebound damage onto you.",
 	Filter = DutySpecificAlliance)]
 	private static readonly bool _hanselorGretelShieldedImmune = true;
 
@@ -182,23 +182,23 @@ internal partial class Configs
 	Filter = DutySpecificAlliance)]
 	private static readonly bool _alexanderImmune = true;
 
-	[ConditionBool, UI("Cloud of Darkness - Ads phase logic",
+	[ConditionBool, UI("Cloud of Darkness - Adds phase logic",
 	Description = "Treat Cloud of Darkness/Stygian as immune if you don't have the corresponding buff.",
 	Filter = DutySpecificChaoticAlliance)]
 	private static readonly bool _codImmune = true;
 
-	[ConditionBool, UI("The Sil'dihn Subterrane - Drake ads logic",
+	[ConditionBool, UI("The Sil'dihn Subterrane - Drake adds logic",
 	Description = "Treat certain drakes as immune so they die in the order needed for Variant path 12.",
 	Filter = DutySpecificVariantDungeon)]
 	private static readonly bool _drakeImmune = true;
 
 	[ConditionBool, UI("Treasure dungeons - Timed mob logic",
-	Description = "Prioritizes limited-time mobs in treasure dungeons to resolve the extra loot mechanic.",
+	Description = "Prioritize timed mobs, for the extra loot mechanic.",
 	Filter = DutySpecificTreasureDungeon)]
 	private static readonly bool _treasuredungeontimed = true;
 
 	[ConditionBool, UI("Treasure dungeons - Numbered mob logic",
-	Description = "Sets mobs with number plates as top priority, from lowest to highest, to resolve the extra loot mechanic.",
+	Description = "Prioritize mobs with number plates, lowest number first, for the extra loot mechanic.",
 	Filter = DutySpecificTreasureDungeon)]
 	private static readonly bool _treasuredungeonnumbered = true;
 

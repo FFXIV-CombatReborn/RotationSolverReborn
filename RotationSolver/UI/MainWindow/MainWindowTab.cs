@@ -10,43 +10,43 @@ internal enum MainWindowTab : byte
 	[TabSkip] About,
 	[TabSkip] Rotation,
 
-	[Description("Useful information and macro list.")]
+	[Description("Information about RSR, and the macro list.")]
 	Main,
 
-	[Description("Rotation specific configs.")]
+	[Description("Settings for your current rotation.")]
 	Job,
 
 	[Description("Configure Duty Rotation.")]
 	DutyRotation,
 
-	[Description("Configure abilities and custom conditions for your current job.")]
+	[Description("Actions and their conditions for your current job.")]
 	Actions,
 
-	[Description("Configure reactive actions and status effect lists.")]
+	[Description("Lists of statuses and enemy actions that RSR reacts to.")]
 	List,
 
-	[Description("Configure basic settings.")]
+	[Description("Timing and command settings.")]
 	Basic,
 
-	[Description("Configure user interface settings.")]
+	[Description("Appearance, windows and hotbar settings.")]
 	UI,
 
-	[Description("Configure general action usage and control settings.")]
+	[Description("How RSR uses actions, items, heals and raises, and when it turns on and off.")]
 	Auto,
 
-	[Description("Configure targeting settings.")]
+	[Description("Which enemies RSR targets, and in what order.")]
 	Target,
 
-	[Description("Duty specific settings.")]
+	[Description("Settings for specific duties and kinds of content.")]
 	Duty,
 
-	[Description("Configure optional helpful features.")]
+	[Description("Events, backups and tweaks.")]
 	Extra,
 
 	[Description("Debug options for developers and rotation writers (disable when not in use).")]
 	Debug,
 
-	[Description("Configure AutoDuty settings and view related information.")]
+	[Description("AutoDuty settings and status.")]
 	AutoDuty,
 }
 

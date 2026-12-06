@@ -8,13 +8,13 @@ public enum DTRType : byte
 	/// <summary>
 	/// Cycle between first Auto, Manual, and Off
 	/// </summary>
-	[Description("Cycle between first Auto, Manual, and Off")]
+	[Description("Cycle through Auto (first targeting type), Manual and Off")]
 	DTRNormal,
 
 	/// <summary>
 	/// Cycle between each Auto, Manual, and Off
 	/// </summary>
-	[Description("Cycle between each Auto, Manual, and Off")]
+	[Description("Cycle through Auto (each targeting type), Manual and Off")]
 	DTRAllAuto,
 
 	/// <summary>

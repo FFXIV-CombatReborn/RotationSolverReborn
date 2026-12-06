@@ -8,7 +8,7 @@ public enum HardCastRaiseType : byte
 	/// <summary>
 	///
 	/// </summary>
-	[Description("Do not hard cast Raise ")]
+	[Description("Don't hard-cast Raise")]
 	NoHardCast,
 
 	/// <summary>
@@ -20,18 +20,18 @@ public enum HardCastRaiseType : byte
 	/// <summary>
 	///
 	/// </summary>
-	[Description("Raise while Swiftcast is on cooldown and other healers are dead")]
+	[Description("Raise while Swiftcast is on cooldown and the other healers are dead")]
 	HardCastOnlyHealer,
 
 	/// <summary>
 	///
 	/// </summary>
-	[Description("Raise while Swiftcast is on cooldown and cooldown is higher than raise cast time")]
+	[Description("Raise while Swiftcast's cooldown is longer than the Raise cast time")]
 	HardCastSwiftCooldown,
 
 	/// <summary>
 	/// 
 	/// </summary>
-	[Description("Raise while Swiftcast is on cooldown and cooldown is higher than raise cast time and other healers are dead")]
+	[Description("Raise while Swiftcast's cooldown is longer than the Raise cast time and the other healers are dead")]
 	HardCastOnlyHealerSwiftCooldown,
 }

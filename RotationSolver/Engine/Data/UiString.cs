@@ -40,7 +40,7 @@ namespace RotationSolver.Engine.Data
 		[Description("Load from folder")]
 		ActionSequencer_Load,
 
-		[Description("Analyzes PvE combat information in every frame and finds the best action.")]
+		[Description("Reads PvE combat every frame and picks the best next action.")]
 		ConfigWindow_About_Punchline,
 
 		[Description("Invalid Rotation! \nPlease update to the latest version or contact {0}!")]
@@ -55,10 +55,10 @@ namespace RotationSolver.Engine.Data
 		[Description("Health thresholds")]
 		ConfigWindow_HealingThresholds,
 
-		[Description("This includes almost all information available in one combat frame, including the status of all party members, hostile target statuses, skill cooldowns, MP and HP of characters, character locations, hostile target casting status, combo state, combat duration, player level, etc.\n\nIt will then highlight the best action on the hotbar, or help you click it.")]
+		[Description("It reads almost everything available in a combat frame: party members' statuses, enemy statuses, cooldowns, HP and MP, positions, enemy casts, combo state, combat time, your level and more.\n\nThen it highlights the best action on your hotbar, or clicks it for you.")]
 		ConfigWindow_About_Description,
 
-		[Description("This is designed for general combat, with optimizations for savage/ultimate content needing to be hand tuned. \n\nBe mindful of your usage in savage/ultimate content.")]
+		[Description("RSR is built for general combat. In Savage and Ultimate content, expect to tune it by hand.\n\nUse it with care there.")]
 		ConfigWindow_About_Warning,
 
 		[Description("RSR has helped you by clicking actions {0:N0} times.")]
@@ -88,10 +88,10 @@ namespace RotationSolver.Engine.Data
 		[Description("Warning Time")]
 		ConfigWindow_About_Warnings_Time,
 
-		[Description("Rotation Solver helps you choose targets and click actions. Any plugin that changes these will affect its decisions.\n\nHere is a list of plugins that have historically (but not always) caused compatibility issues:")]
+		[Description("Rotation Solver chooses targets and clicks actions, so any plugin that changes either of these affects its decisions.\n\nThese plugins have caused compatibility issues before, though not in every version:")]
 		ConfigWindow_About_Compatibility_Description,
 
-		[Description("Cannot properly execute the behavior that RSR wants to perform.")]
+		[Description("Stops RSR from carrying out what it decides to do.")]
 		ConfigWindow_About_Compatibility_Mistake,
 
 		[Description("Conflicts with RSR decision-making")]
@@ -121,40 +121,40 @@ namespace RotationSolver.Engine.Data
 		[Description("Duty Rotation Status")]
 		ConfigWindow_DutyRotation_Status,
 
-		[Description("Used to customize when RSR uses specific actions automatically. Click on an action's icon in the left list. Below, you may set the conditions for when that specific action is used. Each action can have different conditions to override the default rotation behavior.")]
+		[Description("Set when RSR uses each action on its own. Click an action's icon in the list on the left, then set its conditions below. An action's conditions override the rotation's default behavior.")]
 		ConfigWindow_Actions_Description,
 
-		[Description("Allow action to be intercepted by the intercept system")]
+		[Description("Allow intercepting this action")]
 		ConfigWindow_Actions_IsIntercepted,
 
-		[Description("Prevent this action against a curated list of mobs (ie. Jagd Dolls)")]
+		[Description("Don't use this action on a curated list of mobs (e.g. Jagd Dolls)")]
 		ConfigWindow_Actions_IsRestrictedDOT,
 
-		[Description("Allow action to be restricted by the minimum HP feature")]
+		[Description("Apply the minimum HP check to this action")]
 		ConfigWindow_Actions_MinHPFeature,
 
-		[Description("If target is below this percent, do not use this action")]
+		[Description("Don't use this action when the target's HP is below this")]
 		ConfigWindow_Actions_MinHPPercent,
 
-		[Description("Skip BossModReborn position-safety check for this movement action")]
+		[Description("Skip the BossModReborn safety check for this movement action")]
 		ConfigWindow_Actions_SkipPositionSafetyCheck,
 
-		[Description("Time-to-kill threshold required for this action to be used")]
+		[Description("Time to kill needed to use this action")]
 		ConfigWindow_Actions_TTK,
 
-		[Description("Number of targets needed to use this action")]
+		[Description("Targets needed to use this action")]
 		ConfigWindow_Actions_AoeCount,
 
-		[Description("Should this action check needed status effects")]
+		[Description("Check the statuses this action needs")]
 		ConfigWindow_Actions_CheckStatus,
 
 		[Description("Should this action check targets needed status effects")]
 		ConfigWindow_Actions_CheckTargetStatus,
 
-		[Description("Number of GCDs before the DOT/Status effect is reapplied")]
+		[Description("GCDs left on the DoT or status when it is reapplied")]
 		ConfigWindow_Actions_GcdCount,
 
-		[Description("HP ratio for automatic healing (only applies to healing actions)")]
+		[Description("HP threshold for automatic healing (healing actions only)")]
 		ConfigWindow_Actions_HealRatio,
 
 		[Description("Forced Conditions have higher priority. If Forced Conditions are met, Disabled Conditions will be ignored.")]
@@ -172,7 +172,7 @@ namespace RotationSolver.Engine.Data
 		[Description("Conditions that disable automatic use of an action")]
 		ConfigWindow_Actions_DisabledConditionSet_Description,
 
-		[Description("In this window, you can set parameters that can be customized using lists.")]
+		[Description("Lists that tell RSR how to react to certain statuses, actions and areas.")]
 		ConfigWindow_List_Description,
 
 		[Description("Statuses")]
@@ -199,16 +199,16 @@ namespace RotationSolver.Engine.Data
 		[Description("No-casting debuffs")]
 		ConfigWindow_List_NoCastingStatus,
 
-		[Description("Ignores target if it has one of these statuses")]
+		[Description("Targets with any of these statuses are ignored")]
 		ConfigWindow_List_InvincibilityDesc,
 
-		[Description("Attacks the target first if it has one of these statuses")]
+		[Description("Targets with any of these statuses are attacked first")]
 		ConfigWindow_List_PriorityDesc,
 
 		[Description("Dispellable debuffs list")]
 		ConfigWindow_List_DangerousStatusDesc,
 
-		[Description("Do not take action if you have one of these debuffs")]
+		[Description("Don't act while you have any of these debuffs")]
 		ConfigWindow_List_NoCastingStatusDesc,
 
 		[Description("Copy to Clipboard")]
@@ -235,16 +235,16 @@ namespace RotationSolver.Engine.Data
 		[Description("Gaze/Stop")]
 		ConfigWindow_List_HostileCastingStop,
 
-		[Description("Use tank personal damage mitigation abilities if the target is casting any of these actions")]
+		[Description("Use single-target tank mitigation when the target casts any of these actions")]
 		ConfigWindow_List_HostileCastingTankDesc,
 
-		[Description("Use AoE damage mitigation abilities if the target is casting any of these actions")]
+		[Description("Use AoE mitigation when the target casts any of these actions")]
 		ConfigWindow_List_HostileCastingAreaDesc,
 
-		[Description("Use knockback prevention abilities if the target is casting any of these actions")]
+		[Description("Use anti-knockback actions when the target casts any of these actions")]
 		ConfigWindow_List_HostileCastingKnockbackDesc,
 
-		[Description("Stop casting or taking actions if the enemy is casting this ability")]
+		[Description("Stop casting and acting while an enemy casts any of these actions")]
 		ConfigWindow_List_HostileCastingStopDesc,
 
 		[Description("Add Action")]
@@ -262,13 +262,13 @@ namespace RotationSolver.Engine.Data
 		[Description("Enemies that will never be targeted")]
 		ConfigWindow_List_NoHostileDesc,
 
-		[Description("The name of the enemy that you don't want to target")]
+		[Description("Name of an enemy you don't want to target")]
 		ConfigWindow_List_NoHostilesName,
 
 		[Description("Enemies that will never be provoked")]
 		ConfigWindow_List_NoProvokeDesc,
 
-		[Description("The name of the enemy that you don't want to provoke")]
+		[Description("Name of an enemy you don't want to provoke")]
 		ConfigWindow_List_NoProvokeName,
 
 		[Description("Add beneficial AoE location")]
@@ -430,7 +430,7 @@ namespace RotationSolver.Engine.Data
 		[Description("No Casting Condition Set")]
 		ConfigWindow_Auto_NoCastingConditionSet,
 
-		[Description("This will change how RSR uses actions")]
+		[Description("Changes how RSR uses actions")]
 		ConfigWindow_Auto_ActionCondition_Description,
 
 		[Description("Configuration")]
@@ -454,7 +454,7 @@ namespace RotationSolver.Engine.Data
 		[Description("Hostile target selection condition")]
 		ConfigWindow_Param_HostileCondition,
 
-		[Description("RSR focuses on the rotation itself. These are side features. Subject to removal at any time.")]
+		[Description("Side features. RSR's focus is the rotation, so these may be removed at any time.")]
 		ConfigWindow_Extra_Description,
 
 		[Description("Event")]
@@ -469,7 +469,7 @@ namespace RotationSolver.Engine.Data
 		[Description("Add Events")]
 		ConfigWindow_Events_AddEvent,
 
-		[Description("In this window, you can set which macro will be triggered after using an action.")]
+		[Description("Run a macro after an action is used.")]
 		ConfigWindow_Events_Description,
 
 		[Description("Duty Start: ")]
@@ -481,7 +481,7 @@ namespace RotationSolver.Engine.Data
 		[Description("Delete Event")]
 		ConfigWindow_Events_RemoveEvent,
 
-		[Description("Click to make it reverse.\nIs reversed: {0}")]
+		[Description("Click to reverse it.\nReversed: {0}")]
 		ActionSequencer_NotDescription,
 
 		[Description("Member Name")]
@@ -568,7 +568,7 @@ namespace RotationSolver.Engine.Data
 		[Description("Duty Name")]
 		ConfigWindow_Condition_DutyName,
 
-		[Description("Please separately bind damage reduction/shield cooldowns in case RSR fails at a crucial moment in {0}!")]
+		[Description("Keep your mitigation and shield cooldowns on your own keybinds in case RSR fails at a crucial moment in {0}.")]
 		HighEndWarning,
 
 		[Description("Click to execute the command")]
@@ -670,10 +670,10 @@ namespace RotationSolver.Engine.Data
 		[Description("Open config window")]
 		Commands_Rotation,
 
-		[Description("Start RSR combat rotation state")]
+		[Description("Turn on RSR's autorotation")]
 		Commands_Start,
 
-		[Description("Disable RSR combat rotation state")]
+		[Description("Turn off RSR's autorotation")]
 		Commands_Off,
 
 		[Description("Rotation Solver Reborn Settings v")]

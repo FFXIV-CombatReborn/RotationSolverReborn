@@ -98,13 +98,13 @@ public sealed class RotationSolverPlugin : IAsyncDalamudPlugin
 		var textureWarmupTask = Svc.Framework.Run(() =>
 		{
 			_ = ThreadLoadImageHandler.TryGetIconTextureWrap(0, true, out _);
-		});
+		}, cancellationToken);
 
 		try
 		{
 			if (File.Exists(Svc.PluginInterface.ConfigFile.FullName))
 			{
-				var json = await File.ReadAllTextAsync(Svc.PluginInterface.ConfigFile.FullName);
+				var json = await File.ReadAllTextAsync(Svc.PluginInterface.ConfigFile.FullName, cancellationToken);
 				var oldConfigs = JsonConvert.DeserializeObject<Configs>(json) ?? new Configs();
 
 				var newConfigs = Configs.Migrate(oldConfigs);
@@ -126,7 +126,7 @@ public sealed class RotationSolverPlugin : IAsyncDalamudPlugin
 			Service.Config = new Configs();
 		}
 
-		await OtherConfiguration.InitAsync();
+		await OtherConfiguration.InitAsync(cancellationToken);
 
 		await textureWarmupTask;
 
@@ -153,7 +153,7 @@ public sealed class RotationSolverPlugin : IAsyncDalamudPlugin
 			ClientState_TerritoryChanged(Svc.ClientState.TerritoryType);
 
 			ChangeUITranslation();
-		});
+		}, cancellationToken);
 	}
 
 	private static void BackupUnreadableConfig()
