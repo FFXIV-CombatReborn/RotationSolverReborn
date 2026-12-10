@@ -1,5 +1,4 @@
 using Dalamud.Interface.Utility.Raii;
-using Dalamud.Interface.Windowing;
 using RebornMaterial;
 using RotationSolver.Commands;
 using RotationSolver.Updaters;
@@ -7,7 +6,7 @@ using static RotationSolver.Configuration.ConfigTypes;
 
 namespace RotationSolver.UI.Windows;
 
-internal class StateControlWindow : Window
+internal class StateControlWindow : M3Window
 {
 	private const ImGuiWindowFlags BaseFlags = ImGuiWindowFlags.NoTitleBar
 		| ImGuiWindowFlags.NoCollapse
@@ -50,8 +49,6 @@ internal class StateControlWindow : Window
 	];
 
 	private readonly M3WindowFold _fold = new();
-
-	private M3Style.Scope _theme;
 
 	private bool _shownSetting;
 
@@ -139,10 +136,8 @@ internal class StateControlWindow : Window
 		_fold.Restore();
 	}
 
-	public override void PreDraw()
+	protected override void PreDrawThemed()
 	{
-		_theme = M3Style.Push(M3Window.DefaultDensity);
-
 		var target = CurrentIndex() == ManualIndex ? 1f : 0f;
 		if (_tabTime != target)
 		{
@@ -178,16 +173,11 @@ internal class StateControlWindow : Window
 					new Vector2(MathF.Max(_minimumWidth, MaximumWidth * M3.Scale), height));
 			}
 		}
-
-		base.PreDraw();
 	}
 
-	public override void PostDraw()
+	protected override void PostDrawThemed()
 	{
 		_fold.PopStyle();
-		base.PostDraw();
-		_theme.Dispose();
-		_theme = default;
 	}
 
 	public override void Draw()

@@ -6,18 +6,27 @@
 public sealed class PLD_DefaultPvP : PaladinRotation
 {
 	#region Configurations
-	[RotationConfig(CombatType.PvP, Name = "Use Guardian freely")]
-	public bool GuardianFree { get; set; } = false;
+	public enum GuardianUsage : byte
+	{
+		[Description("Off")]
+		NoGuardianUse,
+
+		[Description("Freely use Guardian")]
+		GuardianFree,
+
+		[Description("Only with Hallowed Ground")]
+		HallowedGuardianFree,
+	}
+
+	[RotationConfig(CombatType.PvP, Name = "Guardian Usage", Segmented = true)]
+	public GuardianUsage GuardianUse { get; set; } = GuardianUsage.HallowedGuardianFree;
 
 	[Range(0, 1, ConfigUnitType.Percent)]
-	[RotationConfig(CombatType.PvP, Name = "Guardian HP Threshold", Parent = nameof(GuardianFree))]
+	[RotationConfig(CombatType.PvP, Name = "Guardian HP Threshold", Parent = nameof(GuardianUse), ParentValue = GuardianUsage.GuardianFree)]
 	public float GuardianThreshold { get; set; } = 0.7f;
 
-	[RotationConfig(CombatType.PvP, Name = "Use Guardian with only Hallowed Ground")]
-	public bool HallowedGuardianFree { get; set; } = true;
-
 	[Range(0, 1, ConfigUnitType.Percent)]
-	[RotationConfig(CombatType.PvP, Name = "Hallowed Guardian HP Threshold")]
+	[RotationConfig(CombatType.PvP, Name = "Hallowed Guardian HP Threshold", Parent = nameof(GuardianUse), ParentValue = GuardianUsage.HallowedGuardianFree)]
 	public float HallowedGuardianThreshold { get; set; } = 0.7f;
 	#endregion
 
@@ -42,22 +51,19 @@ public sealed class PLD_DefaultPvP : PaladinRotation
 	{
 		if (HasHostilesInMaxRange)
 		{
-			if (GuardianFree)
+			if (GuardianUse == GuardianUsage.GuardianFree)
 			{
-				if (GuardianPvP.CanUse(out action) && GuardianPvP.Target.Target.GetHealthRatio() <= GuardianThreshold)
+				if (GuardianPvP.CanUse(out action, skipStatusNeed: true) && GuardianPvP.Target.Target.GetHealthRatio() <= GuardianThreshold)
 				{
 					return true;
 				}
 			}
 
-			if (HallowedGuardianFree)
+			if (GuardianUse == GuardianUsage.HallowedGuardianFree)
 			{
-				if (StatusHelper.PlayerHasStatus(true, StatusID.HallowedGround_1302))
+				if (GuardianPvP.CanUse(out action) && GuardianPvP.Target.Target.GetHealthRatio() <= HallowedGuardianThreshold)
 				{
-					if (GuardianPvP.CanUse(out action) && GuardianPvP.Target.Target.GetHealthRatio() <= HallowedGuardianThreshold)
-					{
-						return true;
-					}
+					return true;
 				}
 			}
 		}

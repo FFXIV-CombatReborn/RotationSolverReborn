@@ -349,10 +349,14 @@ public partial class MainWindow
 		return config switch
 		{
 			RotationConfigBoolean => M3Widgets.SwitchSize(),
+			RotationConfigCombo combo when combo.IsSegmented => new Vector2(SegmentedWidth(combo), M3Widgets.SegmentedHeight),
 			RotationConfigCombo combo => new Vector2(ComboWidth(combo), M3Widgets.ComboHeight),
 			RotationConfigString => new Vector2(240f * Scale, M3Widgets.ComboHeight),
 			_ => new Vector2((Searchable.DRAG_WIDTH * Scale) + M3Widgets.SliderValueGutter("000.00%"), M3Widgets.ButtonHeight),
 		};
+
+		static float SegmentedWidth(RotationConfigCombo combo) =>
+			MathF.Min(M3Widgets.SegmentedWidth(combo.Segments), M3SettingRow.MaxControlWidth());
 
 		static float ComboWidth(RotationConfigCombo combo)
 		{
@@ -382,6 +386,18 @@ public partial class MainWindow
 	{
 		switch (config)
 		{
+			case RotationConfigCombo combo when combo.IsSegmented:
+				{
+					var index = SelectedComboIndex(combo);
+					var picked = M3Widgets.SegmentedButtons($"{id}_segmented", combo.Segments, index, controlWidth);
+					if (picked >= 0 && picked < combo.DisplayValues.Length)
+					{
+						combo.Value = combo.DisplayValues[picked];
+					}
+
+					break;
+				}
+
 			case RotationConfigCombo combo:
 				{
 					var names = combo.DisplayValues;

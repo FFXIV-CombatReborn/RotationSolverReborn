@@ -87,6 +87,8 @@ public sealed class RotationSolverPlugin : IAsyncDalamudPlugin
 		windowSystem.AddWindow(_firstStartTutorialWindow);
 		windowSystem.AddWindow(_updateNotesWindow);
 
+		M3WindowPresetReset.Apply(windowSystem);
+
 		Svc.PluginInterface.UiBuilder.OpenConfigUi += OnOpenConfigUi;
 		Svc.PluginInterface.UiBuilder.OpenMainUi += OnOpenConfigUi;
 		Svc.PluginInterface.UiBuilder.Draw += OnDraw;
@@ -320,8 +322,7 @@ public sealed class RotationSolverPlugin : IAsyncDalamudPlugin
 			return;
 		}
 
-		_mainWindow.IsOpen = true;
-		_mainWindow.Restore();
+		_mainWindow.OpenAndRestore();
 		if (tab.HasValue)
 		{
 			_mainWindow.SetActiveTab(tab.Value);
