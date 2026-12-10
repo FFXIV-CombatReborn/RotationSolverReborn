@@ -43,19 +43,16 @@ public partial class MainWindow : M3FoldWindow
 	}
 
 	public MainWindow()
-	: base("###rsrConfigWindow", "RSR Settings", DefaultSize, DefaultSizeConstraints)
+	: base("###rsrConfigWindow", "RSR - Settings", DefaultSize, DefaultSizeConstraints)
 	{
 		RespectCloseHotkey = true;
 
-		AllowPinning = false;
-		AllowClickthrough = false;
+		AllowPinning = true;
+		AllowClickthrough = true;
 	}
 
 	public override void OnOpen()
 	{
-		IsPinned = false;
-		IsClickthrough = false;
-
 		_enabledIncompatiblePlugins = [];
 		_crashPlugins = [];
 
@@ -228,8 +225,9 @@ public partial class MainWindow : M3FoldWindow
 			: _activeTab.GetDescription();
 		var clearWidth = searching ? M3Widgets.IconButtonSize + (4f * Scale) : 0f;
 
-		using var bar = M3TopAppBar.Begin(title, subtitle, _windowActions.Length, Brand, clearWidth, M3.Space1, MinimumActions);
+		using var bar = M3TopAppBar.Begin(title, subtitle, TotalWindowActionCount, Brand, clearWidth, M3.Space1, MinimumActions, ShowCloseButton, IsPinned, IsClickthrough, ShowWindowOptionsMenu);
 		SetActionBar(bar.ShownActions, bar.BarTop);
+		HandleHeaderInteraction(bar.Min, bar.Max);
 
 		if (searching)
 		{
@@ -261,7 +259,7 @@ public partial class MainWindow : M3FoldWindow
 	private void DrawBody(bool expanded)
 	{
 		using var child = ImRaii.Child("Rotation Solver Body", -Vector2.One, false,
-			ImGuiWindowFlags.NoScrollbar | ImGuiWindowFlags.NoScrollWithMouse);
+			ImGuiWindowFlags.NoScrollbar | ImGuiWindowFlags.NoScrollWithMouse | ClickthroughFlags);
 		if (!child)
 		{
 			return;
@@ -273,7 +271,7 @@ public partial class MainWindow : M3FoldWindow
 			DrawRailSearchField();
 		}
 
-		using var page = ImRaii.Child("Rotation Solver Page", -Vector2.One);
+		using var page = ImRaii.Child("Rotation Solver Page", -Vector2.One, false, ClickthroughFlags);
 		if (!page)
 		{
 			return;

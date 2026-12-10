@@ -1,3 +1,4 @@
+using Dalamud.Interface.Utility;
 using Dalamud.Interface.Utility.Raii;
 using RebornMaterial;
 using RotationSolver.Commands;
@@ -67,6 +68,10 @@ internal class StateControlWindow : M3Window
 
 	private float _baseHeight;
 	private float _minimumWidth;
+	private float? _windowOpacity;
+	private float? _backgroundBlur;
+	private bool _pushedOpacity;
+	private bool _resetSizeAndPos;
 
 	public StateControlWindow()
 		: base("RSR Autorotation###rsrStateControlWindow", BaseFlags)
@@ -75,13 +80,13 @@ internal class StateControlWindow : M3Window
 		SizeCondition = ImGuiCond.FirstUseEver;
 		RespectCloseHotkey = true;
 
-		AllowPinning = false;
-		AllowClickthrough = false;
+		AllowPinning = true;
+		AllowClickthrough = true;
 	}
 
 	internal bool IsMinimized => _fold.IsMinimized;
 
-	private static M3WindowBrand Brand => M3Brand.For("RSR Autorotation");
+	private static M3WindowBrand Brand => M3Brand.For("RSR - Autorotation");
 
 	private static float TabPadding => 4f * M3.Scale;
 
@@ -115,9 +120,6 @@ internal class StateControlWindow : M3Window
 
 	public override void OnOpen()
 	{
-		IsPinned = false;
-		IsClickthrough = false;
-
 		_indicatorPos = -1f;
 		_aoeIndicatorPos = -1f;
 		_tabTime = CurrentIndex() == ManualIndex ? 1f : 0f;
@@ -149,13 +151,21 @@ internal class StateControlWindow : M3Window
 		_tabShown = Ease(_tabTime);
 		_band = MathF.Round(TabHeight * _tabShown);
 
-		Flags = BaseFlags;
-		if (_fold.Prepare(this, Actions.Length, Brand))
+		Flags = BaseFlags
+			| (IsClickthrough ? ImGuiWindowFlags.NoInputs : ImGuiWindowFlags.None)
+			| (IsPinned ? ImGuiWindowFlags.NoMove | ImGuiWindowFlags.NoResize : ImGuiWindowFlags.None);
+		if (_fold.Prepare(this, Actions.Length, Brand, ShowCloseButton, IsPinned, IsClickthrough, true))
 		{
 			Position = null;
 			Size = DefaultSize;
 			SizeCondition = ImGuiCond.FirstUseEver;
 			SizeConstraints = null;
+		}
+
+		if (_windowOpacity is { } opacity)
+		{
+			ImGui.PushStyleVar(ImGuiStyleVar.Alpha, ImGui.GetStyle().Alpha * Math.Clamp(opacity, 0.1f, 1f));
+			_pushedOpacity = true;
 		}
 
 		if (!_fold.IsActive)
@@ -177,14 +187,27 @@ internal class StateControlWindow : M3Window
 
 	protected override void PostDrawThemed()
 	{
+		if (_pushedOpacity)
+		{
+			ImGui.PopStyleVar();
+			_pushedOpacity = false;
+		}
+
 		_fold.PopStyle();
 	}
 
 	public override void Draw()
 	{
 		_fold.BeginDraw();
+		ImGuiP.GetCurrentWindow().InheritNoInputs = IsClickthrough;
 
 		_windowPos = ImGui.GetWindowPos();
+		if (AllowBackgroundBlur && _backgroundBlur is { } blur && blur > 0f)
+		{
+			ImGuiHelpers.PrependBlurBehind(ImGui.GetWindowDrawList(), _windowPos, _windowPos + ImGui.GetWindowSize(),
+				Math.Clamp(blur, 0f, 1f) * 3f, _fold.Rounding);
+		}
+
 		_drawnBand = _band;
 		_placed = true;
 
@@ -194,7 +217,23 @@ internal class StateControlWindow : M3Window
 			DrawContent();
 		}
 
-		var pressed = _fold.DrawBar("##state_actions", Actions, Brand, out var closed, M3.Scheme.SurfaceContainerHigh);
+		var pressed = _fold.DrawBar("##state_actions", Actions, default, Brand, ShowCloseButton, IsPinned, IsClickthrough, true,
+			out var unpinned, out var closed, out var menuClicked, out var unclickthrough, M3.Scheme.SurfaceContainerHigh, clickthrough: IsClickthrough);
+		if (unpinned)
+		{
+			IsPinned = false;
+		}
+
+		if (unclickthrough)
+		{
+			IsClickthrough = false;
+		}
+
+		if (menuClicked)
+		{
+			ImGui.OpenPopup("##m3_window_options");
+		}
+
 		if (pressed == 0)
 		{
 			RotationSolverPlugin.ShowConfigWindow();
@@ -204,11 +243,32 @@ internal class StateControlWindow : M3Window
 		{
 			IsOpen = false;
 		}
+
+		if (M3WindowFold.DrawOptionsPopup(this, "##m3_window_options", ref _windowOpacity, ref _backgroundBlur))
+		{
+			_fold.Restore();
+			_resetSizeAndPos = true;
+		}
+
+		if (_resetSizeAndPos)
+		{
+			_resetSizeAndPos = false;
+			var resetSize = DefaultSize * ImGuiHelpers.GlobalScale;
+			var viewport = ImGui.GetWindowViewport();
+			if (viewport.IsNull)
+			{
+				viewport = ImGui.GetMainViewport();
+			}
+
+			var center = viewport.WorkPos + ((viewport.WorkSize - resetSize) * 0.5f);
+			ImGui.SetWindowSize(resetSize, ImGuiCond.Always);
+			ImGui.SetWindowPos(center, ImGuiCond.Always);
+		}
 	}
 
 	private void DrawContent()
 	{
-		using var content = _fold.BeginContent("##state_content");
+		using var content = _fold.BeginContent("##state_content", IsClickthrough);
 		if (!content)
 		{
 			return;
@@ -279,7 +339,7 @@ internal class StateControlWindow : M3Window
 		var s = M3.Scheme;
 		var drawList = ImGui.GetWindowDrawList();
 		var origin = ImGui.GetCursorScreenPos();
-		var pillSize = M3Widgets.WindowActionsSize(Actions.Length, Brand, 0f);
+		var pillSize = M3Widgets.WindowActionsSize(Actions.Length, Brand, 0f, ShowCloseButton, IsPinned, IsClickthrough, true);
 		var logoSize = 32f * scale;
 		var logoGap = 8f * M3.PaddingScale;
 		var pillGap = 6f * M3.PaddingScale;

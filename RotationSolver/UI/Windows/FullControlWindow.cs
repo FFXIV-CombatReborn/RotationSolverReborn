@@ -96,8 +96,6 @@ internal class FullControlWindow : FullCtrlWindow
 
 	private static readonly M3WindowAction HideSpecialsAction = new("##rsr_specials", FontAwesomeIcon.CompressAlt, "Hide the special buttons");
 	private static readonly M3WindowAction ShowSpecialsAction = new("##rsr_specials", FontAwesomeIcon.ExpandAlt, "Show the special buttons");
-	private static readonly M3WindowAction UnlockedAction = new("##rsr_lock", FontAwesomeIcon.LockOpen, "Lock the window in place");
-	private static readonly M3WindowAction LockedAction = new("##rsr_lock", FontAwesomeIcon.Lock, "Locked in place. Click to allow moving and resizing.");
 	private static readonly M3WindowAction SettingsAction = new("##rsr_settings", FontAwesomeIcon.Cog, "Open the settings");
 
 	private static float PanePadding => 6f * M3.PaddingScale;
@@ -113,12 +111,12 @@ internal class FullControlWindow : FullCtrlWindow
 	private static float SpecialGcdSize => SpecialGcdBaseSize * Service.Config.ControlWindowSpecialsScale;
 	private static float SpecialAbilitySize => SpecialAbilityBaseSize * Service.Config.ControlWindowSpecialsScale;
 
-	private static M3WindowBrand Brand => M3Brand.For("RSR Control");
+	private static M3WindowBrand Brand => M3Brand.For("RSR - Control");
 
-	private readonly M3WindowAction[] _actions = new M3WindowAction[3];
+	private readonly M3WindowAction[] _actions = new M3WindowAction[2];
 	private readonly M3WindowFold _fold = new();
 
-	private int _shownActions = 3;
+	private int _shownActions = 2;
 
 	private float _contentHeight;
 	private float _minimumWidth;
@@ -129,10 +127,16 @@ internal class FullControlWindow : FullCtrlWindow
 	private float _wideWidth;
 	private float _narrowWidth;
 	private float _pendingWidth;
+	private float? _windowOpacity;
+	private float? _backgroundBlur;
+	private bool _pushedOpacity;
+	private bool _resetSizeAndPos;
 
 	public FullControlWindow()
 		: base(nameof(FullControlWindow))
 	{
+		AllowPinning = true;
+		AllowClickthrough = true;
 	}
 
 	public override void OnOpen()
@@ -156,15 +160,23 @@ internal class FullControlWindow : FullCtrlWindow
 	protected override void PreDrawThemed()
 	{
 		base.PreDrawThemed();
-		Flags |= ImGuiWindowFlags.NoTitleBar;
+		Flags |= ImGuiWindowFlags.NoTitleBar
+			| (IsClickthrough ? ImGuiWindowFlags.NoInputs : ImGuiWindowFlags.None)
+			| (IsPinned ? ImGuiWindowFlags.NoMove | ImGuiWindowFlags.NoResize : ImGuiWindowFlags.None);
 
 		TrackSpecials();
 
-		if (_fold.Prepare(this, _shownActions, Brand))
+		if (_fold.Prepare(this, _shownActions, Brand, ShowCloseButton, IsPinned, IsClickthrough, true))
 		{
 			Position = null;
 			Size = null;
 			SizeConstraints = null;
+		}
+
+		if (_windowOpacity is { } opacity)
+		{
+			ImGui.PushStyleVar(ImGuiStyleVar.Alpha, ImGui.GetStyle().Alpha * Math.Clamp(opacity, 0.1f, 1f));
+			_pushedOpacity = true;
 		}
 
 		if (_fold.IsActive)
@@ -193,6 +205,12 @@ internal class FullControlWindow : FullCtrlWindow
 
 	protected override void PostDrawThemed()
 	{
+		if (_pushedOpacity)
+		{
+			ImGui.PopStyleVar();
+			_pushedOpacity = false;
+		}
+
 		_fold.PopStyle();
 		base.PostDrawThemed();
 	}
@@ -220,6 +238,13 @@ internal class FullControlWindow : FullCtrlWindow
 	public override void Draw()
 	{
 		_fold.BeginDraw();
+		ImGuiP.GetCurrentWindow().InheritNoInputs = IsClickthrough;
+		if (AllowBackgroundBlur && _backgroundBlur is { } blur && blur > 0f)
+		{
+			ImGuiHelpers.PrependBlurBehind(ImGui.GetWindowDrawList(), ImGui.GetWindowPos(), ImGui.GetWindowPos() + ImGui.GetWindowSize(),
+				Math.Clamp(blur, 0f, 1f) * 3f, _fold.Rounding);
+		}
+
 		if (!_fold.IsActive)
 		{
 			_openSize = ImGui.GetWindowSize();
@@ -232,20 +257,55 @@ internal class FullControlWindow : FullCtrlWindow
 		}
 
 		DrawWindowBar();
+		if (M3WindowFold.DrawOptionsPopup(this, "##m3_window_options", ref _windowOpacity, ref _backgroundBlur))
+		{
+			_fold.Restore();
+			_resetSizeAndPos = true;
+		}
+
+		if (_resetSizeAndPos)
+		{
+			_resetSizeAndPos = false;
+			var resetSize = DefaultSize * ImGuiHelpers.GlobalScale;
+			var viewport = ImGui.GetWindowViewport();
+			if (viewport.IsNull)
+			{
+				viewport = ImGui.GetMainViewport();
+			}
+
+			var center = viewport.WorkPos + ((viewport.WorkSize - resetSize) * 0.5f);
+			ImGui.SetWindowSize(resetSize, ImGuiCond.Always);
+			ImGui.SetWindowPos(center, ImGuiCond.Always);
+		}
 	}
 
 	private void DrawWindowBar()
 	{
 		var config = Service.Config;
-		bool locked = config.IsControlWindowLock;
 		bool specials = config.ShowControlWindowSpecials;
 
 		_actions[0] = specials ? HideSpecialsAction : ShowSpecialsAction;
-		_actions[1] = locked ? LockedAction : UnlockedAction;
-		_actions[2] = SettingsAction;
+		_actions[1] = SettingsAction;
 
-		var pressed = _fold.DrawBar("##rsr_control_actions", _actions.AsSpan(0, _shownActions), Brand, out var closed,
-			M3.Scheme.SurfaceContainerHigh, "Hide the Control window. Turn it back on in the UI settings.");
+		var pressed = _fold.DrawBar("##rsr_control_actions", _actions.AsSpan(0, _shownActions), default, Brand,
+			ShowCloseButton, IsPinned, IsClickthrough, true,
+			out var unpinned, out var closed, out var menuClicked, out var unclickthrough,
+			M3.Scheme.SurfaceContainerHigh, "Hide the Control window. Turn it back on in the UI settings.", IsClickthrough);
+
+		if (unpinned)
+		{
+			IsPinned = false;
+		}
+
+		if (unclickthrough)
+		{
+			IsClickthrough = false;
+		}
+
+		if (menuClicked)
+		{
+			ImGui.OpenPopup("##m3_window_options");
+		}
 
 		switch (pressed)
 		{
@@ -254,10 +314,6 @@ internal class FullControlWindow : FullCtrlWindow
 				break;
 
 			case 1:
-				config.IsControlWindowLock.Value = !locked;
-				break;
-
-			case 2:
 				RotationSolverPlugin.ShowConfigWindow();
 				break;
 		}
@@ -272,7 +328,7 @@ internal class FullControlWindow : FullCtrlWindow
 
 	private void DrawContent()
 	{
-		using var content = _fold.BeginContent("##rsr_control_content");
+		using var content = _fold.BeginContent("##rsr_control_content", IsClickthrough);
 		if (!content)
 		{
 			return;
@@ -391,10 +447,10 @@ internal class FullControlWindow : FullCtrlWindow
 		var compactWidth = MathF.Max(M3Widgets.SegmentedWidth(compact), aoeWidth);
 		var smallWidth = SmallSwitchWidth(compact);
 		var segmentHeight = M3Widgets.SegmentedHeight;
-		var fullBar = M3Widgets.WindowActionsSize(_actions.Length, Brand, 0f);
+		var fullBar = M3Widgets.WindowActionsSize(_actions.Length, Brand, 0f, ShowCloseButton, IsPinned, IsClickthrough, true);
 		var barSize = fullBar;
 		var shown = _actions.Length;
-		var kept = Service.Config.IsControlWindowLock ? 2 : 1;
+		const int kept = 1;
 		var origin = ImGui.GetCursorScreenPos();
 
 		bool icons;
@@ -410,8 +466,8 @@ internal class FullControlWindow : FullCtrlWindow
 		}
 		else
 		{
-			shown = M3Widgets.WindowActionsThatFit(_actions.Length, Brand, width, kept);
-			barSize = M3Widgets.WindowActionsSize(shown, Brand, 0f);
+			shown = M3Widgets.WindowActionsThatFit(_actions.Length, Brand, width, kept, ShowCloseButton, IsPinned, IsClickthrough, true);
+			barSize = M3Widgets.WindowActionsSize(shown, Brand, 0f, ShowCloseButton, IsPinned, IsClickthrough, true);
 
 			icons = width >= labelledWidth;
 			labelFont = width >= compactWidth ? null : M3.LabelSmall;
@@ -446,7 +502,7 @@ internal class FullControlWindow : FullCtrlWindow
 		var height = MathF.Max(rowHeight, aoeTop + segmentHeight);
 		ImGui.SetCursorScreenPos(new Vector2(origin.X, origin.Y + height));
 		ImGui.Dummy(new Vector2(width, 0f));
-		return (MathF.Max(smallWidth, M3Widgets.WindowActionsSize(kept, Brand, 0f).X), MathF.Max(labelledWidth, fullBar.X));
+		return (MathF.Max(smallWidth, M3Widgets.WindowActionsSize(kept, Brand, 0f, ShowCloseButton, IsPinned, IsClickthrough, true).X), MathF.Max(labelledWidth, fullBar.X));
 	}
 
 	private static float SmallSwitchWidth(ReadOnlySpan<M3Segment> state)
