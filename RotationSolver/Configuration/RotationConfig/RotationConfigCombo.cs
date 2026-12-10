@@ -1,4 +1,6 @@
-﻿namespace RotationSolver.Configuration.RotationConfig;
+﻿using RebornMaterial;
+
+namespace RotationSolver.Configuration.RotationConfig;
 
 internal class RotationConfigCombo : RotationConfigBase
 {
@@ -12,6 +14,10 @@ internal class RotationConfigCombo : RotationConfigBase
 	/// </summary>
 	public string[] EnumNames { get; }
 
+	public bool IsSegmented { get; }
+
+	public M3Segment[] Segments { get; }
+
 	/// <summary>
 	/// Initializes a new instance of the <see cref="RotationConfigCombo"/> class.
 	/// </summary>
@@ -20,23 +26,7 @@ internal class RotationConfigCombo : RotationConfigBase
 	public RotationConfigCombo(ICustomRotation rotation, PropertyInfo property)
 	: base(rotation, property)
 	{
-		if (!property.PropertyType.IsEnum)
-		{
-			throw new ArgumentException("Property type must be an enum", nameof(property));
-		}
-
-		List<string> names = [];
-		List<string> enumNames = [];
-		foreach (Enum v in Enum.GetValues(property.PropertyType))
-		{
-			var fieldInfo = property.PropertyType.GetField(v.ToString());
-			var descriptionAttribute = fieldInfo?.GetCustomAttribute<DescriptionAttribute>();
-			names.Add(descriptionAttribute?.Description ?? v.ToString());
-			enumNames.Add(v.ToString());
-		}
-
-		DisplayValues = [.. names];
-		EnumNames = [.. enumNames];
+		(DisplayValues, EnumNames, IsSegmented, Segments) = BuildOptions(property);
 	}
 
 	/// <summary>
@@ -47,6 +37,11 @@ internal class RotationConfigCombo : RotationConfigBase
 	public RotationConfigCombo(DutyRotation rotation, PropertyInfo property)
 	: base(rotation, property)
 	{
+		(DisplayValues, EnumNames, IsSegmented, Segments) = BuildOptions(property);
+	}
+
+	private static (string[] DisplayValues, string[] EnumNames, bool IsSegmented, M3Segment[] Segments) BuildOptions(PropertyInfo property)
+	{
 		if (!property.PropertyType.IsEnum)
 		{
 			throw new ArgumentException("Property type must be an enum", nameof(property));
@@ -62,8 +57,14 @@ internal class RotationConfigCombo : RotationConfigBase
 			enumNames.Add(v.ToString());
 		}
 
-		DisplayValues = [.. names];
-		EnumNames = [.. enumNames];
+		string[] displayValues = [.. names];
+		var isSegmented = property.GetCustomAttribute<RotationConfigAttribute>() is { Segmented: true }
+			&& displayValues.Length is >= 2 and <= 3;
+		var segments = isSegmented
+			? Array.ConvertAll(displayValues, static label => new M3Segment(label))
+			: [];
+
+		return (displayValues, [.. enumNames], isSegmented, segments);
 	}
 
 	/// <summary>

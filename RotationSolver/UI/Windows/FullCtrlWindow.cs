@@ -1,14 +1,14 @@
-﻿using Dalamud.Interface.Windowing;
+﻿using RebornMaterial;
 
 namespace RotationSolver.UI.Windows;
 
-internal abstract class FullCtrlWindow(string name) : Window(name, BaseFlags)
+internal abstract class FullCtrlWindow(string name) : M3Window(name, BaseFlags)
 {
 	public const ImGuiWindowFlags BaseFlags = ImGuiWindowFlags.NoScrollbar
 						| ImGuiWindowFlags.NoNav
 						| ImGuiWindowFlags.NoScrollWithMouse;
 
-	public override void PreDraw()
+	protected override void PreDrawThemed()
 	{
 		var config = Service.Config;
 		var bgColor = config.IsControlWindowLock
@@ -24,12 +24,12 @@ internal abstract class FullCtrlWindow(string name) : Window(name, BaseFlags)
 
 		ImGui.PushStyleVar(ImGuiStyleVar.WindowBorderSize, 0);
 
-		base.PreDraw();
+		base.PreDrawThemed();
 	}
 
-	public override void PostDraw()
+	protected override void PostDrawThemed()
 	{
-		base.PostDraw();
+		base.PostDrawThemed();
 		ImGui.PopStyleColor();
 		ImGui.PopStyleVar();
 	}

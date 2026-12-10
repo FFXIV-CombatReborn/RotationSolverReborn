@@ -285,7 +285,7 @@ internal partial class Configs
 		Filter = DutySpecificPvP)]
 	private static readonly bool _pvpGCDLockControl = true;
 
-	[ConditionBool, UI("Sprint with no target, even near enemies (Experimental)",
+	[ConditionBool, UI("Sprint with no target, even near enemies",
 		 Filter = DutySpecificPvP)]
 	private static readonly bool _pvpAllowSprintWithoutTarget = true;
 

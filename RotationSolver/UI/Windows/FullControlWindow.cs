@@ -120,8 +120,6 @@ internal class FullControlWindow : FullCtrlWindow
 
 	private int _shownActions = 3;
 
-	private M3Style.Scope _theme;
-
 	private float _contentHeight;
 	private float _minimumWidth;
 	private Vector2 _openSize;
@@ -155,11 +153,9 @@ internal class FullControlWindow : FullCtrlWindow
 		base.OnClose();
 	}
 
-	public override void PreDraw()
+	protected override void PreDrawThemed()
 	{
-		_theme = M3Style.Push(M3Window.DefaultDensity);
-
-		base.PreDraw();
+		base.PreDrawThemed();
 		Flags |= ImGuiWindowFlags.NoTitleBar;
 
 		TrackSpecials();
@@ -195,12 +191,10 @@ internal class FullControlWindow : FullCtrlWindow
 		}
 	}
 
-	public override void PostDraw()
+	protected override void PostDrawThemed()
 	{
 		_fold.PopStyle();
-		base.PostDraw();
-		_theme.Dispose();
-		_theme = default;
+		base.PostDrawThemed();
 	}
 
 	private void TrackSpecials()

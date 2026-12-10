@@ -10,7 +10,7 @@ using RotationSolver.UI.SearchableConfigs;
 
 namespace RotationSolver.UI.Windows;
 
-internal sealed class FirstStartTutorialWindow : Window
+internal sealed class FirstStartTutorialWindow : M3Window
 {
 	private const ImGuiWindowFlags BaseFlags = ImGuiWindowFlags.NoTitleBar
 		| ImGuiWindowFlags.NoCollapse
@@ -97,8 +97,6 @@ internal sealed class FirstStartTutorialWindow : Window
 	private const float PracticeSliderDefault = 30f;
 	private static bool _practiceToggle = PracticeToggleDefault;
 	private static float _practiceSlider = PracticeSliderDefault;
-
-	private M3Style.Scope _theme;
 
 	public FirstStartTutorialWindow()
 		: base("Rotation Solver Reborn Tutorial###rsrFirstStartTutorial", BaseFlags)
@@ -214,21 +212,11 @@ internal sealed class FirstStartTutorialWindow : Window
 		base.OnClose();
 	}
 
-	public override void PreDraw()
+	protected override void PreDrawThemed()
 	{
-		_theme = M3Style.Push(M3Window.DefaultDensity);
-
 		var viewport = ImGui.GetMainViewport();
 		ImGui.SetNextWindowSize(Vector2.Min(PreferredSize * M3.Scale, viewport.Size * 0.9f), ImGuiCond.FirstUseEver);
 		ImGui.SetNextWindowPos(viewport.Pos + (viewport.Size * 0.5f), ImGuiCond.Appearing, new Vector2(0.5f, 0.5f));
-		base.PreDraw();
-	}
-
-	public override void PostDraw()
-	{
-		base.PostDraw();
-		_theme.Dispose();
-		_theme = default;
 	}
 
 	public override void Draw()

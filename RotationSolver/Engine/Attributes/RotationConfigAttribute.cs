@@ -38,4 +38,6 @@ public class RotationConfigAttribute(CombatType type) : Attribute
 	/// Tooltip for this config.
 	/// </summary>
 	public string Tooltip { get; set; } = string.Empty;
+
+	public bool Segmented { get; set; }
 }

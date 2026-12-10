@@ -9,7 +9,7 @@ using System.Globalization;
 
 namespace RotationSolver.UI.Windows;
 
-internal sealed class UpdateNotesWindow : Window
+internal sealed class UpdateNotesWindow : M3Window
 {
 	private const ImGuiWindowFlags BaseFlags = ImGuiWindowFlags.NoTitleBar
 		| ImGuiWindowFlags.NoCollapse
@@ -57,8 +57,6 @@ internal sealed class UpdateNotesWindow : Window
 	private int _tab;
 	private bool _scrollToTop;
 	private bool _checkedForUpdate;
-
-	private M3Style.Scope _theme;
 
 	public UpdateNotesWindow()
 		: base("Rotation Solver Reborn Update Notes###rsrUpdateNotesWindow", BaseFlags)
@@ -145,21 +143,11 @@ internal sealed class UpdateNotesWindow : Window
 		base.OnClose();
 	}
 
-	public override void PreDraw()
+	protected override void PreDrawThemed()
 	{
-		_theme = M3Style.Push(M3Window.DefaultDensity);
-
 		var viewport = ImGui.GetMainViewport();
 		ImGui.SetNextWindowSize(Vector2.Min(PreferredSize * M3.Scale, viewport.Size * 0.9f), ImGuiCond.FirstUseEver);
 		ImGui.SetNextWindowPos(viewport.Pos + (viewport.Size * 0.5f), ImGuiCond.Appearing, new Vector2(0.5f, 0.5f));
-		base.PreDraw();
-	}
-
-	public override void PostDraw()
-	{
-		base.PostDraw();
-		_theme.Dispose();
-		_theme = default;
 	}
 
 	public override void Draw()
