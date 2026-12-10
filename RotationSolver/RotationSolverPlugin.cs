@@ -87,8 +87,6 @@ public sealed class RotationSolverPlugin : IAsyncDalamudPlugin
 		windowSystem.AddWindow(_firstStartTutorialWindow);
 		windowSystem.AddWindow(_updateNotesWindow);
 
-		M3WindowPresetReset.Apply(windowSystem);
-
 		Svc.PluginInterface.UiBuilder.OpenConfigUi += OnOpenConfigUi;
 		Svc.PluginInterface.UiBuilder.OpenMainUi += OnOpenConfigUi;
 		Svc.PluginInterface.UiBuilder.Draw += OnDraw;

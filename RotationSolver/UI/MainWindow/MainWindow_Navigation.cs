@@ -42,7 +42,7 @@ public partial class MainWindow
 	private void DrawNavigationColumn(float columnWidth, bool expanded, bool iconsOnly)
 	{
 		using var child = ImRaii.Child("Rotation Solver Side bar", new Vector2(columnWidth, -1f), false,
-			ImGuiWindowFlags.NoScrollbar | ImGuiWindowFlags.NoScrollWithMouse);
+			ImGuiWindowFlags.NoScrollbar | ImGuiWindowFlags.NoScrollWithMouse | ClickthroughFlags);
 		if (!child)
 		{
 			return;
@@ -69,7 +69,7 @@ public partial class MainWindow
 		var listHeight = MathF.Max(80f * Scale, ImGui.GetContentRegionAvail().Y - NavigationFooterHeight(iconsOnly));
 
 		using (var list = ImRaii.Child("Rotation Solver Nav List", new Vector2(-1f, listHeight), false,
-			iconsOnly ? ImGuiWindowFlags.NoScrollbar : ImGuiWindowFlags.None))
+			(iconsOnly ? ImGuiWindowFlags.NoScrollbar : ImGuiWindowFlags.None) | ClickthroughFlags))
 		{
 			if (list)
 			{
