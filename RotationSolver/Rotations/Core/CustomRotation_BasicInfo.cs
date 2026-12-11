@@ -175,6 +175,10 @@ public partial class CustomRotation : ICustomRotation
 
 	protected virtual void OnFrameUpdate() { }
 
+	protected virtual bool WaitingForActionUpdate => false;
+	protected virtual bool HoldAutomaticAbilities => WaitingForActionUpdate;
+	internal virtual bool TryUseAction(IAction action) => action.Use();
+
 	protected virtual bool ShouldDelayCommandAction(IBaseAction action) => false;
 
 	/// <summary>

@@ -54,7 +54,7 @@ public partial class CustomRotation
 			}
 		}
 
-		if (DataCenter.Job == Job.NIN && StatusHelper.PlayerHasStatus(true, StatusID.Mudra))
+		if (HoldAutomaticAbilities || (DataCenter.Job == Job.NIN && StatusHelper.PlayerHasStatus(true, StatusID.Mudra)))
 		{
 			return false;
 		}

@@ -30,6 +30,52 @@ public sealed class NIN_Reborn : NinjaRotation
 	private IBaseAction? _lastNinActionAim = null;
 	// Holds the next ninjutsu action to perform.
 	private IBaseAction? _ninActionAim = null;
+	private const long MudraUpdateTimeoutMs = 1000;
+	private IAction? _dispatchedStep;
+	private ActionID _stageAtDispatch;
+	private ActionID _dispatchedId;
+	private DateTime _dispatchTime;
+	private long _dispatchedAt;
+	private bool _sawActiveNinjutsu;
+
+	protected override bool WaitingForActionUpdate => _dispatchedStep != null
+		&& Environment.TickCount64 - _dispatchedAt < MudraUpdateTimeoutMs
+		&& AdjustId(ActionID.NinjutsuPvE) == _stageAtDispatch;
+
+	protected override bool HoldAutomaticAbilities => WaitingForActionUpdate
+		|| (_ninActionAim != null && !NoActiveNinjutsu && !RabbitMediumCurrent);
+
+	internal override bool TryUseAction(IAction action)
+	{
+		if (_ninActionAim == null || (action != _ninActionAim && action is not BaseAction { Setting.IsMudra: true }))
+		{
+			return action.Use();
+		}
+
+		var stage = AdjustId(ActionID.NinjutsuPvE);
+		if (_dispatchedStep == action && (stage != _stageAtDispatch
+			|| Environment.TickCount64 - _dispatchedAt < MudraUpdateTimeoutMs
+			|| DataCenter.AnyRecordedActionSince(_dispatchTime, [(ActionID)action.ID, _dispatchedId])))
+		{
+			return false;
+		}
+
+		var dispatchTime = DateTime.Now;
+		var dispatchedId = (ActionID)action.AdjustedID;
+		if (!action.Use())
+		{
+			return false;
+		}
+
+		_dispatchedStep = action;
+		_dispatchTime = dispatchTime;
+		_dispatchedId = dispatchedId;
+		_stageAtDispatch = stage;
+		_dispatchedAt = Environment.TickCount64;
+		_sawActiveNinjutsu |= stage != ActionID.NinjutsuPvE;
+		return true;
+	}
+
 	private static bool NoActiveNinjutsu => AdjustId(ActionID.NinjutsuPvE) == ActionID.NinjutsuPvE;
 	private static bool RabbitMediumCurrent => AdjustId(ActionID.NinjutsuPvE) == ActionID.RabbitMediumPvE;
 	private static bool FumaShurikenCurrent => AdjustId(ActionID.NinjutsuPvE) == ActionID.FumaShurikenPvE;
@@ -46,8 +92,8 @@ public sealed class NIN_Reborn : NinjaRotation
 	private bool SuitonWindow => ShadowWalkerNeeded && TrickAttackPvE.Cooldown.WillHaveOneCharge(10);
 	private bool KassatsuWindow => InTrickAttack || !TrickAction.IsEnabled || (IsShadowWalking && TrickAttackPvE.Cooldown.WillHaveOneCharge(5));
 
-	private bool KeepKassatsuinBurst => !StatusHelper.PlayerWillStatusEndGCD(2, 0, true, StatusID.Kassatsu) && HasKassatsu && !InTrickAttack && !IsExecutingMudra && TrickAction.IsEnabled;
-	private bool HoldEnhancedKassatsu => !IsExecutingMudra
+	private bool KeepKassatsuinBurst => !StatusHelper.PlayerWillStatusEndGCD(2, 0, true, StatusID.Kassatsu) && HasKassatsu && !InTrickAttack && !IsExecutingMudra && !_sawActiveNinjutsu && TrickAction.IsEnabled;
+	private bool HoldEnhancedKassatsu => !IsExecutingMudra && !_sawActiveNinjutsu
 		&& TrickAction.IsEnabled
 		&& !StatusHelper.PlayerWillStatusEndGCD(2, 0, true, StatusID.Kassatsu)
 		&& TrickAttackPvE.Cooldown.WillHaveOneCharge(StatusHelper.PlayerStatusTime(true, StatusID.Kassatsu));
@@ -75,6 +121,11 @@ public sealed class NIN_Reborn : NinjaRotation
 		if (remainTime > 6)
 		{
 			ClearNinjutsu();
+		}
+
+		if (WaitingForActionUpdate)
+		{
+			return null;
 		}
 
 		// Decision-making for ninjutsu actions based on remaining time until combat starts.
@@ -135,6 +186,20 @@ public sealed class NIN_Reborn : NinjaRotation
 
 	protected override void OnFrameUpdate()
 	{
+		if (_ninActionAim != null)
+		{
+			var stage = AdjustId(ActionID.NinjutsuPvE);
+			if (stage == ActionID.RabbitMediumPvE || (_sawActiveNinjutsu && stage == ActionID.NinjutsuPvE)
+				|| ((_ninActionAim == GokaMekkyakuPvE || _ninActionAim == HyoshoRanryuPvE) && !HasKassatsu))
+			{
+				ClearNinjutsu();
+			}
+			else if (stage != ActionID.NinjutsuPvE)
+			{
+				_sawActiveNinjutsu = true;
+			}
+		}
+
 		if (IsInCountdown)
 		{
 			return;
@@ -143,16 +208,12 @@ public sealed class NIN_Reborn : NinjaRotation
 		if (!InCombat && !CombatMudra)
 		{
 			ClearNinjutsu();
+			return;
 		}
 
-		if (IsLastAction(false, FumaShurikenPvE, KatonPvE, RaitonPvE, HyotonPvE, HutonPvE, DotonPvE, SuitonPvE)
-			|| (IsShadowWalking && (_ninActionAim == SuitonPvE || _ninActionAim == HutonPvE))
-			|| (_ninActionAim == GokaMekkyakuPvE && IsLastGCD(false, GokaMekkyakuPvE))
-			|| (_ninActionAim == HyoshoRanryuPvE && IsLastGCD(false, HyoshoRanryuPvE))
-			|| (_ninActionAim == GokaMekkyakuPvE && !HasKassatsu)
-			|| (_ninActionAim == HyoshoRanryuPvE && !HasKassatsu))
+		if (_ninActionAim == null && !NoActiveNinjutsu)
 		{
-			ClearNinjutsu();
+			return;
 		}
 
 		if ((InCombat && HasHostilesInMaxRange) || (CombatMudra && HasHostilesInMaxRange && TenPvE.Cooldown.CurrentCharges == TenPvE.Cooldown.MaxCharges))
@@ -335,7 +396,7 @@ public sealed class NIN_Reborn : NinjaRotation
 			return;
 		}
 
-		if (_ninActionAim != null && (StatusHelper.PlayerHasStatus(true, StatusID.Mudra)
+		if (_ninActionAim != null && (WaitingForActionUpdate || _sawActiveNinjutsu || StatusHelper.PlayerHasStatus(true, StatusID.Mudra)
 			|| IsLastAction(false, TenPvE, JinPvE, ChiPvE, TenPvE_18805, ChiPvE_18806, JinPvE_18807, FumaShurikenPvE_18873, FumaShurikenPvE_18874, FumaShurikenPvE_18875)))
 		{
 			return;
@@ -343,6 +404,7 @@ public sealed class NIN_Reborn : NinjaRotation
 
 		if (_ninActionAim != act)
 		{
+			_dispatchedStep = null;
 			_ninActionAim = act;
 		}
 	}
@@ -354,6 +416,8 @@ public sealed class NIN_Reborn : NinjaRotation
 		{
 			_lastNinActionAim = _ninActionAim;
 			_ninActionAim = null;
+			_dispatchedStep = null;
+			_sawActiveNinjutsu = false;
 		}
 	}
 

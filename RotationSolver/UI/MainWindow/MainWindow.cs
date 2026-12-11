@@ -10,7 +10,7 @@ using RebornMaterial;
 
 namespace RotationSolver.UI;
 
-public partial class MainWindow : M3FoldWindow
+public partial class MainWindow : M3FoldWindow, IWindowAppearance
 {
 	private static float Scale => M3.Scale;
 

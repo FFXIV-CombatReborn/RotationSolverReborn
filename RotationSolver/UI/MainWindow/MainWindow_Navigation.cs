@@ -172,7 +172,7 @@ public partial class MainWindow
 	private void DrawBrandCard(float width, bool expanded)
 	{
 		var scheme = M3.Scheme;
-		var size = MathF.Min(36f * Scale, width);
+		var size = MathF.Min(40f * Scale, width);
 		var height = size + (2f * M3.Space1);
 		var origin = ImGui.GetCursorScreenPos();
 		var max = origin + new Vector2(width, height);
@@ -191,22 +191,24 @@ public partial class MainWindow
 
 		M3Draw.FocusRing(origin, max, M3.ShapeMedium);
 
-		var logoMin = new Vector2(expanded ? origin.X + M3.Space1 : origin.X + ((width - size) * 0.5f), origin.Y + M3.Space1);
+		var logoMin = new Vector2(expanded ? origin.X + M3.Space2 : origin.X + ((width - size) * 0.5f), origin.Y + M3.Space1);
 		M3Brand.DrawLogo(drawList, logoMin, size);
 
 		if (expanded)
 		{
-			var textX = logoMin.X + size + M3.Space1;
-			var textWidth = MathF.Max(1f, max.X - textX - (2f * Scale));
+			var textX = logoMin.X + size + M3.Space2;
+			var textWidth = MathF.Max(1f, max.X - textX - M3.Space1);
 			var lineGap = 2f * Scale;
-			var titleFont = BrandTitleFont(textWidth);
+			var titleFont = M3.TitleMedium;
 
-			string title;
+			float titleSize;
 			float titleHeight;
 			using (ImRaii.PushFont(titleFont))
 			{
-				title = M3Navigation.Truncate(M3Brand.Name, textWidth);
-				titleHeight = ImGui.CalcTextSize(title).Y;
+				var measured = ImGui.CalcTextSize(M3Brand.Name);
+				var fit = measured.X > textWidth ? textWidth / measured.X : 1f;
+				titleSize = ImGui.GetFontSize() * fit;
+				titleHeight = measured.Y * fit;
 			}
 
 			string version;
@@ -218,10 +220,7 @@ public partial class MainWindow
 			}
 
 			var top = logoMin.Y + ((size - titleHeight - versionHeight - lineGap) * 0.5f);
-			using (ImRaii.PushFont(titleFont))
-			{
-				drawList.AddText(new Vector2(textX, top), M3.U32(scheme.OnSurface), title);
-			}
+			drawList.AddText(titleFont, titleSize, new Vector2(textX, top), M3.U32(scheme.OnSurface), M3Brand.Name);
 
 			using (ImRaii.PushFont(M3.LabelSmall))
 			{
@@ -252,23 +251,6 @@ public partial class MainWindow
 		{
 			SetActiveTab(MainWindowTab.About);
 		}
-	}
-
-	private static ImFontPtr BrandTitleFont(float textWidth)
-	{
-		var largest = 16f * M3.TextScale;
-		float titleWidth;
-		using (ImRaii.PushFont(M3.TitleMedium))
-		{
-			titleWidth = ImGui.CalcTextSize(M3Brand.Name).X;
-		}
-
-		if (titleWidth <= textWidth)
-		{
-			return M3.TitleMedium;
-		}
-
-		return M3Fonts.GetFont(MathF.Max(9f * M3.TextScale, MathF.Floor(MathF.Round(largest) * textWidth / titleWidth)));
 	}
 
 	private void DrawRotationCard(float wholeWidth, bool expanded, bool iconsOnly)
