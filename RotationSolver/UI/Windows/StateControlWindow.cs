@@ -7,7 +7,7 @@ using static RotationSolver.Configuration.ConfigTypes;
 
 namespace RotationSolver.UI.Windows;
 
-internal class StateControlWindow : M3Window
+internal class StateControlWindow : M3Window, IWindowAppearance
 {
 	private const ImGuiWindowFlags BaseFlags = ImGuiWindowFlags.NoTitleBar
 		| ImGuiWindowFlags.NoCollapse
@@ -68,10 +68,14 @@ internal class StateControlWindow : M3Window
 
 	private float _baseHeight;
 	private float _minimumWidth;
-	private float? _windowOpacity;
 	private float? _backgroundBlur;
-	private bool _pushedOpacity;
 	private bool _resetSizeAndPos;
+
+	public float? BackgroundBlur
+	{
+		get => _backgroundBlur;
+		set => _backgroundBlur = value;
+	}
 
 	public StateControlWindow()
 		: base("RSR Autorotation###rsrStateControlWindow", BaseFlags)
@@ -162,12 +166,6 @@ internal class StateControlWindow : M3Window
 			SizeConstraints = null;
 		}
 
-		if (_windowOpacity is { } opacity)
-		{
-			ImGui.PushStyleVar(ImGuiStyleVar.Alpha, ImGui.GetStyle().Alpha * Math.Clamp(opacity, 0.1f, 1f));
-			_pushedOpacity = true;
-		}
-
 		if (!_fold.IsActive)
 		{
 			if (_placed && _band != _drawnBand)
@@ -187,12 +185,6 @@ internal class StateControlWindow : M3Window
 
 	protected override void PostDrawThemed()
 	{
-		if (_pushedOpacity)
-		{
-			ImGui.PopStyleVar();
-			_pushedOpacity = false;
-		}
-
 		_fold.PopStyle();
 	}
 
@@ -244,7 +236,10 @@ internal class StateControlWindow : M3Window
 			IsOpen = false;
 		}
 
-		if (M3WindowFold.DrawOptionsPopup(this, "##m3_window_options", ref _windowOpacity, ref _backgroundBlur))
+		var windowOpacity = WindowOpacity;
+		var optionsChanged = M3WindowFold.DrawOptionsPopup(this, "##m3_window_options", ref windowOpacity, ref _backgroundBlur);
+		WindowOpacity = windowOpacity;
+		if (optionsChanged)
 		{
 			_fold.Restore();
 			_resetSizeAndPos = true;

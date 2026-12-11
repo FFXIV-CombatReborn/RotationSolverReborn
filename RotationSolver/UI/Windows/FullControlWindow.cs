@@ -8,7 +8,7 @@ using RotationSolver.Updaters;
 
 namespace RotationSolver.UI.Windows;
 
-internal class FullControlWindow : FullCtrlWindow
+internal class FullControlWindow : FullCtrlWindow, IWindowAppearance
 {
 	private const string StatusPaneId = "##rsr_control_status";
 	private const string SpecialsPaneId = "##rsr_control_specials";
@@ -127,10 +127,14 @@ internal class FullControlWindow : FullCtrlWindow
 	private float _wideWidth;
 	private float _narrowWidth;
 	private float _pendingWidth;
-	private float? _windowOpacity;
 	private float? _backgroundBlur;
-	private bool _pushedOpacity;
 	private bool _resetSizeAndPos;
+
+	public float? BackgroundBlur
+	{
+		get => _backgroundBlur;
+		set => _backgroundBlur = value;
+	}
 
 	public FullControlWindow()
 		: base(nameof(FullControlWindow))
@@ -173,12 +177,6 @@ internal class FullControlWindow : FullCtrlWindow
 			SizeConstraints = null;
 		}
 
-		if (_windowOpacity is { } opacity)
-		{
-			ImGui.PushStyleVar(ImGuiStyleVar.Alpha, ImGui.GetStyle().Alpha * Math.Clamp(opacity, 0.1f, 1f));
-			_pushedOpacity = true;
-		}
-
 		if (_fold.IsActive)
 		{
 			return;
@@ -205,12 +203,6 @@ internal class FullControlWindow : FullCtrlWindow
 
 	protected override void PostDrawThemed()
 	{
-		if (_pushedOpacity)
-		{
-			ImGui.PopStyleVar();
-			_pushedOpacity = false;
-		}
-
 		_fold.PopStyle();
 		base.PostDrawThemed();
 	}
@@ -257,7 +249,10 @@ internal class FullControlWindow : FullCtrlWindow
 		}
 
 		DrawWindowBar();
-		if (M3WindowFold.DrawOptionsPopup(this, "##m3_window_options", ref _windowOpacity, ref _backgroundBlur))
+		var windowOpacity = WindowOpacity;
+		var optionsChanged = M3WindowFold.DrawOptionsPopup(this, "##m3_window_options", ref windowOpacity, ref _backgroundBlur);
+		WindowOpacity = windowOpacity;
+		if (optionsChanged)
 		{
 			_fold.Restore();
 			_resetSizeAndPos = true;

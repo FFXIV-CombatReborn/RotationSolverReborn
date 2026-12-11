@@ -139,7 +139,7 @@ namespace RotationSolver.Commands
 
 				var pulse = CapturePulseSlots(nextAction);
 
-				if (nextAction.Use())
+				if (DataCenter.CurrentRotation is CustomRotation rotation ? rotation.TryUseAction(nextAction) : nextAction.Use())
 				{
 
 					_lastActionID = nextAction.AdjustedID;
