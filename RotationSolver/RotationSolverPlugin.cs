@@ -52,7 +52,7 @@ public sealed class RotationSolverPlugin : IAsyncDalamudPlugin
 	{
 		ECommonsMain.Init(pluginInterface, this, ECommons.Module.DalamudReflector, ECommons.Module.ObjectFunctions);
 
-		M3.ElementBaseline = 0.75f;
+		M3.ElementBaseline = M3Appearance.StandardElementBaseline;
 		M3.Initialize(pluginInterface, Service.Config);
 		M3Tooltip.Handler = ImguiTooltips.ShowTooltip;
 
@@ -260,7 +260,7 @@ public sealed class RotationSolverPlugin : IAsyncDalamudPlugin
 			return;
 		}
 
-		M3Window.DefaultDensity = Service.Config.UiCompactLayout ? M3Density.Tight : M3Density.Compact;
+		M3Appearance.ApplyDensity();
 		M3.BeginFrame();
 		if (_restoreMainWindowPending)
 		{

@@ -94,12 +94,6 @@ public partial class MainWindow : M3FoldWindow, IWindowAppearance
 		ClearSearch();
 	}
 
-	protected override void DrawAlways()
-	{
-		_windowPos = ImGui.GetWindowPos();
-		_windowSize = ImGui.GetWindowSize();
-	}
-
 	protected override void DrawLast()
 	{
 		DrawResetDialog();
@@ -317,8 +311,12 @@ public partial class MainWindow : M3FoldWindow, IWindowAppearance
 				DrawBasic();
 				break;
 
-			case MainWindowTab.UI:
-				DrawUI();
+			case MainWindowTab.Appearance:
+				DrawAppearance();
+				break;
+
+			case MainWindowTab.Windows:
+				DrawWindows();
 				break;
 
 			case MainWindowTab.Auto:

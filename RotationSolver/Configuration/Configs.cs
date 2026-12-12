@@ -54,8 +54,6 @@ internal partial class Configs : IPluginConfiguration, IM3Settings
 	public bool ControlWindowLinkAutoFull { get; set; } = false;
 	public bool ControlWindowLinkManualCleave { get; set; } = false;
 
-	public bool IsMainWindowLock { get; set; } = false;
-
 	private const float OldDefaultSpacing = 1.5f;
 
 	public bool SpacingDefaultUpdated { get; set; } = false;

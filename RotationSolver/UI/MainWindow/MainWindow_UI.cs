@@ -5,7 +5,7 @@ namespace RotationSolver.UI;
 
 public partial class MainWindow
 {
-	private void DrawUI()
+	private void DrawAppearance()
 	{
 		_UIHeader?.Draw();
 
@@ -81,6 +81,15 @@ public partial class MainWindow
 		}
 	}
 
+	private static void DrawWindows()
+	{
+		using (M3Card.Begin("windows_additional", "Additional Windows", FontAwesomeIcon.WindowRestore, M3.Scheme.Secondary,
+			subtitle: "The State, Control, Next Action, Intercepted Action and Action Timeline windows."))
+		{
+			_allSearchable.DrawItems(Configs.UiWindows);
+		}
+	}
+
 	private static readonly CollapsingHeaderGroup _UIHeader = BuildHeaderGroup(
 		new Dictionary<Func<string>, Action>
 		{
@@ -93,16 +102,11 @@ public partial class MainWindow
 				DrawCustomizeUI
 			},
 			{
-				() => UiString.ConfigWindow_UI_Windows.GetDescription(),
-				() => _allSearchable.DrawItems(Configs.UiWindows)
-			},
-			{
 				() => UiString.ConfigWindow_UI_Hotbars.GetDescription(),
 				() => _allSearchable.DrawItems(Configs.UiHotbars)
 			},
 		},
 		(UiString.ConfigWindow_UI_Information, FontAwesomeIcon.InfoCircle),
 		(UiString.ConfigWindow_UI_Customize, FontAwesomeIcon.Palette),
-		(UiString.ConfigWindow_UI_Windows, FontAwesomeIcon.WindowRestore),
 		(UiString.ConfigWindow_UI_Hotbars, FontAwesomeIcon.Th));
 }

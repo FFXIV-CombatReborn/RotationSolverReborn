@@ -107,10 +107,10 @@ public partial class MainWindow
 		[Configs.BasicTimer] = new(MainWindowTab.Basic, _baseHeader, UiString.ConfigWindow_Basic_Timer),
 		[Configs.BasicCommands] = new(MainWindowTab.Basic, _baseHeader, UiString.ConfigWindow_Basic_Commands),
 
-		[Configs.UiInformation] = new(MainWindowTab.UI, _UIHeader, UiString.ConfigWindow_UI_Information),
-		[Configs.UiCustomize] = new(MainWindowTab.UI, _UIHeader, UiString.ConfigWindow_UI_Customize),
-		[Configs.UiWindows] = new(MainWindowTab.UI, _UIHeader, UiString.ConfigWindow_UI_Windows),
-		[Configs.UiHotbars] = new(MainWindowTab.UI, _UIHeader, UiString.ConfigWindow_UI_Hotbars),
+		[Configs.UiInformation] = new(MainWindowTab.Appearance, _UIHeader, UiString.ConfigWindow_UI_Information),
+		[Configs.UiCustomize] = new(MainWindowTab.Appearance, _UIHeader, UiString.ConfigWindow_UI_Customize),
+		[Configs.UiWindows] = new(MainWindowTab.Windows, null, null),
+		[Configs.UiHotbars] = new(MainWindowTab.Appearance, _UIHeader, UiString.ConfigWindow_UI_Hotbars),
 
 		[Configs.BasicAutoSwitch] = new(MainWindowTab.Auto, _autoHeader, UiString.ConfigWindow_Basic_AutoSwitch),
 		[Configs.AutoActionUsage] = new(MainWindowTab.Auto, _autoHeader, UiString.ConfigWindow_Auto_ActionUsage),

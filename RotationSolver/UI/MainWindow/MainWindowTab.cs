@@ -28,8 +28,11 @@ internal enum MainWindowTab : byte
 	[Description("Timing and command settings.")]
 	Basic,
 
-	[Description("Appearance, windows and hotbar settings.")]
-	UI,
+	[Description("Accent color, sizes, hotbars and window options.")]
+	Appearance,
+
+	[Description("The extra windows RSR can show, and their options.")]
+	Windows,
 
 	[Description("How RSR uses actions, items, heals and raises, and when it turns on and off.")]
 	Auto,
@@ -64,7 +67,8 @@ internal static class MainWindowTabExtensions
 			MainWindowTab.Actions => FontAwesomeIcon.Bolt,
 			MainWindowTab.List => FontAwesomeIcon.ListUl,
 			MainWindowTab.Basic => FontAwesomeIcon.SlidersH,
-			MainWindowTab.UI => FontAwesomeIcon.Desktop,
+			MainWindowTab.Appearance => FontAwesomeIcon.Palette,
+			MainWindowTab.Windows => FontAwesomeIcon.WindowRestore,
 			MainWindowTab.Auto => FontAwesomeIcon.Robot,
 			MainWindowTab.Target => FontAwesomeIcon.Crosshairs,
 			MainWindowTab.Duty => FontAwesomeIcon.Shield,
@@ -87,7 +91,8 @@ internal static class MainWindowTabExtensions
 			MainWindowTab.Actions => "技能",
 			MainWindowTab.List => "列表",
 			MainWindowTab.Basic => "基础",
-			MainWindowTab.UI => "界面",
+			MainWindowTab.Appearance => "外观",
+			MainWindowTab.Windows => "窗口",
 			MainWindowTab.Auto => "自动",
 			MainWindowTab.Target => "目标",
 			MainWindowTab.Extra => "额外",

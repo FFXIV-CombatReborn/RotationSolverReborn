@@ -117,7 +117,7 @@ internal sealed class FirstStartTutorialWindow : M3Window
 			new("UI Customization", FontAwesomeIcon.Palette, Chapter.GettingStarted,
 				"Every RSR window takes its colors from a single accent color. Pick one you like and set the text and element sizes; this tour updates as you go.",
 				DrawAppearance,
-				[new("Open the UI page", MainWindowTab.UI)]),
+				[new("Open the Appearance page", MainWindowTab.Appearance)]),
 
 			new("Turning RSR on", FontAwesomeIcon.PowerOff, Chapter.GettingStarted,
 				"RSR is always in one of a few modes. It does nothing until autorotation is activated, and it can switch itself off again after combat.",
@@ -151,7 +151,7 @@ internal sealed class FirstStartTutorialWindow : M3Window
 			new("Overlays", FontAwesomeIcon.Desktop, Chapter.Configure,
 				"Optional windows that show what RSR is doing, and teaching mode, which lights up the next action on your hotbars.",
 				DrawOverlaysStep,
-				[new("Open the UI page", MainWindowTab.UI)]),
+				[new("Open the Windows page", MainWindowTab.Windows), new("Open the Appearance page", MainWindowTab.Appearance)]),
 
 			new("Lists and duties", FontAwesomeIcon.ListUl, Chapter.Configure,
 				"Lists that tell every job how to react to certain statuses and actions, plus switches for specific kinds of content.",
@@ -726,7 +726,7 @@ internal sealed class FirstStartTutorialWindow : M3Window
 		}
 
 		Gap(8f);
-		DrawNote("All of these are on the UI page too: the color, sizes and descriptions under Customize UI, and the tips under Information.");
+		DrawNote("All of these are on the Appearance page too: the color, sizes and descriptions under Customize UI, and the tips under Information.");
 	}
 
 	private static void DrawModes()
@@ -756,7 +756,7 @@ internal sealed class FirstStartTutorialWindow : M3Window
 				"From chat or a macro: /rotation Auto, /rotation Manual, /rotation TargetOnly and /rotation Off. /rsr works anywhere /rotation does.",
 				"The state window: /rotation Control opens a small Auto / Manual / Off switch you can leave on screen.",
 				"The server info bar: the RSR entry at the top of the screen shows the current state, and clicking it cycles through states.",
-				"The Control window (UI page) puts the state, the rotation's status and the special commands on screen during combat.");
+				"The Control window (Windows page) puts the state, the rotation's status and the special commands on screen during combat.");
 
 			Gap(4f);
 			if (M3Widgets.Button("##tutorial_open_state_window", "Open the state window", M3ButtonStyle.Tonal, FontAwesomeIcon.ToggleOn))
@@ -1062,7 +1062,7 @@ internal sealed class FirstStartTutorialWindow : M3Window
 				Service.Config.TeachingMode);
 		}
 
-		DrawNote("Sizes, colors and locks for all of these are on the UI page, along with the server info bar entry and toast notifications.");
+		DrawNote("Sizes and locks for all of these are on the Windows page. Colors, the server info bar entry and toast notifications are on the Appearance page.");
 	}
 
 	private static void DrawListsStep()

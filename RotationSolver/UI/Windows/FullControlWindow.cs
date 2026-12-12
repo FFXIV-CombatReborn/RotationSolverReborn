@@ -285,7 +285,7 @@ internal class FullControlWindow : FullCtrlWindow, IWindowAppearance
 		var pressed = _fold.DrawBar("##rsr_control_actions", _actions.AsSpan(0, _shownActions), default, Brand,
 			ShowCloseButton, IsPinned, IsClickthrough, true,
 			out var unpinned, out var closed, out var menuClicked, out var unclickthrough,
-			M3.Scheme.SurfaceContainerHigh, "Hide the Control window. Turn it back on in the UI settings.", IsClickthrough);
+			M3.Scheme.SurfaceContainerHigh, "Hide the Control window. Turn it back on in the Windows settings.", IsClickthrough);
 
 		if (unpinned)
 		{

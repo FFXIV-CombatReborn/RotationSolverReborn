@@ -51,16 +51,16 @@ public partial class MainWindow
 
 			ImGui.SameLine(0f, M3.Space2);
 
-			if (M3Widgets.Button("##about_kofi", "Ko-fi", M3ButtonStyle.Tonal, FontAwesomeIcon.MugHot))
+			if (M3Support.DiscordButton("##about_discord"))
 			{
-				OpenLinkSafely("https://ko-fi.com/ltscombatreborn");
+				OpenLinkSafely(DiscordUrl);
 			}
 
 			ImGui.SameLine(0f, M3.Space2);
 
-			if (M3Widgets.Button("##about_discord", "Discord", M3ButtonStyle.Outlined, FontAwesomeIcon.Comments))
+			if (M3Support.KofiButton("##about_kofi"))
 			{
-				OpenLinkSafely("https://discord.gg/r9V4RHYt6v");
+				OpenLinkSafely(M3Support.KofiUrl);
 			}
 
 			var clickingCount = OtherConfiguration.RotationSolverRecord.ClickingCount;
@@ -319,16 +319,16 @@ public partial class MainWindow
 
 		ImGui.SameLine(0f, M3.Space2);
 
-		if (M3Widgets.Button("##links_discord", "Discord", M3ButtonStyle.Outlined, FontAwesomeIcon.Comments))
+		if (M3Support.DiscordButton("##links_discord"))
 		{
-			OpenLinkSafely("https://discord.gg/r9V4RHYt6v");
+			OpenLinkSafely(DiscordUrl);
 		}
 
 		ImGui.SameLine(0f, M3.Space2);
 
-		if (M3Widgets.Button("##links_kofi", "Ko-fi", M3ButtonStyle.Outlined, FontAwesomeIcon.MugHot))
+		if (M3Support.KofiButton("##links_kofi"))
 		{
-			OpenLinkSafely("https://ko-fi.com/ltscombatreborn");
+			OpenLinkSafely(M3Support.KofiUrl);
 		}
 	}
 }
