@@ -2,6 +2,23 @@
   "tagline": "Just minor updates til Evercold",
   "entries": [
     {
+      "version": "7.5.8.20",
+      "title": "Sage, Bard and settings fixes",
+      "date": "December 12, 2026",
+      "sections": [
+        {
+          "title": "Fixes",
+          "icon": "Bug",
+          "items": [
+            "Sage (Reborn) - fixed opener logic for DOT application stuff.",
+            "Bard (Reborn) - fixed first song timing.",
+            "Bard (Reborn) - fixed dot application being overwritten in the rotation algorithm by refulgent proc.",
+            "Fixed rotation settings not saving correctly when the settings internal names are the same across variants of the same job."
+          ]
+        }
+      ]
+    },
+    {
       "version": "7.5.8.16",
       "title": "Ninja mudra fixes",
       "date": "December 5, 2026",

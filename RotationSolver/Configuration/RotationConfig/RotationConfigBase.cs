@@ -142,11 +142,11 @@ internal abstract class RotationConfigBase : IRotationConfig
 			Type = CombatType.None;
 			Parent = string.Empty;
 		}
+	}
 
-		if (Service.Config.RotationConfigurations.TryGetValue(Name, out var value))
-		{
-			SetValue(value);
-		}
+	internal void ApplyStoredValue()
+	{
+		SetValue(Value);
 	}
 	protected RotationConfigBase(DutyRotation rotation, PropertyInfo property)
 	{
@@ -249,8 +249,7 @@ internal abstract class RotationConfigBase : IRotationConfig
 				}
 			}
 
-			PluginLog.Warning($"Invalid enum value '{value}' for type '{type.Name}'. Using default value.");
-			return Enum.GetValues(type).GetValue(0) ?? throw new InvalidOperationException($"No default value available for enum type '{type.Name}'.");
+			throw new FormatException($"Invalid enum value '{value}' for type '{type.Name}'.");
 		}
 		else if (type == typeof(bool))
 		{

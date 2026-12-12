@@ -27,6 +27,8 @@ public sealed class RotationSolverPlugin : IAsyncDalamudPlugin
 	private bool windowAppearancePending;
 
 	private static MainWindow? _mainWindow;
+	private static bool _restoreMainWindowPending;
+	private static bool _restoreStateWindowPending;
 	private static FullControlWindow? _fullControlWindow;
 	private static NextActionWindow? _nextActionWindow;
 	private static InterceptedActionWindow? _interceptedActionWindow;
@@ -260,6 +262,18 @@ public sealed class RotationSolverPlugin : IAsyncDalamudPlugin
 
 		M3Window.DefaultDensity = Service.Config.UiCompactLayout ? M3Density.Tight : M3Density.Compact;
 		M3.BeginFrame();
+		if (_restoreMainWindowPending)
+		{
+			_restoreMainWindowPending = false;
+			_mainWindow?.Restore();
+		}
+
+		if (_restoreStateWindowPending)
+		{
+			_restoreStateWindowPending = false;
+			_stateControlWindow?.Restore();
+		}
+
 		if (windowAppearance.Sync(windowSystem, Service.Config.WindowOpacities, Service.Config.WindowBlurs))
 		{
 			windowAppearancePending = true;
@@ -291,7 +305,7 @@ public sealed class RotationSolverPlugin : IAsyncDalamudPlugin
 	{
 		if (_mainWindow is { IsOpen: true, IsMinimized: true })
 		{
-			_mainWindow.Restore();
+			_restoreMainWindowPending = true;
 			return;
 		}
 
@@ -302,7 +316,7 @@ public sealed class RotationSolverPlugin : IAsyncDalamudPlugin
 	{
 		if (_stateControlWindow is { IsOpen: true, IsMinimized: true })
 		{
-			_stateControlWindow.Restore();
+			_restoreStateWindowPending = true;
 			return;
 		}
 

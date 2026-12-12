@@ -481,6 +481,14 @@ internal static class RotationUpdater
 
 	public static void ChangeRotation(ICustomRotation rotation)
 	{
+		foreach (var config in rotation.Configs.Configs)
+		{
+			if (config is RotationConfigBase baseConfig)
+			{
+				baseConfig.ApplyStoredValue();
+			}
+		}
+
 		DataCenter.CurrentRotation = rotation;
 
 		try
