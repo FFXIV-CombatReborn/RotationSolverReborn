@@ -219,7 +219,10 @@ internal abstract class RotationConfigBase : IRotationConfig
 		}
 		catch (Exception ex)
 		{
-			PluginLog.Error($"Failed to convert type: {ex.Message}");
+			if (!type.IsEnum || ex is not FormatException)
+			{
+				PluginLog.Error($"Failed to convert type: {ex.Message}");
+			}
 			try
 			{
 				_property.SetValue(currentRotation, ChangeType(DefaultValue, type));
