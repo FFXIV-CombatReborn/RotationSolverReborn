@@ -49,6 +49,8 @@ public sealed class BRD_Reborn : BardRotation
 	[RotationConfig(CombatType.PvE, Name = "Prevent the use of defense abilties during burst")]
 	private bool BurstDefense { get; set; } = true;
 
+	private static bool OpenerDots => InCombat && CombatElapsedLess(7.5f);
+
 	private float WANDRemainTime => 45 - WANDTime;
 	private float MAGERemainTime => 45 - MAGETime;
 	private float ARMYRemainTime => 45 - ARMYTime;
@@ -252,29 +254,34 @@ public sealed class BRD_Reborn : BardRotation
 			}
 		}
 
-		if (Song == Song.None)
+		if (TryOpeningSong(out act))
 		{
-			if (TrySongTrackAction(FirstSong, out act))
-			{
-				return true;
-			}
-
-			if (TrySongTrackAction(SecondSong, out act))
-			{
-				return true;
-			}
-
-			if (TrySongTrackAction(ThirdSong, out act))
-			{
-				return true;
-			}
+			return true;
 		}
 
 		return base.GeneralAbility(nextGCD, out act);
 	}
 
+	private bool TryOpeningSong(out IAction? act)
+	{
+		act = null;
+		if (!InCombat || Song != Song.None)
+		{
+			return false;
+		}
+
+		return TrySongTrackAction(FirstSong, out act)
+			|| TrySongTrackAction(SecondSong, out act)
+			|| TrySongTrackAction(ThirdSong, out act);
+	}
+
 	protected override bool AttackAbility(IAction nextGCD, out IAction? act)
 	{
+		if (TryOpeningSong(out act))
+		{
+			return true;
+		}
+
 		if (IsBurst && Song != Song.None && MagesBalladPvE.EnoughLevel)
 		{
 			if (((!RadiantFinalePvE.EnoughLevel && !RagingStrikesPvE.Cooldown.IsCoolingDown)
@@ -468,7 +475,7 @@ public sealed class BRD_Reborn : BardRotation
 
 		if (StormbitePvE.EnoughLevel)
 		{
-			if (StormbitePvE.CanUse(out act))
+			if (StormbitePvE.CanUse(out act, skipStatusProvideCheck: OpenerDots))
 			{
 				if ((DOTBoss && StormbitePvE.Target.Target.IsBossFromIcon()) || !DOTBoss)
 				{
@@ -481,7 +488,7 @@ public sealed class BRD_Reborn : BardRotation
 		}
 		if (CausticBitePvE.EnoughLevel)
 		{
-			if (CausticBitePvE.CanUse(out act))
+			if (CausticBitePvE.CanUse(out act, skipStatusProvideCheck: OpenerDots))
 			{
 				if ((DOTBoss && CausticBitePvE.Target.Target.IsBossFromIcon()) || !DOTBoss)
 				{
