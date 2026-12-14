@@ -70,6 +70,7 @@ internal class StateControlWindow : M3Window, IWindowAppearance
 	private float _minimumWidth;
 	private float? _backgroundBlur;
 	private bool _resetSizeAndPos;
+	private bool _foldDisabledFade;
 
 	public float? BackgroundBlur
 	{
@@ -134,6 +135,7 @@ internal class StateControlWindow : M3Window, IWindowAppearance
 	public override void OnClose()
 	{
 		_fold.Reset();
+		UpdateFoldFade(false);
 		base.OnClose();
 	}
 
@@ -183,9 +185,24 @@ internal class StateControlWindow : M3Window, IWindowAppearance
 		}
 	}
 
+	private void UpdateFoldFade(bool active)
+	{
+		if (active && !DisableFadeInFadeOut)
+		{
+			DisableFadeInFadeOut = true;
+			_foldDisabledFade = true;
+		}
+		else if (!active && _foldDisabledFade)
+		{
+			DisableFadeInFadeOut = false;
+			_foldDisabledFade = false;
+		}
+	}
+
 	protected override void PostDrawThemed()
 	{
 		_fold.PopStyle();
+		UpdateFoldFade(_fold.IsActive);
 	}
 
 	public override void Draw()
@@ -245,7 +262,7 @@ internal class StateControlWindow : M3Window, IWindowAppearance
 			_resetSizeAndPos = true;
 		}
 
-		if (_resetSizeAndPos)
+		if (_resetSizeAndPos && !_fold.IsActive)
 		{
 			_resetSizeAndPos = false;
 			var resetSize = DefaultSize * ImGuiHelpers.GlobalScale;
