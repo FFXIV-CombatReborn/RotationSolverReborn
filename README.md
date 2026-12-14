@@ -7,7 +7,7 @@
 ![Github License](https://img.shields.io/github/license/FFXIV-CombatReborn/RotationSolverReborn.svg?label=License&style=for-the-badge)
 [![](https://dcbadge.limes.pink/api/server/p54TZMPnC9)](https://discord.gg/p54TZMPnC9)
 
-[![Crowdin](https://badges.crowdin.net/rotation-solver-reborn/localized.svg)](https://crowdin.com)
+[![Crowdin](https://badges.crowdin.net/rotation-solver-reborn/localized.svg)](https://crowdin.com/project/rotation-solver-reborn/)
 
 This tool is designed to enhance your gameplay experience by performing your rotation as optimally as possible, including heals, interrupts, mitigations, and MP management.
 
