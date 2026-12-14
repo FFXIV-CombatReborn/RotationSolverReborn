@@ -322,12 +322,12 @@ internal class FullControlWindow : FullCtrlWindow, IWindowAppearance
 		switch (pressed)
 		{
 			case 0:
-				config.ShowControlWindowSpecials.Value = !specials;
-				break;
+			config.ShowControlWindowSpecials.Value = !specials;
+			break;
 
 			case 1:
-				RotationSolverPlugin.ShowConfigWindow();
-				break;
+			RotationSolverPlugin.ShowConfigWindow();
+			break;
 		}
 
 		if (closed)

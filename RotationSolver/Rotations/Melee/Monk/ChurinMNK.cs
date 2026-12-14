@@ -509,11 +509,11 @@ public sealed class ChurinMNK : MonkRotation
 			switch (OpoOpoFury)
 			{
 				case > 0 when LeapingOpoPvE.EnoughLevel:
-					return LeapingOpoPvE.CanUse(out act, skipComboCheck: true);
+				return LeapingOpoPvE.CanUse(out act, skipComboCheck: true);
 				case > 0:
-					return BootshinePvE.CanUse(out act, skipComboCheck: true);
+				return BootshinePvE.CanUse(out act, skipComboCheck: true);
 				case 0:
-					return DragonKickPvE.CanUse(out act, skipComboCheck: true);
+				return DragonKickPvE.CanUse(out act, skipComboCheck: true);
 			}
 		}
 		return false;
@@ -531,11 +531,11 @@ public sealed class ChurinMNK : MonkRotation
 			switch (RaptorFury)
 			{
 				case > 0 when RisingRaptorPvE.EnoughLevel:
-					return RisingRaptorPvE.CanUse(out act, skipComboCheck: true);
+				return RisingRaptorPvE.CanUse(out act, skipComboCheck: true);
 				case > 0:
-					return TrueStrikePvE.CanUse(out act, skipComboCheck: true);
+				return TrueStrikePvE.CanUse(out act, skipComboCheck: true);
 				case 0:
-					return TwinSnakesPvE.CanUse(out act, skipComboCheck: true);
+				return TwinSnakesPvE.CanUse(out act, skipComboCheck: true);
 
 			}
 		}
@@ -554,11 +554,11 @@ public sealed class ChurinMNK : MonkRotation
 			switch (CoeurlFury)
 			{
 				case > 0 when PouncingCoeurlPvE.EnoughLevel:
-					return PouncingCoeurlPvE.CanUse(out act, skipComboCheck: true);
+				return PouncingCoeurlPvE.CanUse(out act, skipComboCheck: true);
 				case > 0:
-					return SnapPunchPvE.CanUse(out act, skipComboCheck: true);
+				return SnapPunchPvE.CanUse(out act, skipComboCheck: true);
 				case 0:
-					return DemolishPvE.CanUse(out act, skipComboCheck: true);
+				return DemolishPvE.CanUse(out act, skipComboCheck: true);
 			}
 
 		}

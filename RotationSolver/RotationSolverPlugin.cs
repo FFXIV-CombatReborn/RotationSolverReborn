@@ -260,6 +260,7 @@ public sealed class RotationSolverPlugin : IAsyncDalamudPlugin
 			return;
 		}
 
+		Loc.ApplyFonts();
 		M3Appearance.ApplyDensity();
 		M3.BeginFrame();
 		if (_restoreMainWindowPending)

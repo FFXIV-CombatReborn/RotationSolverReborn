@@ -249,11 +249,11 @@ internal static class ActionUpdater
 		switch (lastDead)
 		{
 			case true when !_isDead:
-				_startAliveTime = now;
-				break;
+			_startAliveTime = now;
+			break;
 			case false when _isDead:
-				_startDeadTime = now;
-				break;
+			_startDeadTime = now;
+			break;
 		}
 
 		DataCenter.DeadTimeRaw = _isDead

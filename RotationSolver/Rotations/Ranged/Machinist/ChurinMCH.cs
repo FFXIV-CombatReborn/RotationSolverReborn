@@ -251,10 +251,10 @@ public sealed class ChurinMCH : MachinistRotation
 			case true when drillAfterExcavator && DrillPvE.CanUse(out act, usedUp: true):
 			case true when justUseDrill && DrillPvE.CanUse(out act, usedUp: true):
 			case false when DrillPvE.CanUse(out act) && !HasHypercharged:
-				return true;
+			return true;
 			default:
-				act = null;
-				return false;
+			act = null;
+			return false;
 		}
 	}
 
@@ -424,17 +424,17 @@ public sealed class ChurinMCH : MachinistRotation
 				switch (to)
 				{
 					case 60:
-						_lastOddQueenBattery = 0;
-						_nextOddQueenBattery = 70;
-						break;
+					_lastOddQueenBattery = 0;
+					_nextOddQueenBattery = 70;
+					break;
 					case 70:
-						_lastOddQueenBattery = 60;
-						_nextOddQueenBattery = 80;
-						break;
+					_lastOddQueenBattery = 60;
+					_nextOddQueenBattery = 80;
+					break;
 					case 80:
-						_lastOddQueenBattery = 70;
-						_nextOddQueenBattery = 60;
-						break;
+					_lastOddQueenBattery = 70;
+					_nextOddQueenBattery = 60;
+					break;
 
 				}
 			}
@@ -484,7 +484,7 @@ public sealed class ChurinMCH : MachinistRotation
 		switch (_foundQueenStepPair)
 		{
 			case true when InCombat && RookAutoturretPvE.CanUse(out act, skipTTKCheck: true):
-				return true;
+			return true;
 			// Fallback in case the step tracking fails
 			case false when InCombat:
 				{
@@ -688,21 +688,21 @@ public sealed class ChurinMCH : MachinistRotation
 		switch (whichToUse)
 		{
 			case "Ricochet":
-				if (BarrelStabilizerPvE.Cooldown.IsCoolingDown &&
-					(FullMetalFieldPvE.CanUse(out _) || FullMetalFieldPvE.Cooldown.IsCoolingDown) && RicochetPvE.CanUse(out act, usedUp: true))
-				{
-					return true;
-				}
+			if (BarrelStabilizerPvE.Cooldown.IsCoolingDown &&
+				(FullMetalFieldPvE.CanUse(out _) || FullMetalFieldPvE.Cooldown.IsCoolingDown) && RicochetPvE.CanUse(out act, usedUp: true))
+			{
+				return true;
+			}
 
-				break;
+			break;
 			case "GaussRound":
-				if (BarrelStabilizerPvE.Cooldown.IsCoolingDown &&
-					(FullMetalFieldPvE.CanUse(out _) || FullMetalFieldPvE.Cooldown.IsCoolingDown) && GaussRoundPvE.CanUse(out act, usedUp: true))
-				{
-					return true;
-				}
+			if (BarrelStabilizerPvE.Cooldown.IsCoolingDown &&
+				(FullMetalFieldPvE.CanUse(out _) || FullMetalFieldPvE.Cooldown.IsCoolingDown) && GaussRoundPvE.CanUse(out act, usedUp: true))
+			{
+				return true;
+			}
 
-				break;
+			break;
 		}
 
 		return SetActToNull(out act);

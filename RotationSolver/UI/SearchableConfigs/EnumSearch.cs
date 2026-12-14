@@ -8,6 +8,7 @@ namespace RotationSolver.UI.SearchableConfigs;
 internal class EnumSearch(PropertyInfo property) : Searchable(property)
 {
 	private int[]? _enumKeys;
+	private int _enumCacheVersion = -1;
 	private string[]? _displayNames;
 	private (Func<Configs, int> Get, Action<Configs, int> Set)? _enumAccessors;
 
@@ -51,10 +52,12 @@ internal class EnumSearch(PropertyInfo property) : Searchable(property)
 
 	private void EnsureEnumCache()
 	{
-		if (_enumKeys != null)
+		if (_enumKeys != null && _enumCacheVersion == Loc.Version)
 		{
 			return;
 		}
+
+		_enumCacheVersion = Loc.Version;
 
 		Dictionary<int, string> enumValueToNameMap = [];
 		foreach (Enum enumValue in Enum.GetValues(_property.PropertyType))

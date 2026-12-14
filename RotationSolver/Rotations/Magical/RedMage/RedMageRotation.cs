@@ -98,13 +98,13 @@ public partial class RedMageRotation
 			switch (EmboldenPvE.Cooldown.RecastTimeElapsed)
 			{
 				case > 80:
-					return 60;
+				return 60;
 				case > 40 and <= 80:
-					return 50;
+				return 50;
 				case > 15 and <= 40:
-					return 70;
+				return 70;
 				case <= 15:
-					return 90;
+				return 90;
 			}
 		}
 
@@ -145,14 +145,14 @@ public partial class RedMageRotation
 			switch (EmboldenPvE.Cooldown.RecastTimeRemain)
 			{
 				case > 80:
-					// Embolden far: moderate pooling
-					return 60; // maintain original behavior
+				// Embolden far: moderate pooling
+				return 60; // maintain original behavior
 				case > 30 and <= 80:
-					// Mid window: normal threshold
-					return 50;
+				// Mid window: normal threshold
+				return 50;
 				case <= 30:
-					// Approaching: start pooling — white side uses 42(+50=92)
-					return 92;
+				// Approaching: start pooling — white side uses 42(+50=92)
+				return 92;
 			}
 		}
 
@@ -189,12 +189,12 @@ public partial class RedMageRotation
 			switch (EmboldenPvE.Cooldown.RecastTimeRemain)
 			{
 				case > 80:
-					return 60;
+				return 60;
 				case > 30 and <= 80:
-					return 50;
+				return 50;
 				case <= 30:
-					// Approaching: start pooling — black side uses 31(+50=81)
-					return 81;
+				// Approaching: start pooling — black side uses 31(+50=81)
+				return 81;
 			}
 		}
 

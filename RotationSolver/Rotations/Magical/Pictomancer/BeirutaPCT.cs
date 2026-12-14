@@ -1,5 +1,4 @@
 using FFXIVClientStructs.FFXIV.Client.UI.Agent;
-using System.ComponentModel;
 
 namespace RotationSolver.Rotations.Magical.Pictomancer;
 
@@ -1361,67 +1360,67 @@ public sealed class BeirutaPCT : PictomancerRotation
 		switch (_phase112)
 		{
 			case Phase112.None:
-				if (!Can112Start)
-				{
-					return false;
-				}
+			if (!Can112Start)
+			{
+				return false;
+			}
 
-				_phase112 = Phase112.Armed;
-				goto case Phase112.Armed;
+			_phase112 = Phase112.Armed;
+			goto case Phase112.Armed;
 
 			case Phase112.Armed:
-				if (SubtractiveStacksHeld == 2 && HasAetherhuesI)
-				{
-					_phase112 = Phase112.Filler;
-					_112PaintAtStart = Paint;
-					_112BlackAtStart = HasMonochromeTones;
-					goto case Phase112.Filler;
-				}
+			if (SubtractiveStacksHeld == 2 && HasAetherhuesI)
+			{
+				_phase112 = Phase112.Filler;
+				_112PaintAtStart = Paint;
+				_112BlackAtStart = HasMonochromeTones;
+				goto case Phase112.Filler;
+			}
 
-				if (SubtractiveStacksHeld != SubtractiveInkCount || HasComboActive)
-				{
-					_phase112 = Phase112.None;
-					return false;
-				}
-
-				return BlizzardInCyanPvE.CanUse(out act);
-
-			case Phase112.Filler:
-				if (SubtractiveStacksHeld != 2)
-				{
-					_phase112 = Phase112.None;
-					return false;
-				}
-
-				if (!HasComboActive)
-				{
-					_phase112 = Phase112.Second;
-					goto case Phase112.Second;
-				}
-
-				if (Try112FillerGCD(out act))
-				{
-					return true;
-				}
-
-				if (StatusHelper.PlayerStatusTime(true, StatusID.Aetherhues) <= 0.5f)
-				{
-					act = null;
-					return true;
-				}
-
+			if (SubtractiveStacksHeld != SubtractiveInkCount || HasComboActive)
+			{
 				_phase112 = Phase112.None;
 				return false;
+			}
+
+			return BlizzardInCyanPvE.CanUse(out act);
+
+			case Phase112.Filler:
+			if (SubtractiveStacksHeld != 2)
+			{
+				_phase112 = Phase112.None;
+				return false;
+			}
+
+			if (!HasComboActive)
+			{
+				_phase112 = Phase112.Second;
+				goto case Phase112.Second;
+			}
+
+			if (Try112FillerGCD(out act))
+			{
+				return true;
+			}
+
+			if (StatusHelper.PlayerStatusTime(true, StatusID.Aetherhues) <= 0.5f)
+			{
+				act = null;
+				return true;
+			}
+
+			_phase112 = Phase112.None;
+			return false;
 
 			case Phase112.Second:
-				if (SubtractiveStacksHeld <= 1 || HasComboActive)
-				{
-					_phase112 = Phase112.None;
-					_last112AtMs = Environment.TickCount64;
-					return false;
-				}
+			if (SubtractiveStacksHeld <= 1 || HasComboActive)
+			{
+				_phase112 = Phase112.None;
+				_last112AtMs = Environment.TickCount64;
+				return false;
+			}
 
-				return BlizzardInCyanPvE.CanUse(out act);
+			return BlizzardInCyanPvE.CanUse(out act);
 		}
 
 		return false;

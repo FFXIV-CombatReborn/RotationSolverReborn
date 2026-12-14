@@ -173,7 +173,7 @@ namespace RotationSolver.SourceGenerators
 		public static ImmutableArray<TypeHierarchyPart> GetTypeHierarchy(INamedTypeSymbol containingType)
 		{
 			var parts = new List<TypeHierarchyPart>();
-			for (INamedTypeSymbol? current = containingType; current != null; current = current.ContainingType)
+			for (var current = containingType; current != null; current = current.ContainingType)
 			{
 				var keyword = current.TypeKind switch
 				{

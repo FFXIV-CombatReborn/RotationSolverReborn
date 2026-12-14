@@ -1346,7 +1346,7 @@ public sealed class ChurinBRD : BardRotation
 				{
 					case > 0f:
 					case 0f when InWanderers:
-						return true;
+					return true;
 				}
 			}
 			else

@@ -222,20 +222,20 @@ public sealed class MNK_Reborn : MonkRotation
 			{
 				case RiddleOfFireFirst.Brotherhood:
 				default:
-					if (IsLastAbility(true, BrotherhoodPvE) && RiddleOfFirePvE.CanUse(out act))
-					{
-						return true;
-					}
+				if (IsLastAbility(true, BrotherhoodPvE) && RiddleOfFirePvE.CanUse(out act))
+				{
+					return true;
+				}
 
-					break;
+				break;
 
 				case RiddleOfFireFirst.PerfectBalance:
-					if (IsLastAbility(true, PerfectBalancePvE) && RiddleOfFirePvE.CanUse(out act))
-					{
-						return true;
-					}
+				if (IsLastAbility(true, PerfectBalancePvE) && RiddleOfFirePvE.CanUse(out act))
+				{
+					return true;
+				}
 
-					break;
+				break;
 			}
 		}
 
@@ -393,6 +393,50 @@ public sealed class MNK_Reborn : MonkRotation
 			{
 				case MasterfulBlitzUse.UseAsAble:
 				default:
+				if (PhantomRushPvE.CanUse(out act))
+				{
+					return true;
+				}
+
+				if (TornadoKickPvE.CanUse(out act))
+				{
+					return true;
+				}
+
+				// Needing Solar Nadi and has 3 different beasts
+				if (RisingPhoenixPvE.CanUse(out act))
+				{
+					return true;
+				}
+
+				if (FlintStrikePvE.CanUse(out act))
+				{
+					return true;
+				}
+
+				// Needing Lunar Nadi and has 3 of the same beasts
+				if (ElixirBurstPvE.CanUse(out act))
+				{
+					return true;
+				}
+
+				if (ElixirFieldPvE.CanUse(out act))
+				{
+					return true;
+				}
+
+				// No Nadi and 3 beasts
+				if (CelestialRevolutionPvE.CanUse(out act))
+				{
+					return true;
+				}
+
+				break;
+
+				case MasterfulBlitzUse.RiddleOfFireUse:
+				if (HasRiddleOfFire || RiddleOfFirePvE.Cooldown.JustUsedAfter(42))
+				{
+					// Both Nadi and 3 beasts
 					if (PhantomRushPvE.CanUse(out act))
 					{
 						return true;
@@ -430,52 +474,8 @@ public sealed class MNK_Reborn : MonkRotation
 					{
 						return true;
 					}
-
-					break;
-
-				case MasterfulBlitzUse.RiddleOfFireUse:
-					if (HasRiddleOfFire || RiddleOfFirePvE.Cooldown.JustUsedAfter(42))
-					{
-						// Both Nadi and 3 beasts
-						if (PhantomRushPvE.CanUse(out act))
-						{
-							return true;
-						}
-
-						if (TornadoKickPvE.CanUse(out act))
-						{
-							return true;
-						}
-
-						// Needing Solar Nadi and has 3 different beasts
-						if (RisingPhoenixPvE.CanUse(out act))
-						{
-							return true;
-						}
-
-						if (FlintStrikePvE.CanUse(out act))
-						{
-							return true;
-						}
-
-						// Needing Lunar Nadi and has 3 of the same beasts
-						if (ElixirBurstPvE.CanUse(out act))
-						{
-							return true;
-						}
-
-						if (ElixirFieldPvE.CanUse(out act))
-						{
-							return true;
-						}
-
-						// No Nadi and 3 beasts
-						if (CelestialRevolutionPvE.CanUse(out act))
-						{
-							return true;
-						}
-					}
-					break;
+				}
+				break;
 			}
 		}
 

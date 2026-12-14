@@ -68,19 +68,19 @@ public class PCT_DefaultPvP : PictomancerRotation
 		switch (IsMoving)
 		{
 			case true:
-				if (ReleaseSubtractivePalettePvP.CanUse(out action))
-				{
-					return true;
-				}
+			if (ReleaseSubtractivePalettePvP.CanUse(out action))
+			{
+				return true;
+			}
 
-				break;
+			break;
 			case false:
-				if (SubtractivePalettePvP.CanUse(out action))
-				{
-					return true;
-				}
+			if (SubtractivePalettePvP.CanUse(out action))
+			{
+				return true;
+			}
 
-				break;
+			break;
 		}
 
 		return base.AttackAbility(nextGCD, out action);

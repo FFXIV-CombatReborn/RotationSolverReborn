@@ -755,82 +755,82 @@ public sealed class BeirutaSCH : ScholarRotation
 		switch (CountdownOpener)
 		{
 			case CountdownOpenerStrategy.RecitationAdloquiumDeploymentTactics:
-				if (remainTime is < 4f and > 3f && DeploymentTacticsPvE.CanUse(out act))
-				{
-					return act;
-				}
+			if (remainTime is < 4f and > 3f && DeploymentTacticsPvE.CanUse(out act))
+			{
+				return act;
+			}
 
-				if (remainTime is < 7f and > 6f &&
-					AdloquiumPvE.CanUse(out act, targetOverride: TargetType.Tank))
-				{
-					StampAdloquiumUse();
-					return act;
-				}
+			if (remainTime is < 7f and > 6f &&
+				AdloquiumPvE.CanUse(out act, targetOverride: TargetType.Tank))
+			{
+				StampAdloquiumUse();
+				return act;
+			}
 
-				if (remainTime is < 14f and > 9f &&
-					RecitationPvE.CanUse(out act))
-				{
-					return act;
-				}
-				break;
+			if (remainTime is < 14f and > 9f &&
+				RecitationPvE.CanUse(out act))
+			{
+				return act;
+			}
+			break;
 
 			case CountdownOpenerStrategy.AdloquiumDeploymentTactics:
-				if (remainTime is < 4f and > 3f && DeploymentTacticsPvE.CanUse(out act))
-				{
-					return act;
-				}
+			if (remainTime is < 4f and > 3f && DeploymentTacticsPvE.CanUse(out act))
+			{
+				return act;
+			}
 
-				if (remainTime is < 7f and > 6f &&
-					AdloquiumPvE.CanUse(out act, targetOverride: TargetType.Tank))
-				{
-					StampAdloquiumUse();
-					return act;
-				}
-				break;
+			if (remainTime is < 7f and > 6f &&
+				AdloquiumPvE.CanUse(out act, targetOverride: TargetType.Tank))
+			{
+				StampAdloquiumUse();
+				return act;
+			}
+			break;
 
 			case CountdownOpenerStrategy.AdloquiumMainTank:
-				if (remainTime is < 7f and > 5f && TryCountdownTankAdloquium(0, out act))
-				{
-					return act;
-				}
-				break;
+			if (remainTime is < 7f and > 5f && TryCountdownTankAdloquium(0, out act))
+			{
+				return act;
+			}
+			break;
 
 			case CountdownOpenerStrategy.AdloquiumBothTanks:
-				if (remainTime is < 10f and > 7.5f && TryCountdownTankAdloquium(0, out act))
-				{
-					return act;
-				}
+			if (remainTime is < 10f and > 7.5f && TryCountdownTankAdloquium(0, out act))
+			{
+				return act;
+			}
 
-				if (remainTime is < 7f and > 5f && TryCountdownTankAdloquium(1, out act))
-				{
-					return act;
-				}
-				break;
+			if (remainTime is < 7f and > 5f && TryCountdownTankAdloquium(1, out act))
+			{
+				return act;
+			}
+			break;
 
 			case CountdownOpenerStrategy.ConcitationOrSuccor:
-				if (remainTime is < 7f and > 6f && CanUseCountdownShieldGCD(out act))
-				{
-					return act;
-				}
+			if (remainTime is < 7f and > 6f && CanUseCountdownShieldGCD(out act))
+			{
+				return act;
+			}
 
-				break;
+			break;
 
 			case CountdownOpenerStrategy.RecitationConcitationOrSuccor:
-				if (remainTime is < 7f and > 6f && CanUseCountdownShieldGCD(out act))
-				{
-					return act;
-				}
+			if (remainTime is < 7f and > 6f && CanUseCountdownShieldGCD(out act))
+			{
+				return act;
+			}
 
-				if (remainTime is < 14f and > 9f &&
-					RecitationPvE.CanUse(out act))
-				{
-					return act;
-				}
-				break;
+			if (remainTime is < 14f and > 9f &&
+				RecitationPvE.CanUse(out act))
+			{
+				return act;
+			}
+			break;
 
 			case CountdownOpenerStrategy.None:
 			default:
-				break;
+			break;
 		}
 
 		return base.CountDownAction(remainTime);

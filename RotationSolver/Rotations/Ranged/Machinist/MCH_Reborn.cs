@@ -277,25 +277,25 @@ public sealed class MCH_Reborn : MachinistRotation
 			switch (whichToUse)
 			{
 				case "Ricochet":
-					if (CheckmatePvE.EnoughLevel && CheckmatePvE.CanUse(out act, usedUp: IsBurst || IsOverheated))
-					{
-						return true;
-					}
-					if (!CheckmatePvE.EnoughLevel && RicochetPvE.CanUse(out act, usedUp: IsBurst || IsOverheated))
-					{
-						return true;
-					}
-					break;
+				if (CheckmatePvE.EnoughLevel && CheckmatePvE.CanUse(out act, usedUp: IsBurst || IsOverheated))
+				{
+					return true;
+				}
+				if (!CheckmatePvE.EnoughLevel && RicochetPvE.CanUse(out act, usedUp: IsBurst || IsOverheated))
+				{
+					return true;
+				}
+				break;
 				case "GaussRound":
-					if (DoubleCheckPvE.EnoughLevel && DoubleCheckPvE.CanUse(out act, usedUp: IsBurst || IsOverheated))
-					{
-						return true;
-					}
-					if (!DoubleCheckPvE.EnoughLevel && GaussRoundPvE.CanUse(out act, usedUp: IsBurst || IsOverheated))
-					{
-						return true;
-					}
-					break;
+				if (DoubleCheckPvE.EnoughLevel && DoubleCheckPvE.CanUse(out act, usedUp: IsBurst || IsOverheated))
+				{
+					return true;
+				}
+				if (!DoubleCheckPvE.EnoughLevel && GaussRoundPvE.CanUse(out act, usedUp: IsBurst || IsOverheated))
+				{
+					return true;
+				}
+				break;
 			}
 		}
 

@@ -310,63 +310,63 @@ public sealed class RPR_Reborn : ReaperRotation
 				switch ((HasEnhancedGallows, HasEnhancedGibbet))
 				{
 					case (true, true):
-						if (ExecutionersGallowsPvE.CanUse(out act, skipComboCheck: true) && ExecutionersGallowsPvE.Target.Target != null && CanHitPositional(EnemyPositional.Rear, ExecutionersGallowsPvE.Target.Target))
-						{
-							return true;
-						}
+					if (ExecutionersGallowsPvE.CanUse(out act, skipComboCheck: true) && ExecutionersGallowsPvE.Target.Target != null && CanHitPositional(EnemyPositional.Rear, ExecutionersGallowsPvE.Target.Target))
+					{
+						return true;
+					}
 
-						if (ExecutionersGibbetPvE.CanUse(out act, skipComboCheck: true) && ExecutionersGibbetPvE.Target.Target != null && CanHitPositional(EnemyPositional.Flank, ExecutionersGibbetPvE.Target.Target))
-						{
-							return true;
-						}
+					if (ExecutionersGibbetPvE.CanUse(out act, skipComboCheck: true) && ExecutionersGibbetPvE.Target.Target != null && CanHitPositional(EnemyPositional.Flank, ExecutionersGibbetPvE.Target.Target))
+					{
+						return true;
+					}
 
-						if (ExecutionersGallowsPvE.CanUse(out act, skipComboCheck: true))
-						{
-							return true;
-						}
+					if (ExecutionersGallowsPvE.CanUse(out act, skipComboCheck: true))
+					{
+						return true;
+					}
 
-						if (ExecutionersGibbetPvE.CanUse(out act, skipComboCheck: true))
-						{
-							return true;
-						}
+					if (ExecutionersGibbetPvE.CanUse(out act, skipComboCheck: true))
+					{
+						return true;
+					}
 
-						break;
+					break;
 					case (true, false):
-						if (ExecutionersGallowsPvE.CanUse(out act, skipComboCheck: true))
-						{
-							return true;
-						}
+					if (ExecutionersGallowsPvE.CanUse(out act, skipComboCheck: true))
+					{
+						return true;
+					}
 
-						break;
+					break;
 					case (false, true):
-						if (ExecutionersGibbetPvE.CanUse(out act, skipComboCheck: true))
-						{
-							return true;
-						}
+					if (ExecutionersGibbetPvE.CanUse(out act, skipComboCheck: true))
+					{
+						return true;
+					}
 
-						break;
+					break;
 					case (false, false):
-						if (ExecutionersGallowsPvE.CanUse(out act, skipComboCheck: true) && ExecutionersGallowsPvE.Target.Target != null && CanHitPositional(EnemyPositional.Rear, ExecutionersGallowsPvE.Target.Target))
-						{
-							return true;
-						}
+					if (ExecutionersGallowsPvE.CanUse(out act, skipComboCheck: true) && ExecutionersGallowsPvE.Target.Target != null && CanHitPositional(EnemyPositional.Rear, ExecutionersGallowsPvE.Target.Target))
+					{
+						return true;
+					}
 
-						if (ExecutionersGibbetPvE.CanUse(out act, skipComboCheck: true) && ExecutionersGibbetPvE.Target.Target != null && CanHitPositional(EnemyPositional.Flank, ExecutionersGibbetPvE.Target.Target))
-						{
-							return true;
-						}
+					if (ExecutionersGibbetPvE.CanUse(out act, skipComboCheck: true) && ExecutionersGibbetPvE.Target.Target != null && CanHitPositional(EnemyPositional.Flank, ExecutionersGibbetPvE.Target.Target))
+					{
+						return true;
+					}
 
-						if (ExecutionersGallowsPvE.CanUse(out act, skipComboCheck: true))
-						{
-							return true;
-						}
+					if (ExecutionersGallowsPvE.CanUse(out act, skipComboCheck: true))
+					{
+						return true;
+					}
 
-						if (ExecutionersGibbetPvE.CanUse(out act, skipComboCheck: true))
-						{
-							return true;
-						}
+					if (ExecutionersGibbetPvE.CanUse(out act, skipComboCheck: true))
+					{
+						return true;
+					}
 
-						break;
+					break;
 				}
 			}
 		}
@@ -444,31 +444,31 @@ public sealed class RPR_Reborn : ReaperRotation
 				switch ((HasEnhancedCrossReaping, HasEnhancedVoidReaping))
 				{
 					case (true, _):
-						if (CrossReapingPvE.CanUse(out act))
-						{
-							return true;
-						}
+					if (CrossReapingPvE.CanUse(out act))
+					{
+						return true;
+					}
 
-						break;
+					break;
 					case (_, true):
-						if (VoidReapingPvE.CanUse(out act))
-						{
-							return true;
-						}
+					if (VoidReapingPvE.CanUse(out act))
+					{
+						return true;
+					}
 
-						break;
+					break;
 					case (false, false):
-						if (CrossReapingPvE.CanUse(out act))
-						{
-							return true;
-						}
+					if (CrossReapingPvE.CanUse(out act))
+					{
+						return true;
+					}
 
-						if (VoidReapingPvE.CanUse(out act))
-						{
-							return true;
-						}
+					if (VoidReapingPvE.CanUse(out act))
+					{
+						return true;
+					}
 
-						break;
+					break;
 				}
 			}
 			if (LemureShroud == 1)
@@ -497,31 +497,31 @@ public sealed class RPR_Reborn : ReaperRotation
 					switch ((HasEnhancedCrossReaping, HasEnhancedVoidReaping))
 					{
 						case (true, _):
-							if (CrossReapingPvE.CanUse(out act))
-							{
-								return true;
-							}
+						if (CrossReapingPvE.CanUse(out act))
+						{
+							return true;
+						}
 
-							break;
+						break;
 						case (_, true):
-							if (VoidReapingPvE.CanUse(out act))
-							{
-								return true;
-							}
+						if (VoidReapingPvE.CanUse(out act))
+						{
+							return true;
+						}
 
-							break;
+						break;
 						case (false, false):
-							if (CrossReapingPvE.CanUse(out act))
-							{
-								return true;
-							}
+						if (CrossReapingPvE.CanUse(out act))
+						{
+							return true;
+						}
 
-							if (VoidReapingPvE.CanUse(out act))
-							{
-								return true;
-							}
+						if (VoidReapingPvE.CanUse(out act))
+						{
+							return true;
+						}
 
-							break;
+						break;
 					}
 				}
 			}
@@ -537,63 +537,63 @@ public sealed class RPR_Reborn : ReaperRotation
 			switch ((HasEnhancedGallows, HasEnhancedGibbet))
 			{
 				case (true, true):
-					if (GallowsPvE.CanUse(out act, skipComboCheck: true) && GallowsPvE.Target.Target != null && CanHitPositional(EnemyPositional.Rear, GallowsPvE.Target.Target))
-					{
-						return true;
-					}
+				if (GallowsPvE.CanUse(out act, skipComboCheck: true) && GallowsPvE.Target.Target != null && CanHitPositional(EnemyPositional.Rear, GallowsPvE.Target.Target))
+				{
+					return true;
+				}
 
-					if (GibbetPvE.CanUse(out act, skipComboCheck: true) && GibbetPvE.Target.Target != null && CanHitPositional(EnemyPositional.Flank, GibbetPvE.Target.Target))
-					{
-						return true;
-					}
+				if (GibbetPvE.CanUse(out act, skipComboCheck: true) && GibbetPvE.Target.Target != null && CanHitPositional(EnemyPositional.Flank, GibbetPvE.Target.Target))
+				{
+					return true;
+				}
 
-					if (GallowsPvE.CanUse(out act, skipComboCheck: true))
-					{
-						return true;
-					}
+				if (GallowsPvE.CanUse(out act, skipComboCheck: true))
+				{
+					return true;
+				}
 
-					if (GibbetPvE.CanUse(out act, skipComboCheck: true))
-					{
-						return true;
-					}
+				if (GibbetPvE.CanUse(out act, skipComboCheck: true))
+				{
+					return true;
+				}
 
-					break;
+				break;
 				case (true, _):
-					if (GallowsPvE.CanUse(out act, skipComboCheck: true))
-					{
-						return true;
-					}
+				if (GallowsPvE.CanUse(out act, skipComboCheck: true))
+				{
+					return true;
+				}
 
-					break;
+				break;
 				case (_, true):
-					if (GibbetPvE.CanUse(out act, skipComboCheck: true))
-					{
-						return true;
-					}
+				if (GibbetPvE.CanUse(out act, skipComboCheck: true))
+				{
+					return true;
+				}
 
-					break;
+				break;
 				case (false, false):
-					if (GallowsPvE.CanUse(out act, skipComboCheck: true) && GallowsPvE.Target.Target != null && CanHitPositional(EnemyPositional.Rear, GallowsPvE.Target.Target))
-					{
-						return true;
-					}
+				if (GallowsPvE.CanUse(out act, skipComboCheck: true) && GallowsPvE.Target.Target != null && CanHitPositional(EnemyPositional.Rear, GallowsPvE.Target.Target))
+				{
+					return true;
+				}
 
-					if (GibbetPvE.CanUse(out act, skipComboCheck: true) && GibbetPvE.Target.Target != null && CanHitPositional(EnemyPositional.Flank, GibbetPvE.Target.Target))
-					{
-						return true;
-					}
+				if (GibbetPvE.CanUse(out act, skipComboCheck: true) && GibbetPvE.Target.Target != null && CanHitPositional(EnemyPositional.Flank, GibbetPvE.Target.Target))
+				{
+					return true;
+				}
 
-					if (GallowsPvE.CanUse(out act, skipComboCheck: true))
-					{
-						return true;
-					}
+				if (GallowsPvE.CanUse(out act, skipComboCheck: true))
+				{
+					return true;
+				}
 
-					if (GibbetPvE.CanUse(out act, skipComboCheck: true))
-					{
-						return true;
-					}
+				if (GibbetPvE.CanUse(out act, skipComboCheck: true))
+				{
+					return true;
+				}
 
-					break;
+				break;
 			}
 		}
 

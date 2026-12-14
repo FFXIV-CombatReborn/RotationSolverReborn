@@ -529,35 +529,35 @@ public sealed class RDM_Reborn : RedMageRotation
 				switch (VerEndsFirst)
 				{
 					case "VerFire":
-						if (VerfirePvE.CanUse(out act))
-						{
-							return true;
-						}
+					if (VerfirePvE.CanUse(out act))
+					{
+						return true;
+					}
 
-						break;
+					break;
 					case "VerStone":
+					if (VerstonePvE.CanUse(out act))
+					{
+						return true;
+					}
+
+					break;
+					case "Equal":
+					if (WhiteMana < BlackMana)
+					{
 						if (VerstonePvE.CanUse(out act))
 						{
 							return true;
 						}
-
-						break;
-					case "Equal":
-						if (WhiteMana < BlackMana)
+					}
+					if (WhiteMana >= BlackMana)
+					{
+						if (VerfirePvE.CanUse(out act))
 						{
-							if (VerstonePvE.CanUse(out act))
-							{
-								return true;
-							}
+							return true;
 						}
-						if (WhiteMana >= BlackMana)
-						{
-							if (VerfirePvE.CanUse(out act))
-							{
-								return true;
-							}
-						}
-						break;
+					}
+					break;
 				}
 			}
 			if (!CanVerBoth)
@@ -610,35 +610,35 @@ public sealed class RDM_Reborn : RedMageRotation
 			switch (VerEndsFirst)
 			{
 				case "VerFire":
-					if (VerfirePvE.CanUse(out act))
-					{
-						return true;
-					}
+				if (VerfirePvE.CanUse(out act))
+				{
+					return true;
+				}
 
-					break;
+				break;
 				case "VerStone":
+				if (VerstonePvE.CanUse(out act))
+				{
+					return true;
+				}
+
+				break;
+				case "Equal":
+				if (WhiteMana < BlackMana)
+				{
 					if (VerstonePvE.CanUse(out act))
 					{
 						return true;
 					}
-
-					break;
-				case "Equal":
-					if (WhiteMana < BlackMana)
+				}
+				if (WhiteMana >= BlackMana)
+				{
+					if (VerfirePvE.CanUse(out act))
 					{
-						if (VerstonePvE.CanUse(out act))
-						{
-							return true;
-						}
+						return true;
 					}
-					if (WhiteMana >= BlackMana)
-					{
-						if (VerfirePvE.CanUse(out act))
-						{
-							return true;
-						}
-					}
-					break;
+				}
+				break;
 			}
 		}
 

@@ -1,8 +1,8 @@
-﻿using System.Collections.Concurrent;
-using ECommons.DalamudServices;
+﻿using ECommons.DalamudServices;
 using ECommons.ExcelServices;
 using ECommons.Logging;
 using Newtonsoft.Json.Converters;
+using System.Collections.Concurrent;
 
 namespace RotationSolver.Configuration;
 

@@ -1545,19 +1545,34 @@ public sealed class BeirutaRDM : RedMageRotation
 			switch (VerEndsFirst)
 			{
 				case "VerFire":
-					if (VerfirePvE.CanUse(out act))
-					{
-						return true;
-					}
+				if (VerfirePvE.CanUse(out act))
+				{
+					return true;
+				}
 
-					if (VerstonePvE.CanUse(out act))
-					{
-						return true;
-					}
+				if (VerstonePvE.CanUse(out act))
+				{
+					return true;
+				}
 
-					break;
+				break;
 
 				case "VerStone":
+				if (VerstonePvE.CanUse(out act))
+				{
+					return true;
+				}
+
+				if (VerfirePvE.CanUse(out act))
+				{
+					return true;
+				}
+
+				break;
+
+				default:
+				if (WhiteMana < BlackMana)
+				{
 					if (VerstonePvE.CanUse(out act))
 					{
 						return true;
@@ -1567,35 +1582,20 @@ public sealed class BeirutaRDM : RedMageRotation
 					{
 						return true;
 					}
-
-					break;
-
-				default:
-					if (WhiteMana < BlackMana)
+				}
+				else
+				{
+					if (VerfirePvE.CanUse(out act))
 					{
-						if (VerstonePvE.CanUse(out act))
-						{
-							return true;
-						}
-
-						if (VerfirePvE.CanUse(out act))
-						{
-							return true;
-						}
+						return true;
 					}
-					else
+
+					if (VerstonePvE.CanUse(out act))
 					{
-						if (VerfirePvE.CanUse(out act))
-						{
-							return true;
-						}
-
-						if (VerstonePvE.CanUse(out act))
-						{
-							return true;
-						}
+						return true;
 					}
-					break;
+				}
+				break;
 			}
 		}
 
@@ -1606,37 +1606,37 @@ public sealed class BeirutaRDM : RedMageRotation
 				switch (VerEndsFirst)
 				{
 					case "VerFire":
-						if (VerfirePvE.CanUse(out act))
-						{
-							return true;
-						}
+					if (VerfirePvE.CanUse(out act))
+					{
+						return true;
+					}
 
-						break;
+					break;
 
 					case "VerStone":
+					if (VerstonePvE.CanUse(out act))
+					{
+						return true;
+					}
+
+					break;
+
+					case "Equal":
+					if (WhiteMana < BlackMana)
+					{
 						if (VerstonePvE.CanUse(out act))
 						{
 							return true;
 						}
-
-						break;
-
-					case "Equal":
-						if (WhiteMana < BlackMana)
+					}
+					else
+					{
+						if (VerfirePvE.CanUse(out act))
 						{
-							if (VerstonePvE.CanUse(out act))
-							{
-								return true;
-							}
+							return true;
 						}
-						else
-						{
-							if (VerfirePvE.CanUse(out act))
-							{
-								return true;
-							}
-						}
-						break;
+					}
+					break;
 				}
 			}
 			else

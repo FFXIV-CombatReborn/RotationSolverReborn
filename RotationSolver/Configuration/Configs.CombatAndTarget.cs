@@ -385,6 +385,11 @@ internal partial class Configs
 	[UI("Tint color", Parent = nameof(ReddenDisabledHotbarActions))]
 	public Vector4 HotbarDisabledTintColor { get; set; } = new(1f, 0f, 0f, 0.40f);
 
+	[UI("Language",
+		Description = "The language RSR's own text is shown in. Game names such as actions and statuses follow your game client.",
+		Filter = UiCustomize)]
+	public PluginLanguage UiLanguage { get; set; } = PluginLanguage.Auto;
+
 	[UI("Accent color",
 		Description = "The whole color scheme is built from this one color. Pick a preset, or the last swatch for your own color.",
 		Filter = UiCustomize)]

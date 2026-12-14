@@ -438,7 +438,7 @@ public sealed class WAR_Reborn : WarriorRotation
 	private bool NascentFlashCanUse(out IAction? act, bool healersOnly)
 	{
 		var healRatio = Math.Min(FlashHeal, NascentFlashPvE.Config.AutoHealRatio);
-		return NascentFlashPvE.CanUse(out act,targetOverride: TargetType.LowHPPercent,
+		return NascentFlashPvE.CanUse(out act, targetOverride: TargetType.LowHPPercent,
 			targetFilter: t => t.GetHealthRatio() < healRatio && t.CanBeHealed() && (!healersOnly || t.IsJobCategory(JobRole.Healer)));
 	}
 	#endregion

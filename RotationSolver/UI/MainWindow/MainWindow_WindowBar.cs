@@ -29,16 +29,16 @@ public partial class MainWindow
 		switch (index)
 		{
 			case 0:
-				OpenLinkSafely(DiscordUrl);
-				break;
+			OpenLinkSafely(DiscordUrl);
+			break;
 
 			case 1:
-				OpenLinkSafely(M3Support.KofiUrl);
-				break;
+			OpenLinkSafely(M3Support.KofiUrl);
+			break;
 
 			case 2:
-				_showResetPopup = true;
-				break;
+			_showResetPopup = true;
+			break;
 		}
 	}
 }

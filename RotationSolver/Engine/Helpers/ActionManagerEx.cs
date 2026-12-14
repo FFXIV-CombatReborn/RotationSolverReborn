@@ -35,9 +35,9 @@ public sealed unsafe class ActionManagerEx : IDisposable
 	private delegate bool UseActionLocationDelegate(ActionManager* self, ActionType actionType, uint actionId, ulong targetId, Vector3* location, uint extraParam, byte comboRouteId);
 	private delegate void ReceiveActionEffectDelegate(uint casterEntityId, Character* casterPtr, Vector3* targetPos, ActionEffectHandler.Header* header, ActionEffectHandler.TargetEffects* effects, GameObjectId* targetEntityIds);
 
-	private Hook<UpdateDelegate>? _updateHook;
-	private Hook<UseActionLocationDelegate>? _useActionLocationHook;
-	private Hook<ReceiveActionEffectDelegate>? _receiveActionEffectHook;
+	private readonly Hook<UpdateDelegate>? _updateHook;
+	private readonly Hook<UseActionLocationDelegate>? _useActionLocationHook;
+	private readonly Hook<ReceiveActionEffectDelegate>? _receiveActionEffectHook;
 
 	private ActionManagerEx()
 	{
