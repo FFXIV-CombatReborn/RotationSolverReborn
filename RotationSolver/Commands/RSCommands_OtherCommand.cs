@@ -14,40 +14,40 @@ public static partial class RSCommands
 		switch (otherType)
 		{
 			case OtherCommandType.Cycle:
-				ExecuteCycleCommand();
-				break;
+			ExecuteCycleCommand();
+			break;
 
 			case OtherCommandType.Rotations:
-				ExecuteRotationCommand(str);
-				break;
+			ExecuteRotationCommand(str);
+			break;
 
 			case OtherCommandType.DutyRotations:
-				ExecuteDutyRotationCommand(str);
-				break;
+			ExecuteDutyRotationCommand(str);
+			break;
 
 			case OtherCommandType.DoActions:
-				DoActionCommand(str);
-				break;
+			DoActionCommand(str);
+			break;
 
 			case OtherCommandType.ToggleActions:
-				ToggleActionCommand(str);
-				break;
+			ToggleActionCommand(str);
+			break;
 
 			case OtherCommandType.Settings:
-				DoSettingCommand(str);
-				break;
+			DoSettingCommand(str);
+			break;
 
 			case OtherCommandType.NextAction:
-				DoAction();
-				break;
+			DoAction();
+			break;
 
 			case OtherCommandType.Control:
-				RotationSolverPlugin.ToggleStateControlWindow();
-				break;
+			RotationSolverPlugin.ToggleStateControlWindow();
+			break;
 
 			case OtherCommandType.Changelog:
-				RotationSolverPlugin.OpenChangelog();
-				break;
+			RotationSolverPlugin.OpenChangelog();
+			break;
 		}
 	}
 
@@ -319,28 +319,28 @@ public static partial class RSCommands
 		switch (action.ToLower())
 		{
 			case "add":
-				AddTargetingType(value);
-				break;
+			AddTargetingType(value);
+			break;
 
 			case "remove":
-				RemoveTargetingType(value);
-				break;
+			RemoveTargetingType(value);
+			break;
 
 			case "removeall":
-				Service.Config.TargetingTypes.Clear();
-				if (DataCenter.IsActivated())
-				{
-					Svc.Chat.Print("Removed all TargetingTypes and restored the default list.");
-				}
-				else
-				{
-					Svc.Chat.Print("Removed all TargetingTypes.");
-				}
-				break;
+			Service.Config.TargetingTypes.Clear();
+			if (DataCenter.IsActivated())
+			{
+				Svc.Chat.Print("Removed all TargetingTypes and restored the default list.");
+			}
+			else
+			{
+				Svc.Chat.Print("Removed all TargetingTypes.");
+			}
+			break;
 
 			default:
-				Svc.Chat.PrintError("Invalid action for TargetingTypes.");
-				break;
+			Svc.Chat.PrintError("Invalid action for TargetingTypes.");
+			break;
 		}
 
 		Service.Config.Save();

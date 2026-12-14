@@ -23,17 +23,6 @@ public partial class MainWindow : M3FoldWindow, IWindowAppearance
 
 	internal static SearchableCollection _allSearchable = new();
 
-	private static bool? _cnLanguageClient;
-
-	public static bool CNLanguageClient => _cnLanguageClient ??= GetClientLanguage() is "Chinese" or "ChineseSimplified";
-
-	private static string GetClientLanguage()
-	{
-		return DalamudReflector.TryGetDalamudStartInfo(out var startInfo, Svc.PluginInterface)
-			? startInfo.Language.ToString()
-			: Svc.ClientState.ClientLanguage.ToString();
-	}
-
 	internal sealed class DiagInfo(DalamudStartInfo startInfo)
 	{
 		public string RSRVersion { get; } = typeof(MainWindow).Assembly.GetName().Version?.ToString() ?? "?.?.?";
@@ -171,22 +160,20 @@ public partial class MainWindow : M3FoldWindow, IWindowAppearance
 
 		using (ImRaii.PushFont(M3.HeadlineSmall))
 		{
-			ImGui.TextUnformatted(CNLanguageClient ? "重置所有插件设置？" : "Reset all plugin settings?");
+			ImGui.TextUnformatted(UiString.ConfigWindow_Reset_Title.GetDescription());
 		}
 
 		ImGui.Dummy(new Vector2(0f, M3.Space2));
 
 		using (ImRaii.PushColor(ImGuiCol.Text, M3.Scheme.OnSurfaceVariant))
 		{
-			ImGui.TextWrapped(CNLanguageClient
-				? "如果你在使用旧版默认配置的 RSR 时遇到问题，通常推荐执行此操作。此操作无法撤销。"
-				: "This often fixes problems caused by an older install's outdated default settings. It can't be undone.");
+			ImGui.TextWrapped(UiString.ConfigWindow_Reset_Body.GetDescription());
 		}
 
 		ImGui.Dummy(new Vector2(0f, M3.Space3));
 
-		var cancelLabel = CNLanguageClient ? "取消" : "Cancel";
-		var resetLabel = CNLanguageClient ? "重置" : "Reset everything";
+		var cancelLabel = UiString.ConfigWindow_Reset_Cancel.GetDescription();
+		var resetLabel = UiString.ConfigWindow_Reset_Confirm.GetDescription();
 		var resetWidth = M3Widgets.ButtonWidth(FontAwesomeIcon.TrashAlt, resetLabel);
 		var cancelWidth = M3Widgets.ButtonWidth(FontAwesomeIcon.None, cancelLabel);
 
@@ -237,9 +224,7 @@ public partial class MainWindow : M3FoldWindow, IWindowAppearance
 	{
 		if (_activeTab == MainWindowTab.Job && Player.Object != null)
 		{
-			return CNLanguageClient
-				? Player.ClassJob.ValueNullable?.Name.ExtractText() ?? Player.Job.ToString()
-				: Player.Job.ToString();
+			return JobDisplayName();
 		}
 
 		if (_activeTab == MainWindowTab.DutyRotation)
@@ -247,7 +232,7 @@ public partial class MainWindow : M3FoldWindow, IWindowAppearance
 			return GetDutyRotationTabName();
 		}
 
-		return CNLanguageClient ? _activeTab.CNString() : _activeTab.ToString();
+		return Loc.Name(_activeTab);
 	}
 
 	private void DrawBody(bool expanded)
@@ -283,65 +268,65 @@ public partial class MainWindow : M3FoldWindow, IWindowAppearance
 		{
 			case MainWindowTab.Main:
 			case MainWindowTab.About:
-				DrawAbout();
-				break;
+			DrawAbout();
+			break;
 
 			case MainWindowTab.Job:
 			case MainWindowTab.Rotation:
-				DrawRotation();
-				break;
+			DrawRotation();
+			break;
 
 			case MainWindowTab.DutyRotation:
-				DrawDutyRotationBody();
-				break;
+			DrawDutyRotationBody();
+			break;
 
 			case MainWindowTab.AutoDuty:
-				DrawAutoduty();
-				break;
+			DrawAutoduty();
+			break;
 
 			case MainWindowTab.Actions:
-				DrawActions();
-				break;
+			DrawActions();
+			break;
 
 			case MainWindowTab.List:
-				DrawList();
-				break;
+			DrawList();
+			break;
 
 			case MainWindowTab.Basic:
-				DrawBasic();
-				break;
+			DrawBasic();
+			break;
 
 			case MainWindowTab.Appearance:
-				DrawAppearance();
-				break;
+			DrawAppearance();
+			break;
 
 			case MainWindowTab.Windows:
-				DrawWindows();
-				break;
+			DrawWindows();
+			break;
 
 			case MainWindowTab.Auto:
-				DrawAuto();
-				break;
+			DrawAuto();
+			break;
 
 			case MainWindowTab.Target:
-				DrawTarget();
-				break;
+			DrawTarget();
+			break;
 
 			case MainWindowTab.Duty:
-				DrawDutySpecific();
-				break;
+			DrawDutySpecific();
+			break;
 
 			case MainWindowTab.Extra:
-				DrawExtra();
-				break;
+			DrawExtra();
+			break;
 
 			case MainWindowTab.Debug:
-				DrawDebug();
-				break;
+			DrawDebug();
+			break;
 
 			default:
-				ImGui.TextUnformatted("Unknown tab selected.");
-				break;
+			ImGui.TextUnformatted("Unknown tab selected.");
+			break;
 		}
 	}
 

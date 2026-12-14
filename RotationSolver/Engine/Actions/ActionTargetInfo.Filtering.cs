@@ -67,60 +67,60 @@ public partial struct ActionTargetInfo
 				break;
 
 			case SpecialActionType.HostileMovingForward:
-				if (Service.Config != null)
+			if (Service.Config != null)
+			{
+				if (DataCenter.MergedStatus.HasFlag(AutoStatus.MoveForward) || Service.CountDownTime > 0)
 				{
-					if (DataCenter.MergedStatus.HasFlag(AutoStatus.MoveForward) || Service.CountDownTime > 0)
+					if (Svc.Targets.Target is IBattleChara IsHostiletarg && IsHostiletarg.IsHostile())
 					{
-						if (Svc.Targets.Target is IBattleChara IsHostiletarg && IsHostiletarg.IsHostile())
-						{
-							return IsHostiletarg;
-						}
-					}
-					if (DataCenter.MergedStatus.HasFlag(AutoStatus.Intercepting))
-					{
-						if (Svc.Targets.Target is IBattleChara IsHostiletarg && IsHostiletarg.IsHostile())
-						{
-							return IsHostiletarg;
-						}
-					}
-					else
-					{
-						var filtered = new List<IBattleChara>();
-						foreach (var t in battleChara)
-						{
-							if (t.IsHostile() && t.DistanceToPlayer() < Service.Config.DistanceForMoving2)
-							{
-								filtered.Add(t);
-							}
-						}
-						battleChara = filtered;
+						return IsHostiletarg;
 					}
 				}
-				break;
+				if (DataCenter.MergedStatus.HasFlag(AutoStatus.Intercepting))
+				{
+					if (Svc.Targets.Target is IBattleChara IsHostiletarg && IsHostiletarg.IsHostile())
+					{
+						return IsHostiletarg;
+					}
+				}
+				else
+				{
+					var filtered = new List<IBattleChara>();
+					foreach (var t in battleChara)
+					{
+						if (t.IsHostile() && t.DistanceToPlayer() < Service.Config.DistanceForMoving2)
+						{
+							filtered.Add(t);
+						}
+					}
+					battleChara = filtered;
+				}
+			}
+			break;
 
 			case SpecialActionType.FriendlyMovingForward:
-				if (Svc.Targets.FocusTarget is IBattleChara focus && focus.IsParty() && IsInCandidates(battleChara, focus))
-				{
-					return focus;
-				}
+			if (Svc.Targets.FocusTarget is IBattleChara focus && focus.IsParty() && IsInCandidates(battleChara, focus))
+			{
+				return focus;
+			}
 
-				if (Svc.Targets.Target is IBattleChara isPartyTarget && isPartyTarget.IsParty() && IsInCandidates(battleChara, isPartyTarget))
-				{
-					return isPartyTarget;
-				}
-				break;
+			if (Svc.Targets.Target is IBattleChara isPartyTarget && isPartyTarget.IsParty() && IsInCandidates(battleChara, isPartyTarget))
+			{
+				return isPartyTarget;
+			}
+			break;
 
 			case SpecialActionType.HostileFriendlyMovingForward:
-				if (Svc.Targets.FocusTarget is IBattleChara focusParty && focusParty.IsParty() && IsInCandidates(battleChara, focusParty))
-				{
-					return focusParty;
-				}
+			if (Svc.Targets.FocusTarget is IBattleChara focusParty && focusParty.IsParty() && IsInCandidates(battleChara, focusParty))
+			{
+				return focusParty;
+			}
 
-				if (Svc.Targets.Target is IBattleChara selectedTarget && (selectedTarget.IsParty() || selectedTarget.IsHostile()) && IsInCandidates(battleChara, selectedTarget))
-				{
-					return selectedTarget;
-				}
-				break;
+			if (Svc.Targets.Target is IBattleChara selectedTarget && (selectedTarget.IsParty() || selectedTarget.IsHostile()) && IsInCandidates(battleChara, selectedTarget))
+			{
+				return selectedTarget;
+			}
+			break;
 
 			case SpecialActionType.HostileMovingAttack:
 				{
@@ -137,10 +137,10 @@ public partial struct ActionTargetInfo
 				break;
 
 			case SpecialActionType.FixedDistanceMoveForward:
-				return Player.Object;
+			return Player.Object;
 
 			case SpecialActionType.FixedDistanceMoveBackward:
-				return Player.Object;
+			return Player.Object;
 		}
 
 		var effectiveType = commandTargeting.HasValue ? ToTargetType(commandTargeting.Value)
@@ -150,28 +150,28 @@ public partial struct ActionTargetInfo
 			switch (effectiveType)
 			{
 				case TargetType.Death:
-					if (DataCenter.DeathTarget != null)
-					{
-						return DataCenter.DeathTarget;
-					}
+				if (DataCenter.DeathTarget != null)
+				{
+					return DataCenter.DeathTarget;
+				}
 
-					battleChara = battleChara.GetDeath();
-					break;
+				battleChara = battleChara.GetDeath();
+				break;
 
 				case TargetType.Move:
-					break;
+				break;
 
 				case TargetType.FriendMove:
-					if (Svc.Targets.FocusTarget is IBattleChara focusFriend && focusFriend.IsParty() && IsInCandidates(battleChara, focusFriend))
-					{
-						return focusFriend;
-					}
+				if (Svc.Targets.FocusTarget is IBattleChara focusFriend && focusFriend.IsParty() && IsInCandidates(battleChara, focusFriend))
+				{
+					return focusFriend;
+				}
 
-					if (Svc.Targets.Target is IBattleChara targ && targ.IsParty() && IsInCandidates(battleChara, targ))
-					{
-						return targ;
-					}
-					break;
+				if (Svc.Targets.Target is IBattleChara targ && targ.IsParty() && IsInCandidates(battleChara, targ))
+				{
+					return targ;
+				}
+				break;
 
 				default:
 					{

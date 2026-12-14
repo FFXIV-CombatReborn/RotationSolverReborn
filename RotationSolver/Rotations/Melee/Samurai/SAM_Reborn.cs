@@ -209,25 +209,25 @@ public sealed class SAM_Reborn : SamuraiRotation
 			{
 				case STtoAOEStrategy.Hagakure:
 				default:
-					if (MidareSetsugekkaPvE.CanUse(out _) && HagakurePvE.CanUse(out act))
-					{
-						return true;
-					}
+				if (MidareSetsugekkaPvE.CanUse(out _) && HagakurePvE.CanUse(out act))
+				{
+					return true;
+				}
 
-					break;
+				break;
 
 				case STtoAOEStrategy.Setsugekka:
-					if (TendoSetsugekkaPvE.CanUse(out act))
-					{
-						return true;
-					}
+				if (TendoSetsugekkaPvE.CanUse(out act))
+				{
+					return true;
+				}
 
-					if (MidareSetsugekkaPvE.CanUse(out act))
-					{
-						return true;
-					}
+				if (MidareSetsugekkaPvE.CanUse(out act))
+				{
+					return true;
+				}
 
-					break;
+				break;
 			}
 		}
 
@@ -271,32 +271,32 @@ public sealed class SAM_Reborn : SamuraiRotation
 			switch (FugetsuOrFukaEndsFirst)
 			{
 				case "Fugetsu":
-					if (MangetsuPvE.CanUse(out act, skipStatusProvideCheck: true, skipComboCheck: HasMeikyoShisui && !HasGetsu))
-					{
-						return true;
-					}
+				if (MangetsuPvE.CanUse(out act, skipStatusProvideCheck: true, skipComboCheck: HasMeikyoShisui && !HasGetsu))
+				{
+					return true;
+				}
 
-					break;
+				break;
 				case "Fuka":
-					if (OkaPvE.CanUse(out act, skipStatusProvideCheck: true, skipComboCheck: HasMeikyoShisui && !HasKa))
-					{
-						return true;
-					}
+				if (OkaPvE.CanUse(out act, skipStatusProvideCheck: true, skipComboCheck: HasMeikyoShisui && !HasKa))
+				{
+					return true;
+				}
 
-					break;
+				break;
 				case "Equal":
 				case null:
-					if (MangetsuPvE.CanUse(out act, skipStatusProvideCheck: true, skipComboCheck: HasMeikyoShisui && !HasGetsu))
-					{
-						return true;
-					}
+				if (MangetsuPvE.CanUse(out act, skipStatusProvideCheck: true, skipComboCheck: HasMeikyoShisui && !HasGetsu))
+				{
+					return true;
+				}
 
-					if (OkaPvE.CanUse(out act, skipStatusProvideCheck: true, skipComboCheck: HasMeikyoShisui && !HasKa))
-					{
-						return true;
-					}
+				if (OkaPvE.CanUse(out act, skipStatusProvideCheck: true, skipComboCheck: HasMeikyoShisui && !HasKa))
+				{
+					return true;
+				}
 
-					break;
+				break;
 			}
 		}
 		if (!HasFugetsuAndFuka)
@@ -385,32 +385,32 @@ public sealed class SAM_Reborn : SamuraiRotation
 			switch (FugetsuOrFukaEndsFirst)
 			{
 				case "Fugetsu":
-					if (JinpuPvE.CanUse(out act, skipStatusProvideCheck: true))
-					{
-						return true;
-					}
+				if (JinpuPvE.CanUse(out act, skipStatusProvideCheck: true))
+				{
+					return true;
+				}
 
-					break;
+				break;
 				case "Fuka":
-					if (ShifuPvE.CanUse(out act, skipStatusProvideCheck: true))
-					{
-						return true;
-					}
+				if (ShifuPvE.CanUse(out act, skipStatusProvideCheck: true))
+				{
+					return true;
+				}
 
-					break;
+				break;
 				case "Equal":
 				case null:
-					if (JinpuPvE.CanUse(out act, skipStatusProvideCheck: true))
-					{
-						return true;
-					}
+				if (JinpuPvE.CanUse(out act, skipStatusProvideCheck: true))
+				{
+					return true;
+				}
 
-					if (ShifuPvE.CanUse(out act, skipStatusProvideCheck: true))
-					{
-						return true;
-					}
+				if (ShifuPvE.CanUse(out act, skipStatusProvideCheck: true))
+				{
+					return true;
+				}
 
-					break;
+				break;
 			}
 		}
 		if (!HasFugetsuAndFuka)

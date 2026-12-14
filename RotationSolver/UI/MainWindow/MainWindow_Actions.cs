@@ -532,7 +532,7 @@ public partial class MainWindow
 					}
 
 				default:
-					return new MovementSafetyResult { Status = MovementSafetyStatus.NotSafe, Reason = "Unknown movement type" };
+				return new MovementSafetyResult { Status = MovementSafetyStatus.NotSafe, Reason = "Unknown movement type" };
 			}
 		}
 		catch (Exception ex)

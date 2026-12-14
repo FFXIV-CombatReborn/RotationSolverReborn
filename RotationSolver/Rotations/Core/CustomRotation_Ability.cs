@@ -381,31 +381,31 @@ public partial class CustomRotation
 		switch (role)
 		{
 			case JobRole.Tank:
-				if (InterjectPvE.CanUse(out act))
-				{
-					return true;
-				}
+			if (InterjectPvE.CanUse(out act))
+			{
+				return true;
+			}
 
-				break;
+			break;
 
 			case JobRole.Melee:
-				if (LegSweepPvE.CanUse(out act) && !StatusHelper.PlayerHasStatus(true, StatusID.Mudra))
-				{
-					return true;
-				}
+			if (LegSweepPvE.CanUse(out act) && !StatusHelper.PlayerHasStatus(true, StatusID.Mudra))
+			{
+				return true;
+			}
 
-				break;
+			break;
 
 			case JobRole.RangedPhysical:
-				if (HeadGrazePvE.CanUse(out act))
-				{
-					return true;
-				}
+			if (HeadGrazePvE.CanUse(out act))
+			{
+				return true;
+			}
 
-				break;
+			break;
 
 			default:
-				break;
+			break;
 		}
 		return InterruptAbility(nextGCD, out act);
 	}
@@ -439,36 +439,36 @@ public partial class CustomRotation
 		switch (role)
 		{
 			case JobRole.Tank:
-				if (ArmsLengthPvE.CanUse(out act) && !StatusHelper.PlayerHasStatus(true, StatusID.InnerStrength))
-				{
-					return true;
-				}
+			if (ArmsLengthPvE.CanUse(out act) && !StatusHelper.PlayerHasStatus(true, StatusID.InnerStrength))
+			{
+				return true;
+			}
 
-				break;
+			break;
 			case JobRole.Melee:
-				if (ArmsLengthPvE.CanUse(out act) && !StatusHelper.PlayerHasStatus(true, StatusID.Mudra))
-				{
-					return true;
-				}
+			if (ArmsLengthPvE.CanUse(out act) && !StatusHelper.PlayerHasStatus(true, StatusID.Mudra))
+			{
+				return true;
+			}
 
-				break;
+			break;
 			case JobRole.Healer:
 			case JobRole.RangedMagical:
-				if (SurecastPvE.CanUse(out act))
-				{
-					return true;
-				}
+			if (SurecastPvE.CanUse(out act))
+			{
+				return true;
+			}
 
-				break;
+			break;
 			case JobRole.RangedPhysical:
-				if (ArmsLengthPvE.CanUse(out act))
-				{
-					return true;
-				}
+			if (ArmsLengthPvE.CanUse(out act))
+			{
+				return true;
+			}
 
-				break;
+			break;
 			default:
-				break;
+			break;
 		}
 
 		return AntiKnockbackAbility(nextGCD, out act);
@@ -506,50 +506,50 @@ public partial class CustomRotation
 		switch (role)
 		{
 			case JobRole.Tank:
-				if (LowBlowPvE.CanUse(out act))
-				{
-					return true;
-				}
+			if (LowBlowPvE.CanUse(out act))
+			{
+				return true;
+			}
 
-				break;
+			break;
 
 			case JobRole.Melee:
-				if (SecondWindPvE.CanUse(out act) && !StatusHelper.PlayerHasStatus(true, StatusID.Mudra))
-				{
-					return true;
-				}
+			if (SecondWindPvE.CanUse(out act) && !StatusHelper.PlayerHasStatus(true, StatusID.Mudra))
+			{
+				return true;
+			}
 
-				if (BloodbathPvE.CanUse(out act) && !StatusHelper.PlayerHasStatus(true, StatusID.Mudra))
-				{
-					return true;
-				}
+			if (BloodbathPvE.CanUse(out act) && !StatusHelper.PlayerHasStatus(true, StatusID.Mudra))
+			{
+				return true;
+			}
 
-				break;
+			break;
 
 			case JobRole.Healer:
 			case JobRole.RangedMagical:
-				if (Job == Job.BLM)
-				{
-					break;
-				}
-
-				if (LucidDreamingPvE.CanUse(out act))
-				{
-					return true;
-				}
-
+			if (Job == Job.BLM)
+			{
 				break;
+			}
+
+			if (LucidDreamingPvE.CanUse(out act))
+			{
+				return true;
+			}
+
+			break;
 
 			case JobRole.RangedPhysical:
-				if (SecondWindPvE.CanUse(out act))
-				{
-					return true;
-				}
+			if (SecondWindPvE.CanUse(out act))
+			{
+				return true;
+			}
 
-				break;
+			break;
 
 			default:
-				break;
+			break;
 		}
 		return false;
 	}

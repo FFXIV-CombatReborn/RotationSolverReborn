@@ -83,108 +83,108 @@ public sealed class VPR_Reborn : ViperRotation
 		switch ((HasPoisedFang, HasPoisedBlood))
 		{
 			case (true, _):
-				if (UncoiledTwinfangPvE.CanUse(out act))
-				{
-					return true;
-				}
+			if (UncoiledTwinfangPvE.CanUse(out act))
+			{
+				return true;
+			}
 
-				break;
+			break;
 			case (_, true):
-				if (UncoiledTwinbloodPvE.CanUse(out act))
-				{
-					return true;
-				}
+			if (UncoiledTwinbloodPvE.CanUse(out act))
+			{
+				return true;
+			}
 
-				break;
+			break;
 			case (false, false):
-				if (TimeSinceLastAction.TotalSeconds < 2)
-				{
-					break;
-				}
-
-				if (UncoiledTwinfangPvE.CanUse(out act))
-				{
-					return true;
-				}
-
-				if (UncoiledTwinbloodPvE.CanUse(out act))
-				{
-					return true;
-				}
-
+			if (TimeSinceLastAction.TotalSeconds < 2)
+			{
 				break;
+			}
+
+			if (UncoiledTwinfangPvE.CanUse(out act))
+			{
+				return true;
+			}
+
+			if (UncoiledTwinbloodPvE.CanUse(out act))
+			{
+				return true;
+			}
+
+			break;
 		}
 
 		// AOE Dread Combo
 		switch ((HasFellHuntersVenom, HasFellSkinsVenom))
 		{
 			case (true, _):
-				if (TwinfangThreshPvE.CanUse(out act))
-				{
-					return true;
-				}
+			if (TwinfangThreshPvE.CanUse(out act))
+			{
+				return true;
+			}
 
-				break;
+			break;
 			case (_, true):
-				if (TwinbloodThreshPvE.CanUse(out act))
-				{
-					return true;
-				}
+			if (TwinbloodThreshPvE.CanUse(out act))
+			{
+				return true;
+			}
 
-				break;
+			break;
 			case (false, false):
-				if (TimeSinceLastAction.TotalSeconds < 2)
-				{
-					break;
-				}
-
-				if (TwinfangThreshPvE.CanUse(out act))
-				{
-					return true;
-				}
-
-				if (TwinbloodThreshPvE.CanUse(out act))
-				{
-					return true;
-				}
-
+			if (TimeSinceLastAction.TotalSeconds < 2)
+			{
 				break;
+			}
+
+			if (TwinfangThreshPvE.CanUse(out act))
+			{
+				return true;
+			}
+
+			if (TwinbloodThreshPvE.CanUse(out act))
+			{
+				return true;
+			}
+
+			break;
 		}
 
 		// Single Target Dread Combo
 		switch ((HasHunterVenom, HasSwiftVenom))
 		{
 			case (true, _):
-				if (TwinfangBitePvE.CanUse(out act))
-				{
-					return true;
-				}
+			if (TwinfangBitePvE.CanUse(out act))
+			{
+				return true;
+			}
 
-				break;
+			break;
 			case (_, true):
-				if (TwinbloodBitePvE.CanUse(out act))
-				{
-					return true;
-				}
+			if (TwinbloodBitePvE.CanUse(out act))
+			{
+				return true;
+			}
 
-				break;
+			break;
 			case (false, false):
-				if (TimeSinceLastAction.TotalSeconds < 2)
-				{
-					break;
-				}
-
-				if (TwinfangBitePvE.CanUse(out act))
-				{
-					return true;
-				}
-
-				if (TwinbloodBitePvE.CanUse(out act))
-				{
-					return true;
-				}
-
+			if (TimeSinceLastAction.TotalSeconds < 2)
+			{
 				break;
+			}
+
+			if (TwinfangBitePvE.CanUse(out act))
+			{
+				return true;
+			}
+
+			if (TwinbloodBitePvE.CanUse(out act))
+			{
+				return true;
+			}
+
+			break;
 		}
 
 		////Serpent Combo oGCDs
@@ -409,33 +409,33 @@ public sealed class VPR_Reborn : ViperRotation
 				switch (HunterOrSwiftEndsFirst)
 				{
 					case "Hunter":
-						if (HuntersDenPvE.CanUse(out act, skipStatusProvideCheck: true, skipComboCheck: true, skipAoeCheck: true))
-						{
-							return true;
-						}
+					if (HuntersDenPvE.CanUse(out act, skipStatusProvideCheck: true, skipComboCheck: true, skipAoeCheck: true))
+					{
+						return true;
+					}
 
-						break;
+					break;
 					case "Swift":
-						if (SwiftskinsDenPvE.CanUse(out act, skipStatusProvideCheck: true, skipComboCheck: true, skipAoeCheck: true))
-						{
-							return true;
-						}
+					if (SwiftskinsDenPvE.CanUse(out act, skipStatusProvideCheck: true, skipComboCheck: true, skipAoeCheck: true))
+					{
+						return true;
+					}
 
-						break;
+					break;
 					case "Equal":
 					case null:
 					default:
-						if (HuntersDenPvE.CanUse(out act, skipStatusProvideCheck: true, skipComboCheck: true, skipAoeCheck: true))
-						{
-							return true;
-						}
+					if (HuntersDenPvE.CanUse(out act, skipStatusProvideCheck: true, skipComboCheck: true, skipAoeCheck: true))
+					{
+						return true;
+					}
 
-						if (SwiftskinsDenPvE.CanUse(out act, skipStatusProvideCheck: true, skipComboCheck: true, skipAoeCheck: true))
-						{
-							return true;
-						}
+					if (SwiftskinsDenPvE.CanUse(out act, skipStatusProvideCheck: true, skipComboCheck: true, skipAoeCheck: true))
+					{
+						return true;
+					}
 
-						break;
+					break;
 				}
 			}
 			if (!HasHunterAndSwift)
@@ -491,31 +491,31 @@ public sealed class VPR_Reborn : ViperRotation
 		switch ((HasGrimHunter, HasGrimSkin))
 		{
 			case (true, _):
-				if (JaggedMawPvE.CanUse(out act, skipAoeCheck: true, skipStatusProvideCheck: true, skipComboCheck: true))
-				{
-					return true;
-				}
+			if (JaggedMawPvE.CanUse(out act, skipAoeCheck: true, skipStatusProvideCheck: true, skipComboCheck: true))
+			{
+				return true;
+			}
 
-				break;
+			break;
 			case (_, true):
-				if (BloodiedMawPvE.CanUse(out act, skipAoeCheck: true, skipStatusProvideCheck: true, skipComboCheck: true))
-				{
-					return true;
-				}
+			if (BloodiedMawPvE.CanUse(out act, skipAoeCheck: true, skipStatusProvideCheck: true, skipComboCheck: true))
+			{
+				return true;
+			}
 
-				break;
+			break;
 			case (false, false):
-				if (JaggedMawPvE.CanUse(out act, skipAoeCheck: true, skipStatusProvideCheck: true, skipComboCheck: true))
-				{
-					return true;
-				}
+			if (JaggedMawPvE.CanUse(out act, skipAoeCheck: true, skipStatusProvideCheck: true, skipComboCheck: true))
+			{
+				return true;
+			}
 
-				if (BloodiedMawPvE.CanUse(out act, skipAoeCheck: true, skipStatusProvideCheck: true, skipComboCheck: true))
-				{
-					return true;
-				}
+			if (BloodiedMawPvE.CanUse(out act, skipAoeCheck: true, skipStatusProvideCheck: true, skipComboCheck: true))
+			{
+				return true;
+			}
 
-				break;
+			break;
 		}
 
 		// aoe 2
@@ -526,28 +526,28 @@ public sealed class VPR_Reborn : ViperRotation
 				switch (HunterOrSwiftEndsFirst)
 				{
 					case "Hunter":
-						if (HuntersBitePvE.CanUse(out act, skipAoeCheck: true, skipStatusProvideCheck: true, skipComboCheck: true))
-						{
-							return true;
-						}
+					if (HuntersBitePvE.CanUse(out act, skipAoeCheck: true, skipStatusProvideCheck: true, skipComboCheck: true))
+					{
+						return true;
+					}
 
-						break;
+					break;
 					case "Swift":
-						if (SwiftskinsBitePvE.CanUse(out act, skipAoeCheck: true, skipStatusProvideCheck: true, skipComboCheck: true))
-						{
-							return true;
-						}
+					if (SwiftskinsBitePvE.CanUse(out act, skipAoeCheck: true, skipStatusProvideCheck: true, skipComboCheck: true))
+					{
+						return true;
+					}
 
-						break;
+					break;
 					case "Equal":
 					case null:
 					default:
-						if (SwiftskinsBitePvE.CanUse(out act, skipAoeCheck: true, skipStatusProvideCheck: true, skipComboCheck: true))
-						{
-							return true;
-						}
+					if (SwiftskinsBitePvE.CanUse(out act, skipAoeCheck: true, skipStatusProvideCheck: true, skipComboCheck: true))
+					{
+						return true;
+					}
 
-						break;
+					break;
 				}
 			}
 
@@ -592,31 +592,31 @@ public sealed class VPR_Reborn : ViperRotation
 			switch ((HasSteel, HasReavers))
 			{
 				case (true, _):
-					if (SteelMawPvE.CanUse(out act))
-					{
-						return true;
-					}
+				if (SteelMawPvE.CanUse(out act))
+				{
+					return true;
+				}
 
-					break;
+				break;
 				case (_, true):
-					if (ReavingMawPvE.CanUse(out act))
-					{
-						return true;
-					}
+				if (ReavingMawPvE.CanUse(out act))
+				{
+					return true;
+				}
 
-					break;
+				break;
 				case (false, false):
-					if (ReavingMawPvE.CanUse(out act))
-					{
-						return true;
-					}
+				if (ReavingMawPvE.CanUse(out act))
+				{
+					return true;
+				}
 
-					if (SteelMawPvE.CanUse(out act))
-					{
-						return true;
-					}
+				if (SteelMawPvE.CanUse(out act))
+				{
+					return true;
+				}
 
-					break;
+				break;
 			}
 		}
 
@@ -679,37 +679,37 @@ public sealed class VPR_Reborn : ViperRotation
 				switch (HunterOrSwiftEndsFirst)
 				{
 					case "Hunter":
-						if (canHunterCoil)
-						{
-							act = hunterCoilAct;
-							return true;
-						}
+					if (canHunterCoil)
+					{
+						act = hunterCoilAct;
+						return true;
+					}
 
-						break;
+					break;
 					case "Swift":
-						if (canSwiftCoil)
-						{
-							act = swiftCoilAct;
-							return true;
-						}
+					if (canSwiftCoil)
+					{
+						act = swiftCoilAct;
+						return true;
+					}
 
-						break;
+					break;
 					case "Equal":
 					case null:
 					default:
-						if (canHunterCoil)
-						{
-							act = hunterCoilAct;
-							return true;
-						}
+					if (canHunterCoil)
+					{
+						act = hunterCoilAct;
+						return true;
+					}
 
-						if (canSwiftCoil)
-						{
-							act = swiftCoilAct;
-							return true;
-						}
+					if (canSwiftCoil)
+					{
+						act = swiftCoilAct;
+						return true;
+					}
 
-						break;
+					break;
 				}
 			}
 
@@ -808,55 +808,55 @@ public sealed class VPR_Reborn : ViperRotation
 		switch ((HasHindstung, HasHindsbane, HasFlankstung, HasFlanksbane))
 		{
 			case (true, _, _, _):
-				if (HindstingStrikePvE.CanUse(out act, skipStatusProvideCheck: true))
-				{
-					return true;
-				}
+			if (HindstingStrikePvE.CanUse(out act, skipStatusProvideCheck: true))
+			{
+				return true;
+			}
 
-				break;
+			break;
 			case (_, true, _, _):
-				if (HindsbaneFangPvE.CanUse(out act, skipStatusProvideCheck: true))
-				{
-					return true;
-				}
+			if (HindsbaneFangPvE.CanUse(out act, skipStatusProvideCheck: true))
+			{
+				return true;
+			}
 
-				break;
+			break;
 			case (_, _, true, _):
-				if (FlankstingStrikePvE.CanUse(out act, skipStatusProvideCheck: true))
-				{
-					return true;
-				}
+			if (FlankstingStrikePvE.CanUse(out act, skipStatusProvideCheck: true))
+			{
+				return true;
+			}
 
-				break;
+			break;
 			case (_, _, _, true):
-				if (FlanksbaneFangPvE.CanUse(out act, skipStatusProvideCheck: true))
-				{
-					return true;
-				}
+			if (FlanksbaneFangPvE.CanUse(out act, skipStatusProvideCheck: true))
+			{
+				return true;
+			}
 
-				break;
+			break;
 			case (false, false, false, false):
-				if (HindstingStrikePvE.CanUse(out act, skipStatusProvideCheck: true))
-				{
-					return true;
-				}
+			if (HindstingStrikePvE.CanUse(out act, skipStatusProvideCheck: true))
+			{
+				return true;
+			}
 
-				if (HindsbaneFangPvE.CanUse(out act, skipStatusProvideCheck: true))
-				{
-					return true;
-				}
+			if (HindsbaneFangPvE.CanUse(out act, skipStatusProvideCheck: true))
+			{
+				return true;
+			}
 
-				if (FlankstingStrikePvE.CanUse(out act, skipStatusProvideCheck: true))
-				{
-					return true;
-				}
+			if (FlankstingStrikePvE.CanUse(out act, skipStatusProvideCheck: true))
+			{
+				return true;
+			}
 
-				if (FlanksbaneFangPvE.CanUse(out act, skipStatusProvideCheck: true))
-				{
-					return true;
-				}
+			if (FlanksbaneFangPvE.CanUse(out act, skipStatusProvideCheck: true))
+			{
+				return true;
+			}
 
-				break;
+			break;
 		}
 
 		// st 2
@@ -888,28 +888,28 @@ public sealed class VPR_Reborn : ViperRotation
 					switch (HunterOrSwiftEndsFirst)
 					{
 						case "Hunter":
-							if (HuntersStingPvE.CanUse(out act, skipStatusProvideCheck: true, skipComboCheck: true))
-							{
-								return true;
-							}
+						if (HuntersStingPvE.CanUse(out act, skipStatusProvideCheck: true, skipComboCheck: true))
+						{
+							return true;
+						}
 
-							break;
+						break;
 						case "Swift":
-							if (SwiftskinsStingPvE.CanUse(out act, skipStatusProvideCheck: true, skipComboCheck: true))
-							{
-								return true;
-							}
+						if (SwiftskinsStingPvE.CanUse(out act, skipStatusProvideCheck: true, skipComboCheck: true))
+						{
+							return true;
+						}
 
-							break;
+						break;
 						case "Equal":
 						case null:
 						default:
-							if (SwiftskinsStingPvE.CanUse(out act, skipStatusProvideCheck: true, skipComboCheck: true))
-							{
-								return true;
-							}
+						if (SwiftskinsStingPvE.CanUse(out act, skipStatusProvideCheck: true, skipComboCheck: true))
+						{
+							return true;
+						}
 
-							break;
+						break;
 					}
 				}
 			}
@@ -977,31 +977,31 @@ public sealed class VPR_Reborn : ViperRotation
 			switch ((HasSteel, HasReavers))
 			{
 				case (true, _):
-					if (SteelFangsPvE.CanUse(out act))
-					{
-						return true;
-					}
+				if (SteelFangsPvE.CanUse(out act))
+				{
+					return true;
+				}
 
-					break;
+				break;
 				case (_, true):
-					if (ReavingFangsPvE.CanUse(out act))
-					{
-						return true;
-					}
+				if (ReavingFangsPvE.CanUse(out act))
+				{
+					return true;
+				}
 
-					break;
+				break;
 				case (false, false):
-					if (ReavingFangsPvE.CanUse(out act))
-					{
-						return true;
-					}
+				if (ReavingFangsPvE.CanUse(out act))
+				{
+					return true;
+				}
 
-					if (SteelFangsPvE.CanUse(out act))
-					{
-						return true;
-					}
+				if (SteelFangsPvE.CanUse(out act))
+				{
+					return true;
+				}
 
-					break;
+				break;
 			}
 		}
 

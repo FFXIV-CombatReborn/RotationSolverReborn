@@ -428,10 +428,10 @@ public sealed class ChurinSMN : SummonerRotation
 		switch (SummonBahamutPvE.EnoughLevel)
 		{
 			case true when IsBahamutReady:
-				return SummonBahamutPvE.CanUse(out act);
+			return SummonBahamutPvE.CanUse(out act);
 
 			case false when DreadwyrmTrancePvE.EnoughLevel:
-				return DreadwyrmTrancePvE.CanUse(out act);
+			return DreadwyrmTrancePvE.CanUse(out act);
 		}
 
 		if (!DreadwyrmTrancePvE.EnoughLevel && AetherchargePvE.EnoughLevel)
@@ -1182,24 +1182,24 @@ public sealed class ChurinSMN : SummonerRotation
 		switch (preset)
 		{
 			case FightPreset.CruiserweightM4S:
-				territory = 1263;
-				break;
+			territory = 1263;
+			break;
 
 			case FightPreset.CruiserweightM3S:
-				territory = 1261;
-				break;
+			territory = 1261;
+			break;
 
 			case FightPreset.CruiserweightM2S:
-				territory = 1259;
-				break;
+			territory = 1259;
+			break;
 
 			case FightPreset.CruiserweightM1S:
-				territory = 1257;
-				break;
+			territory = 1257;
+			break;
 
 			case FightPreset.None:
 			default:
-				return false;
+			return false;
 		}
 
 		return IsInTerritory(territory) || CurrentTarget != null && CurrentTarget.IsDummy();
@@ -1290,12 +1290,12 @@ public sealed class ChurinSMN : SummonerRotation
 			switch (preset)
 			{
 				case FightPreset.CruiserweightM4S:
-					M4SPreset();
-					break;
+				M4SPreset();
+				break;
 				case FightPreset.CruiserweightM3S:
 				case FightPreset.CruiserweightM2S:
 				case FightPreset.CruiserweightM1S:
-					break;
+				break;
 			}
 		}
 		else
@@ -1382,53 +1382,53 @@ public sealed class ChurinSMN : SummonerRotation
 		switch (InBigSummonCount)
 		{
 			case <= 1 or 3:
-				SetRuin3Flag(EmeraldAttunement && (!HasGarudaFavor || IsLastGCD(ActionID.SlipstreamPvE)) && Ruin3Count < 1);
-				SetIfritAttunementFlags(true, false, false, defaultCycloneCondition);
-				break;
+			SetRuin3Flag(EmeraldAttunement && (!HasGarudaFavor || IsLastGCD(ActionID.SlipstreamPvE)) && Ruin3Count < 1);
+			SetIfritAttunementFlags(true, false, false, defaultCycloneCondition);
+			break;
 			case 4:
-				SetIfritAttunementFlags(true, false, false, defaultCycloneCondition);
-				SetRuin3Flag(!IsIfritReady && !RubyAttunement && IsLastGCD(ActionID.CrimsonStrikePvE) && IsTitanReady && IsGarudaReady && Ruin3Count < 1);
-				SetRuin4Flag(EmeraldAttunement && !HasGarudaFavor && HasFurtherRuin);
-				break;
+			SetIfritAttunementFlags(true, false, false, defaultCycloneCondition);
+			SetRuin3Flag(!IsIfritReady && !RubyAttunement && IsLastGCD(ActionID.CrimsonStrikePvE) && IsTitanReady && IsGarudaReady && Ruin3Count < 1);
+			SetRuin4Flag(EmeraldAttunement && !HasGarudaFavor && HasFurtherRuin);
+			break;
 			case 5:
-				SetIfritAttunementFlags(false, true, false, hasOneAttunementLeft && crimsonCycloneTargetInRange);
-				SetSkipAttunementFlag((RubyAttunement && !HasIfritFavor && !HasCrimsonStrike && AttunementCount == 1 && IsGarudaReady && IsLastGCD(ActionID.CrimsonStrikePvE)) || (EmeraldAttunement && !HasGarudaFavor && AttunementCount < 3 && IsTitanReady));
-				break;
+			SetIfritAttunementFlags(false, true, false, hasOneAttunementLeft && crimsonCycloneTargetInRange);
+			SetSkipAttunementFlag((RubyAttunement && !HasIfritFavor && !HasCrimsonStrike && AttunementCount == 1 && IsGarudaReady && IsLastGCD(ActionID.CrimsonStrikePvE)) || (EmeraldAttunement && !HasGarudaFavor && AttunementCount < 3 && IsTitanReady));
+			break;
 			case 6:
-				SetRuin3Flag(attunementUsedUp && Ruin3Count < 1);
-				SetIfritAttunementFlags(true, false, false, defaultCycloneCondition && Ruin3Count == 1);
-				break;
+			SetRuin3Flag(attunementUsedUp && Ruin3Count < 1);
+			SetIfritAttunementFlags(true, false, false, defaultCycloneCondition && Ruin3Count == 1);
+			break;
 			case 8:
-				SetRuin3Flag(!RubyAttunement && !HasCrimsonStrike && !HasIfritFavor && IsLastGCD(ActionID.CrimsonStrikePvE) && !IsIfritReady && IsGarudaReady && IsTitanReady && Ruin3Count < 1);
-				break;
+			SetRuin3Flag(!RubyAttunement && !HasCrimsonStrike && !HasIfritFavor && IsLastGCD(ActionID.CrimsonStrikePvE) && !IsIfritReady && IsGarudaReady && IsTitanReady && Ruin3Count < 1);
+			break;
 			case 9:
-				SetIfritAttunementFlags(true, true, false, hasOneAttunementLeft && (CrimsonCycloneTargetTooFar || crimsonCycloneTargetInRange));
-				if (EmeraldAttunement)
+			SetIfritAttunementFlags(true, true, false, hasOneAttunementLeft && (CrimsonCycloneTargetTooFar || crimsonCycloneTargetInRange));
+			if (EmeraldAttunement)
+			{
+				if (!HasGarudaFavor && AttunementCount > 3)
 				{
-					if (!HasGarudaFavor && AttunementCount > 3)
-					{
-						SetRuin3Flag(Ruin3Count < 1);
-						SetRuin4Flag(HasFurtherRuin);
-					}
+					SetRuin3Flag(Ruin3Count < 1);
+					SetRuin4Flag(HasFurtherRuin);
 				}
-				break;
+			}
+			break;
 			case 10:
-				SetIfritAttunementFlags(true, true, false, hasOneAttunementLeft && (CrimsonCycloneTargetTooFar || crimsonCycloneTargetInRange));
-				SetRuin3Flag(attunementUsedUp && Ruin3Count < 1 && IsTitanReady);
-				SetRuin4Flag(EmeraldAttunement && !HasGarudaFavor && AttunementCount > 2 && HasFurtherRuin);
-				break;
+			SetIfritAttunementFlags(true, true, false, hasOneAttunementLeft && (CrimsonCycloneTargetTooFar || crimsonCycloneTargetInRange));
+			SetRuin3Flag(attunementUsedUp && Ruin3Count < 1 && IsTitanReady);
+			SetRuin4Flag(EmeraldAttunement && !HasGarudaFavor && AttunementCount > 2 && HasFurtherRuin);
+			break;
 			case 11:
-				SetIfritAttunementFlags(true, false, false, defaultCycloneCondition && Ruin3Count == 1);
-				SetRuin3Flag(attunementUsedUp && Ruin3Count < 1);
-				SetRuin4Flag(EmeraldAttunement && !HasGarudaFavor && AttunementCount > 3 && HasFurtherRuin);
-				break;
+			SetIfritAttunementFlags(true, false, false, defaultCycloneCondition && Ruin3Count == 1);
+			SetRuin3Flag(attunementUsedUp && Ruin3Count < 1);
+			SetRuin4Flag(EmeraldAttunement && !HasGarudaFavor && AttunementCount > 3 && HasFurtherRuin);
+			break;
 			case 12:
-				SetRuin3Flag(EmeraldAttunement && !HasGarudaFavor && AttunementCount > 3 && Ruin3Count < 1);
-				SetIfritAttunementFlags(true, false, true, CrimsonCycloneTargetTooFar || crimsonCycloneTargetInRange);
-				break;
+			SetRuin3Flag(EmeraldAttunement && !HasGarudaFavor && AttunementCount > 3 && Ruin3Count < 1);
+			SetIfritAttunementFlags(true, false, true, CrimsonCycloneTargetTooFar || crimsonCycloneTargetInRange);
+			break;
 			default:
-				SetIfritAttunementFlags(true, false, false, defaultCycloneCondition);
-				break;
+			SetIfritAttunementFlags(true, false, false, defaultCycloneCondition);
+			break;
 		}
 	}
 

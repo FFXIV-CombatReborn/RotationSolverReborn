@@ -371,36 +371,36 @@ public partial struct ActionTargetInfo
 		{
 			case SpecialActionType.FixedDistanceMoveForward:
 			case SpecialActionType.FixedDistanceMoveBackward:
-				return DataCenter.IsFixedDashSafe(action.Setting.FixedMoveDistance, specialType == SpecialActionType.FixedDistanceMoveBackward);
+			return DataCenter.IsFixedDashSafe(action.Setting.FixedMoveDistance, specialType == SpecialActionType.FixedDistanceMoveBackward);
 
 			case SpecialActionType.HostileMovingForward:
 			case SpecialActionType.FriendlyMovingForward:
 			case SpecialActionType.HostileFriendlyMovingForward:
 			case SpecialActionType.HostileMovingAttack:
-				if (target != null)
+			if (target != null)
+			{
+				if (target.DistanceToPlayer() <= 0)
 				{
-					if (target.DistanceToPlayer() <= 0)
-					{
-						return true;
-					}
-
-					var toTarget = target.Position - playerPos;
-					var distance = toTarget.Length();
-					if (distance > target.HitboxRadius)
-					{
-						var direction = toTarget / distance;
-						var finalDestination = target.Position - direction * target.HitboxRadius;
-						return DataCenter.IsDashSafe(playerPos, finalDestination);
-					}
-					return DataCenter.IsDashSafe(playerPos, target.Position);
+					return true;
 				}
-				return false;
+
+				var toTarget = target.Position - playerPos;
+				var distance = toTarget.Length();
+				if (distance > target.HitboxRadius)
+				{
+					var direction = toTarget / distance;
+					var finalDestination = target.Position - direction * target.HitboxRadius;
+					return DataCenter.IsDashSafe(playerPos, finalDestination);
+				}
+				return DataCenter.IsDashSafe(playerPos, target.Position);
+			}
+			return false;
 
 			case SpecialActionType.ObjectBasedMovement:
-				return DataCenter.IsDashSafe(playerPos, destination);
+			return DataCenter.IsDashSafe(playerPos, destination);
 
 			default:
-				return true;
+			return true;
 		}
 	}
 

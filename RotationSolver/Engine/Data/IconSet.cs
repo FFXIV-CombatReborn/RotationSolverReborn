@@ -302,16 +302,16 @@ public static class IconSet
 		switch (role)
 		{
 			case JobRole.Tank:
-				type = IconType.Blue;
-				break;
+			type = IconType.Blue;
+			break;
 			case JobRole.RangedPhysical:
 			case JobRole.RangedMagical:
 			case JobRole.Melee:
-				type = IconType.Red;
-				break;
+			type = IconType.Red;
+			break;
 			case JobRole.Healer:
-				type = IconType.Green;
-				break;
+			type = IconType.Green;
+			break;
 		}
 		return GetJobIcon(job, type);
 	}

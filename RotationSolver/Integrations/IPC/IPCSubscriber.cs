@@ -120,14 +120,14 @@ namespace RotationSolver.Integrations.IPC
 			{
 				case SetResult.Okay:
 				case SetResult.OkayWorking:
-					return true;
+				return true;
 				case SetResult.InvalidLease:
-					_curLease = null;
-					Register();
-					return false;
+				_curLease = null;
+				Register();
+				return false;
 				case SetResult.BlacklistedLease:
-					_curLease = null;
-					return false;
+				_curLease = null;
+				return false;
 				case SetResult.IPCDisabled:
 				case SetResult.Duplicate:
 				case SetResult.PlayerNotAvailable:
@@ -135,7 +135,7 @@ namespace RotationSolver.Integrations.IPC
 				case SetResult.InvalidValue:
 				case SetResult.IGNORED:
 				default:
-					return false;
+				return false;
 			}
 		}
 

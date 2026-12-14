@@ -1269,30 +1269,30 @@ public sealed class BeirutaAST : AstrologianRotation
 		switch (CountdownShield)
 		{
 			case CountdownShieldStrategy.TankAspectedBeneficIntersection:
-				if (BeirutaWard.StanceTank(PartyMembers, SingleHealRange) is not { } tank)
-				{
-					return false;
-				}
+			if (BeirutaWard.StanceTank(PartyMembers, SingleHealRange) is not { } tank)
+			{
+				return false;
+			}
 
-				if (remainTime is < 5.5f and > 4.5f &&
-					!HasAspectedBeneficFromSelf(tank) &&
-					BeirutaAccretion.TryUseOn(AspectedBeneficPvE, tank, out act))
-				{
-					return true;
-				}
+			if (remainTime is < 5.5f and > 4.5f &&
+				!HasAspectedBeneficFromSelf(tank) &&
+				BeirutaAccretion.TryUseOn(AspectedBeneficPvE, tank, out act))
+			{
+				return true;
+			}
 
-				return remainTime is < 5f and > 2f && TryIntersectionOn(tank, out act);
+			return remainTime is < 5f and > 2f && TryIntersectionOn(tank, out act);
 
 			case CountdownShieldStrategy.NeutralSectHeliosConjunction:
-				if (remainTime is < 9f and > 7f && !HasNeutralSect && NeutralSectPvE.CanUse(out act))
-				{
-					return true;
-				}
+			if (remainTime is < 9f and > 7f && !HasNeutralSect && NeutralSectPvE.CanUse(out act))
+			{
+				return true;
+			}
 
-				return remainTime is < 7f and > 4.5f && HasNeutralSect && !NeutralSectHeliosDone && TryHeliosGCD(true, out act);
+			return remainTime is < 7f and > 4.5f && HasNeutralSect && !NeutralSectHeliosDone && TryHeliosGCD(true, out act);
 
 			default:
-				return false;
+			return false;
 		}
 	}
 

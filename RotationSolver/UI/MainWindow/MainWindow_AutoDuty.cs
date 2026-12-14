@@ -125,7 +125,7 @@ public partial class MainWindow
 				}
 			}
 
-			if (isEnabled || CNLanguageClient)
+			if (isEnabled || Loc.IsChineseClient)
 			{
 				continue;
 			}

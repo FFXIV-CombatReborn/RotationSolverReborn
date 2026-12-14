@@ -138,38 +138,38 @@ public sealed class GNB_Reborn : GunbreakerRotation
 			switch (HeartOfStoneUsage)
 			{
 				case HeartOfStoneStrategy.SelfOnly:
-					if (HeartOfCorundumPvE.EnoughLevel && HeartOfCorundumPvE.CanUse(out act, targetOverride: TargetType.Self))
-					{
-						return true;
-					}
-					if (!HeartOfCorundumPvE.EnoughLevel && HeartOfStonePvE.CanUse(out act, targetOverride: TargetType.Self))
-					{
-						return true;
-					}
-					break;
+				if (HeartOfCorundumPvE.EnoughLevel && HeartOfCorundumPvE.CanUse(out act, targetOverride: TargetType.Self))
+				{
+					return true;
+				}
+				if (!HeartOfCorundumPvE.EnoughLevel && HeartOfStonePvE.CanUse(out act, targetOverride: TargetType.Self))
+				{
+					return true;
+				}
+				break;
 
 				case HeartOfStoneStrategy.TankbusterTarget:
-					if (HeartOfCorundumPvE.EnoughLevel && HeartOfCorundumPvE.CanUse(out act, targetOverride: TargetType.Tankbuster))
-					{
-						return true;
-					}
-					if (!HeartOfCorundumPvE.EnoughLevel && HeartOfStonePvE.CanUse(out act, targetOverride: TargetType.Tankbuster))
-					{
-						return true;
-					}
-					break;
+				if (HeartOfCorundumPvE.EnoughLevel && HeartOfCorundumPvE.CanUse(out act, targetOverride: TargetType.Tankbuster))
+				{
+					return true;
+				}
+				if (!HeartOfCorundumPvE.EnoughLevel && HeartOfStonePvE.CanUse(out act, targetOverride: TargetType.Tankbuster))
+				{
+					return true;
+				}
+				break;
 
 				case HeartOfStoneStrategy.Fullusage:
 				default:
-					if (HeartOfCorundumPvE.EnoughLevel && HeartOfCorundumPvE.CanUse(out act, targetOverride: TargetType.LowHP))
-					{
-						return true;
-					}
-					if (!HeartOfCorundumPvE.EnoughLevel && HeartOfStonePvE.CanUse(out act, targetOverride: TargetType.LowHP))
-					{
-						return true;
-					}
-					break;
+				if (HeartOfCorundumPvE.EnoughLevel && HeartOfCorundumPvE.CanUse(out act, targetOverride: TargetType.LowHP))
+				{
+					return true;
+				}
+				if (!HeartOfCorundumPvE.EnoughLevel && HeartOfStonePvE.CanUse(out act, targetOverride: TargetType.LowHP))
+				{
+					return true;
+				}
+				break;
 			}
 		}
 
@@ -230,26 +230,26 @@ public sealed class GNB_Reborn : GunbreakerRotation
 			switch (AuroraUsage)
 			{
 				case AuroraUsageStrategy.SelfOnly:
-					if (AuroraPvE.CanUse(out act, targetOverride: TargetType.Self))
-					{
-						return true;
-					}
-					break;
+				if (AuroraPvE.CanUse(out act, targetOverride: TargetType.Self))
+				{
+					return true;
+				}
+				break;
 
 				case AuroraUsageStrategy.TankbusterTarget:
-					if (AuroraPvE.CanUse(out act, targetOverride: TargetType.Tankbuster))
-					{
-						return true;
-					}
-					break;
+				if (AuroraPvE.CanUse(out act, targetOverride: TargetType.Tankbuster))
+				{
+					return true;
+				}
+				break;
 
 				case AuroraUsageStrategy.Fullusage:
 				default:
-					if (AuroraPvE.CanUse(out act, targetOverride: TargetType.Heal))
-					{
-						return true;
-					}
-					break;
+				if (AuroraPvE.CanUse(out act, targetOverride: TargetType.Heal))
+				{
+					return true;
+				}
+				break;
 			}
 		}
 

@@ -5,6 +5,7 @@ internal class TabSkipAttribute : Attribute
 {
 }
 
+[LocalizedNames]
 internal enum MainWindowTab : byte
 {
 	[TabSkip] About,
@@ -76,28 +77,6 @@ internal static class MainWindowTabExtensions
 			MainWindowTab.Debug => FontAwesomeIcon.Bug,
 			MainWindowTab.AutoDuty => FontAwesomeIcon.Route,
 			_ => FontAwesomeIcon.Circle,
-		};
-	}
-
-	public static string CNString(this MainWindowTab tab)
-	{
-		return tab switch
-		{
-			MainWindowTab.About => "关于",
-			MainWindowTab.Rotation => "循环",
-			MainWindowTab.Main => "主窗口",
-			MainWindowTab.Job => "职业",
-			MainWindowTab.Duty => "任务",
-			MainWindowTab.Actions => "技能",
-			MainWindowTab.List => "列表",
-			MainWindowTab.Basic => "基础",
-			MainWindowTab.Appearance => "外观",
-			MainWindowTab.Windows => "窗口",
-			MainWindowTab.Auto => "自动",
-			MainWindowTab.Target => "目标",
-			MainWindowTab.Extra => "额外",
-			MainWindowTab.Debug => "调试",
-			_ => tab.ToString()
 		};
 	}
 }

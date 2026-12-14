@@ -527,76 +527,76 @@ public sealed class SMN_Reborn : SummonerRotation
 			{
 				case SummonOrderType.TopazEmeraldRuby:
 				default:
-					if (TitanTime(out act))
-					{
-						return true;
-					}
+				if (TitanTime(out act))
+				{
+					return true;
+				}
 
-					if (GarudaTime(out act))
-					{
-						return true;
-					}
+				if (GarudaTime(out act))
+				{
+					return true;
+				}
 
-					if (IfritTime(out act))
-					{
-						return true;
-					}
+				if (IfritTime(out act))
+				{
+					return true;
+				}
 
-					break;
+				break;
 
 				case SummonOrderType.TopazRubyEmerald:
-					if (TitanTime(out act))
-					{
-						return true;
-					}
+				if (TitanTime(out act))
+				{
+					return true;
+				}
 
-					if (IfritTime(out act))
-					{
-						return true;
-					}
+				if (IfritTime(out act))
+				{
+					return true;
+				}
 
-					if (GarudaTime(out act))
-					{
-						return true;
-					}
+				if (GarudaTime(out act))
+				{
+					return true;
+				}
 
-					break;
+				break;
 
 				case SummonOrderType.EmeraldTopazRuby:
-					if (GarudaTime(out act))
-					{
-						return true;
-					}
+				if (GarudaTime(out act))
+				{
+					return true;
+				}
 
-					if (TitanTime(out act))
-					{
-						return true;
-					}
+				if (TitanTime(out act))
+				{
+					return true;
+				}
 
-					if (IfritTime(out act))
-					{
-						return true;
-					}
+				if (IfritTime(out act))
+				{
+					return true;
+				}
 
-					break;
+				break;
 
 				case SummonOrderType.RubyEmeraldTopaz:
-					if (IfritTime(out act))
-					{
-						return true;
-					}
+				if (IfritTime(out act))
+				{
+					return true;
+				}
 
-					if (GarudaTime(out act))
-					{
-						return true;
-					}
+				if (GarudaTime(out act))
+				{
+					return true;
+				}
 
-					if (TitanTime(out act))
-					{
-						return true;
-					}
+				if (TitanTime(out act))
+				{
+					return true;
+				}
 
-					break;
+				break;
 			}
 		}
 

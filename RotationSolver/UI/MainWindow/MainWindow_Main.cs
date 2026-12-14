@@ -35,7 +35,7 @@ public partial class MainWindow
 			ImGui.Dummy(new Vector2(0f, M3.Space3));
 
 			if (M3Widgets.Button("##about_tutorial",
-				CNLanguageClient ? "打开初次启动向导" : "Open first start tutorial",
+				UiString.ConfigWindow_About_OpenTutorial.GetDescription(),
 				M3ButtonStyle.Filled, FontAwesomeIcon.GraduationCap))
 			{
 				RotationSolverPlugin.OpenFirstStartTutorial();
@@ -43,7 +43,7 @@ public partial class MainWindow
 
 			ImGui.SameLine(0f, M3.Space2);
 
-			if (M3Widgets.Button("##about_changelog", CNLanguageClient ? "更新说明" : "What's new",
+			if (M3Widgets.Button("##about_changelog", UiString.ConfigWindow_About_WhatsNew.GetDescription(),
 				M3ButtonStyle.Tonal, FontAwesomeIcon.Newspaper))
 			{
 				RotationSolverPlugin.OpenChangelog();

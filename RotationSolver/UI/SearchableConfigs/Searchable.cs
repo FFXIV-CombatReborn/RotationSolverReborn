@@ -1,15 +1,15 @@
-using System.Collections.Concurrent;
 using ECommons.DalamudServices;
 using ECommons.ExcelServices;
 using Lumina.Excel.Sheets;
 using RebornMaterial;
 using RotationSolver.Commands;
+using System.Collections.Concurrent;
 
 namespace RotationSolver.UI.SearchableConfigs;
 
 internal readonly struct JobFilter
 {
-	private static readonly ConcurrentDictionary<JobFilterType, string> _typeDescriptionCache = [];
+	private static readonly ConcurrentDictionary<(JobFilterType Type, int Version), string> _typeDescriptionCache = [];
 	private readonly JobFilterType? _filterType;
 
 	public JobFilter(JobFilterType type)
@@ -18,75 +18,75 @@ internal readonly struct JobFilter
 		switch (type)
 		{
 			case JobFilterType.NoJob:
-				JobRoles = [];
-				break;
+			JobRoles = [];
+			break;
 
 			case JobFilterType.NoHealer:
-				JobRoles =
-				[
-					JobRole.Tank,
+			JobRoles =
+			[
+				JobRole.Tank,
 					JobRole.Melee,
 					JobRole.RangedMagical,
 					JobRole.RangedPhysical,
 				];
-				break;
+			break;
 
 			case JobFilterType.Healer:
-				JobRoles =
-				[
-					JobRole.Healer,
+			JobRoles =
+			[
+				JobRole.Healer,
 				];
-				break;
+			break;
 
 			case JobFilterType.Raise:
-				JobRoles =
-				[
-					JobRole.Healer,
+			JobRoles =
+			[
+				JobRole.Healer,
 				];
-				Jobs =
-				[
-					Job.RDM,
+			Jobs =
+			[
+				Job.RDM,
 					Job.SMN,
 				];
-				break;
+			break;
 
 			case JobFilterType.Interrupt:
-				JobRoles =
-				[
-					JobRole.Tank,
+			JobRoles =
+			[
+				JobRole.Tank,
 					JobRole.Melee,
 					JobRole.RangedPhysical,
 				];
-				Jobs =
-				[
-					Job.BLU,
+			Jobs =
+			[
+				Job.BLU,
 				];
-				break;
+			break;
 
 			case JobFilterType.Dispel:
-				JobRoles =
-				[
-					JobRole.Healer,
+			JobRoles =
+			[
+				JobRole.Healer,
 				];
-				Jobs =
-				[
-					Job.BRD,
+			Jobs =
+			[
+				Job.BRD,
 				];
-				break;
+			break;
 
 			case JobFilterType.Tank:
-				JobRoles =
-				[
-					JobRole.Tank,
+			JobRoles =
+			[
+				JobRole.Tank,
 				];
-				break;
+			break;
 
 			case JobFilterType.Melee:
-				JobRoles =
-				[
-					JobRole.Melee,
+			JobRoles =
+			[
+				JobRole.Melee,
 				];
-				break;
+			break;
 		}
 	}
 
@@ -164,7 +164,7 @@ internal readonly struct JobFilter
 			if (_filterType is { } filterType)
 			{
 				var jobs = AllJobs;
-				return _typeDescriptionCache.GetOrAdd(filterType, _ => BuildDescription(jobs));
+				return _typeDescriptionCache.GetOrAdd((filterType, Loc.Version), _ => BuildDescription(jobs));
 			}
 
 			return BuildDescription(AllJobs);
@@ -200,6 +200,8 @@ internal abstract class Searchable(PropertyInfo property) : ISearchable
 		|| property.GetCustomAttribute<JobChoiceConfigAttribute>() != null;
 	private string? _popupKey;
 	private string? _searchingKeys;
+	private int _searchingKeysVersion = -1;
+	private string? _localizationKey;
 	private string? _controlId;
 	private string? _pvpFilterDescription;
 	private string? _pveFilterDescription;
@@ -212,9 +214,26 @@ internal abstract class Searchable(PropertyInfo property) : ISearchable
 	public JobFilter PvPFilter { get; set; }
 	public JobFilter PvEFilter { get; set; }
 
-	public virtual string SearchingKeys => _searchingKeys ??= Name + " " + Description;
-	public virtual string Name => _ui?.Name ?? string.Empty;
-	public virtual string Description => string.IsNullOrEmpty(_ui?.Description) ? string.Empty : _ui.Description;
+	public virtual string SearchingKeys
+	{
+		get
+		{
+			if (_searchingKeys == null || _searchingKeysVersion != Loc.Version)
+			{
+				_searchingKeys = Name + " " + Description;
+				_searchingKeysVersion = Loc.Version;
+			}
+
+			return _searchingKeys;
+		}
+	}
+
+	public virtual string Name => _ui == null ? string.Empty : Loc.Get(LocalizationKey + ".Name", _ui.Name);
+	public virtual string Description => string.IsNullOrEmpty(_ui?.Description) ? string.Empty : Loc.Get(LocalizationKey + ".Description", _ui.Description);
+
+	private string LocalizationKey => _localizationKey ??= _property.DeclaringType == null
+		? _property.Name
+		: $"{Loc.TypeKey(_property.DeclaringType)}.{_property.Name}";
 
 	public virtual string Filter => _ui?.Filter ?? string.Empty;
 

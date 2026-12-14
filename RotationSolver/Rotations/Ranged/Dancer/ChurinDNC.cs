@@ -1448,25 +1448,25 @@ public sealed class ChurinDNC : DancerRotation
 			case 5:
 			case 4:
 			case 3:
-				return IsSaberDancePrimed ? TryUseSaberDance(out act) : TryUseBasicGCD(out act);
+			return IsSaberDancePrimed ? TryUseSaberDance(out act) : TryUseBasicGCD(out act);
 			case 2:
 			case 1:
-				if (HasAnyProc)
-				{
-					return TryUseBasicGCD(out act);
-				}
+			if (HasAnyProc)
+			{
+				return TryUseBasicGCD(out act);
+			}
 
-				if (CanSaberDance)
-				{
-					return SaberDancePvE.CanUse(out act);
-				}
+			if (CanSaberDance)
+			{
+				return SaberDancePvE.CanUse(out act);
+			}
 
-				if (HasLastDance)
-				{
-					return LastDancePvE.CanUse(out act);
-				}
+			if (HasLastDance)
+			{
+				return LastDancePvE.CanUse(out act);
+			}
 
-				break;
+			break;
 		}
 
 		return false;

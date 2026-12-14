@@ -1,4 +1,3 @@
-using System.Globalization;
 using Dalamud.Interface.Colors;
 using Dalamud.Interface.Utility.Raii;
 using ECommons.ExcelServices;
@@ -6,6 +5,7 @@ using ECommons.GameHelpers;
 using ECommons.ImGuiMethods;
 using RebornMaterial;
 using RotationSolver.UI.SearchableConfigs;
+using System.Globalization;
 
 namespace RotationSolver.UI;
 
