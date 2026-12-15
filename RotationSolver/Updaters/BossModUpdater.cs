@@ -136,7 +136,7 @@ internal static class BossModUpdater
 			var damageIn = NormalizeTimer(SafeCall(BMRTimeline_IPCSubscriber.NextDamageIn, float.MaxValue, "Hints.NextDamageIn"));
 			var damageType = SafeCall(BMRTimeline_IPCSubscriber.NextDamageType, 0, "Hints.NextDamageType");
 			DataCenter.BMRNextDamageIn = damageIn;
-			DataCenter.BMRNextDamageType = Enum.IsDefined(typeof(PredictedDamageType), damageType) ? (PredictedDamageType)damageType : PredictedDamageType.None;
+			DataCenter.BMRNextDamageType = Enum.IsDefined((PredictedDamageType)damageType) ? (PredictedDamageType)damageType : PredictedDamageType.None;
 			DataCenter.BMRDebugGenericDamageIn = damageIn;
 			DataCenter.BMRDebugGenericDamageType = damageType;
 
@@ -153,7 +153,7 @@ internal static class BossModUpdater
 
 			DataCenter.BMRSpecialModeIn = NormalizeTimer(SafeCall(BMRTimeline_IPCSubscriber.SpecialModeIn, float.MaxValue, "Hints.SpecialModeIn"));
 			var specialModeType = SafeCall(BMRTimeline_IPCSubscriber.SpecialModeType, 0, "Hints.SpecialModeType");
-			DataCenter.BMRSpecialModeType = Enum.IsDefined(typeof(SpecialMode), specialModeType) ? (SpecialMode)specialModeType : SpecialMode.Normal;
+			DataCenter.BMRSpecialModeType = Enum.IsDefined((SpecialMode)specialModeType) ? (SpecialMode)specialModeType : SpecialMode.Normal;
 
 			DataCenter.BMRIsPositionSafe = BMRTimeline_IPCSubscriber.IsPositionSafe != null ? _safeIsPositionSafe : null;
 			DataCenter.BMRIsDashSafe = BMRTimeline_IPCSubscriber.IsDashSafe != null ? _safeIsDashSafe : null;

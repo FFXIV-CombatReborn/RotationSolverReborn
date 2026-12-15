@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using ECommons.Logging;
 using RotationSolver.Integrations.IPC;
 
@@ -8,13 +9,13 @@ internal static class BMRPlanUpdater
 	private static bool _subscribed;
 	private static volatile bool _dirty = true;
 	private static volatile bool _clearQueued;
-	private static DateTime _lastPoll = DateTime.MinValue;
+	private static long _lastPollTimestamp;
 
 	private static readonly HashSet<uint> _queuedActionIds = [];
 
 	private static readonly HashSet<uint> _activeActionIds = [];
 
-	private static readonly TimeSpan FallbackPollInterval = TimeSpan.FromSeconds(5);
+	private const double FallbackPollIntervalSeconds = 5.0;
 
 	public static void Enable()
 	{
@@ -39,7 +40,7 @@ internal static class BMRPlanUpdater
 		_activeActionIds.Clear();
 		_dirty = true;
 		_clearQueued = false;
-		_lastPoll = DateTime.MinValue;
+		_lastPollTimestamp = 0;
 	}
 
 	public static void Disable()
@@ -98,13 +99,13 @@ internal static class BMRPlanUpdater
 			_queuedActionIds.Clear();
 		}
 
-		var now = DateTime.Now;
-		if (_dirty || now - _lastPoll >= FallbackPollInterval)
+		var now = Stopwatch.GetTimestamp();
+		if (_dirty || _lastPollTimestamp == 0 || Stopwatch.GetElapsedTime(_lastPollTimestamp, now).TotalSeconds >= FallbackPollIntervalSeconds)
 		{
 			try
 			{
 				DataCenter.BMRPlannedActions = BMRPlan_IPCSubscriber.GetUpcomingPlannedActions(Service.Config.BMRPlanLookAheadSeconds);
-				_lastPoll = now;
+				_lastPollTimestamp = now;
 				_dirty = false;
 			}
 			catch (Exception ex)
@@ -118,10 +119,10 @@ internal static class BMRPlanUpdater
 		QueueActiveActions(now);
 	}
 
-	private static void QueueActiveActions(DateTime now)
+	private static void QueueActiveActions(long now)
 	{
 		var actions = DataCenter.BMRPlannedActions;
-		var elapsedSincePoll = (float)(now - _lastPoll).TotalSeconds;
+		var elapsedSincePoll = _lastPollTimestamp == 0 ? 0f : (float)Stopwatch.GetElapsedTime(_lastPollTimestamp, now).TotalSeconds;
 
 		_activeActionIds.Clear();
 		foreach (var planned in actions)

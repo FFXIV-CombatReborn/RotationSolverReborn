@@ -54,7 +54,7 @@ internal class InterceptedActionWindow : Window
 
 		var title = "Intercept System";
 		ImGui.SetCursorPosX(ImGui.GetCursorPosX() + (totalWidth / 2) - (ImGui.CalcTextSize(title).X / 2));
-		ImGui.TextColored(ImGuiColors.DalamudYellow, title);
+		ImGui.TextColored(M3.TextColor(ImGuiColors.DalamudYellow), title);
 
 		ImGui.Spacing();
 
@@ -62,11 +62,11 @@ internal class InterceptedActionWindow : Window
 
 		if (cur == null)
 		{
-			ImGui.TextColored(ImGuiColors.DalamudGrey, "No intercepted actions queued.");
+			ImGui.TextColored(M3.TextColor(ImGuiColors.DalamudGrey), "No intercepted actions queued.");
 			return;
 		}
 
-		ImGui.TextColored(ImGuiColors.DalamudWhite, "Current Intercepted Action");
+		ImGui.TextColored(M3.TextColor(ImGuiColors.DalamudWhite), "Current Intercepted Action");
 		FullControlWindow.DrawIAction(cur, gcdWidth, 1);
 	}
 }

@@ -34,7 +34,7 @@ internal static class MovingUpdater
 
 		ActionID action;
 		bool checkCastTime;
-		if (DateTime.Now - RSCommands._lastUsedTime < TimeSpan.FromMilliseconds(100f))
+		if (RSCommands._lastUsedTick != long.MinValue && Environment.TickCount64 - RSCommands._lastUsedTick < 100)
 		{
 			action = (ActionID)RSCommands._lastActionID;
 			checkCastTime = RSCommands._lastActionIsBaseAction;

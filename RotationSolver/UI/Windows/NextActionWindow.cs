@@ -134,8 +134,8 @@ internal class NextActionWindow : Window
 
 		var min = ImGui.GetItemRectMin();
 		var drawList = ImGui.GetWindowDrawList();
-		drawList.AddText(min, M3.U32(s.OnSurfaceVariant, 0.85f), "GCD");
-		drawList.AddText(new Vector2(min.X + width - timeSize.X, min.Y), M3.U32(s.OnSurfaceVariant, 0.85f), time);
+		drawList.AddText(min, M3.TextU32(s.OnSurfaceVariant, 0.85f), "GCD");
+		drawList.AddText(new Vector2(min.X + width - timeSize.X, min.Y), M3.TextU32(s.OnSurfaceVariant, 0.85f), time);
 	}
 
 	private static Vector2 KeyCapSize(string keybind)
@@ -156,7 +156,7 @@ internal class NextActionWindow : Window
 		M3Draw.Container(drawList, min, max, s.SurfaceContainerHighest, M3.ShapeExtraSmall, M3.Alpha(s.Outline, 0.7f));
 
 		var textSize = ImGui.CalcTextSize(keybind);
-		drawList.AddText(min + ((size - textSize) * 0.5f), M3.U32(s.OnSurface), keybind);
+		drawList.AddText(min + ((size - textSize) * 0.5f), M3.TextU32(s.OnSurface), keybind);
 	}
 
 	private static TargetHint? GetTargetHint(IAction? action)

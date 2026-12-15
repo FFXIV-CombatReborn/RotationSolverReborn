@@ -212,11 +212,11 @@ public partial class MainWindow
 			}
 
 			var top = logoMin.Y + ((size - titleHeight - versionHeight - lineGap) * 0.5f);
-			drawList.AddText(titleFont, titleSize, new Vector2(textX, top), M3.U32(scheme.OnSurface), M3Brand.Name);
+			drawList.AddText(titleFont, titleSize, new Vector2(textX, top), M3.TextU32(scheme.OnSurface), M3Brand.Name);
 
 			using (ImRaii.PushFont(M3.LabelSmall))
 			{
-				drawList.AddText(new Vector2(textX, top + titleHeight + lineGap), M3.U32(scheme.OnSurfaceVariant, 0.9f), version);
+				drawList.AddText(new Vector2(textX, top + titleHeight + lineGap), M3.TextU32(scheme.OnSurfaceVariant, 0.9f), version);
 			}
 		}
 
@@ -322,7 +322,7 @@ public partial class MainWindow
 			var displaySize = ImGui.CalcTextSize(displayName);
 			drawList.AddText(
 				new Vector2(min.X + ((wholeWidth - displaySize.X) * 0.5f), iconMin.Y + iconExtent + nameGap),
-				M3.U32(rotation.IsExtra() ? scheme.Tertiary : scheme.Primary, 0.98f),
+				M3.TextU32(rotation.IsExtra() ? scheme.Tertiary : scheme.Primary, 0.98f),
 				displayName);
 		}
 
@@ -330,7 +330,7 @@ public partial class MainWindow
 		{
 			ImguiTooltips.ShowTooltip(() =>
 			{
-				ImGui.TextColored(rotation.GetColor(), $"{rotation.Name ?? string.Empty} ({attribute.Name ?? string.Empty})");
+				ImGui.TextColored(M3.TextColor(rotation.GetColor()), $"{rotation.Name ?? string.Empty} ({attribute.Name ?? string.Empty})");
 				attribute.Type.Draw();
 
 				if (!string.IsNullOrEmpty(rotation.Description))
@@ -409,7 +409,7 @@ public partial class MainWindow
 		}
 
 		using var wrap = ImRaii.TextWrapPos(ImGui.GetCursorPosX() + wholeWidth);
-		using var color = ImRaii.PushColor(ImGuiCol.Text, M3.Scheme.Error);
+		using var color = ImRaii.PushColor(ImGuiCol.Text, M3.TextColor(M3.Scheme.Error));
 		ImGui.TextWrapped(text);
 		ImguiTooltips.HoveredTooltip("Update your rotations.");
 	}
@@ -425,7 +425,7 @@ public partial class MainWindow
 		var rotations = RotationUpdater.GetRotations(Player.Job, DataCenter.IsPvP ? CombatType.PvP : CombatType.PvE);
 
 		using (ImRaii.PushFont(M3.LabelSmall))
-		using (ImRaii.PushColor(ImGuiCol.Text, M3.Scheme.OnSurfaceVariant))
+		using (ImRaii.PushColor(ImGuiCol.Text, M3.TextColor(M3.Scheme.OnSurfaceVariant)))
 		{
 			ImGui.TextUnformatted(UiString.ConfigWindow_Helper_SwitchRotation.GetDescription().ToUpperInvariant());
 		}

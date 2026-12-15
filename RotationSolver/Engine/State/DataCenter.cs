@@ -394,8 +394,8 @@ internal static partial class DataCenter
 
 	public static uint[] DutyActions { get; internal set; } = new uint[5];
 
-	private static DateTime _specialStateStartTime = DateTime.MinValue;
-	private static double SpecialTimeElapsed => (DateTime.Now - _specialStateStartTime).TotalSeconds;
+	private static long _specialStateStartTimestamp;
+	private static double SpecialTimeElapsed => _specialStateStartTimestamp == 0 ? double.MaxValue : System.Diagnostics.Stopwatch.GetElapsedTime(_specialStateStartTimestamp).TotalSeconds;
 	internal static double? SpecialDurationOverride { get; private set; } = null;
 	public static double SpecialTimeLeft => (SpecialDurationOverride ?? Service.Config.SpecialDuration) - SpecialTimeElapsed;
 
@@ -405,19 +405,19 @@ internal static partial class DataCenter
 
 	internal static SpecialCommandType SpecialType
 	{
-		get => SpecialTimeLeft < 0 ? SpecialCommandType.EndSpecial : _specialType;
+		get => _specialType == SpecialCommandType.EndSpecial || SpecialTimeLeft < 0 ? SpecialCommandType.EndSpecial : _specialType;
 		set
 		{
 			_specialType = value;
 			if (value == SpecialCommandType.EndSpecial)
 			{
 				SpecialDurationOverride = null;
-				_specialStateStartTime = DateTime.MinValue;
+				_specialStateStartTimestamp = 0;
 			}
 			else
 			{
 				SpecialDurationOverride = null;
-				_specialStateStartTime = DateTime.Now;
+				_specialStateStartTimestamp = System.Diagnostics.Stopwatch.GetTimestamp();
 			}
 			OnSpecialTypeChanged?.Invoke(value);
 		}
@@ -429,12 +429,12 @@ internal static partial class DataCenter
 		if (value == SpecialCommandType.EndSpecial)
 		{
 			SpecialDurationOverride = null;
-			_specialStateStartTime = DateTime.MinValue;
+			_specialStateStartTimestamp = 0;
 		}
 		else
 		{
 			SpecialDurationOverride = duration;
-			_specialStateStartTime = DateTime.Now;
+			_specialStateStartTimestamp = System.Diagnostics.Stopwatch.GetTimestamp();
 		}
 		OnSpecialTypeChanged?.Invoke(value);
 	}

@@ -401,6 +401,12 @@ internal partial class Configs
 	[Range(0.75f, 2f, ConfigUnitType.Multiplier, Step = 0.05f)]
 	public float UiTextScale { get; set; } = 1f;
 
+	[UI("Text contrast",
+		Description = "Brightens text and descriptions against the background. 0% is the standard look.",
+		Filter = UiCustomize)]
+	[Range(0f, 1f, ConfigUnitType.Percent, Step = 0.05f)]
+	public float UiTextContrast { get; set; } = 0f;
+
 	[UI("Control size",
 		Description = "Scales buttons, switches, fields and the other controls.",
 		Filter = UiCustomize)]

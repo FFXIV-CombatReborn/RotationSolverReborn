@@ -11,36 +11,37 @@ internal interface IWindowAppearance
 
 internal sealed class WindowAppearanceStore
 {
-	private readonly Dictionary<string, (float? Opacity, float? Blur)> _known = [];
+	private readonly Dictionary<IWindow, (string Id, float? Opacity, float? Blur)> _known = [];
 
 	public bool Sync(WindowSystem windowSystem, Dictionary<string, float> opacities, Dictionary<string, float> blurs)
 	{
 		var changed = false;
-		foreach (var window in windowSystem.Windows)
+		var windows = windowSystem.Windows;
+		for (var i = 0; i < windows.Count; i++)
 		{
+			var window = windows[i];
 			if (window is not IWindowAppearance fold)
 			{
 				continue;
 			}
 
-			var id = StableId(window.WindowName);
-			if (!_known.TryGetValue(id, out var known))
+			if (!_known.TryGetValue(window, out var known))
 			{
+				var id = StableId(window.WindowName);
 				fold.WindowOpacity = opacities.TryGetValue(id, out var opacity) ? NormalizeOpacity(opacity) : null;
 				fold.BackgroundBlur = blurs.TryGetValue(id, out var blur) ? NormalizeBlur(blur) : null;
-				_known[id] = (fold.WindowOpacity, fold.BackgroundBlur);
+				_known[window] = (id, fold.WindowOpacity, fold.BackgroundBlur);
 				continue;
 			}
 
-			var current = (fold.WindowOpacity, fold.BackgroundBlur);
-			if (current == known)
+			if (fold.WindowOpacity == known.Opacity && fold.BackgroundBlur == known.Blur)
 			{
 				continue;
 			}
 
-			_known[id] = current;
-			Store(opacities, id, NormalizeOpacity(current.WindowOpacity));
-			Store(blurs, id, NormalizeBlur(current.BackgroundBlur));
+			_known[window] = (known.Id, fold.WindowOpacity, fold.BackgroundBlur);
+			Store(opacities, known.Id, NormalizeOpacity(fold.WindowOpacity));
+			Store(blurs, known.Id, NormalizeBlur(fold.BackgroundBlur));
 			changed = true;
 		}
 

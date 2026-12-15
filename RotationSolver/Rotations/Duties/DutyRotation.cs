@@ -285,11 +285,16 @@ public partial class DutyRotation : IDisposable
 		Configs = new RotationConfigSet(this);
 	}
 
+	protected virtual void Dispose(bool disposing)
+	{
+	}
+
 	/// <summary>
 	/// Releases all resources used by the <see cref="DutyRotation"/> class.
 	/// </summary>
 	public void Dispose()
 	{
+		Dispose(true);
 		GC.SuppressFinalize(this);
 	}
 

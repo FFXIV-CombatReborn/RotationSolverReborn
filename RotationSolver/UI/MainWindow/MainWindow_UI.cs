@@ -28,7 +28,7 @@ public partial class MainWindow
 
 			var opacity = (WindowOpacity ?? 1f) * 100f;
 			if (M3Widgets.RowDragFloat("Window opacity", ref opacity, 10f, 100f, "%.0f%%",
-				"Adjusts the transparency of the window and its contents.", step: 5f))
+				"Fades the window and its controls. Text stays solid so it remains readable.", step: 5f))
 			{
 				var normalized = MathF.Round(opacity) / 100f;
 				WindowOpacity = normalized >= 0.995f ? null : normalized;

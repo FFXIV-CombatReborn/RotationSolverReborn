@@ -27,8 +27,30 @@ internal static partial class TargetUpdater
 
 	private static long _lastUpdateTimeToKill;
 	private const long TimeToKillUpdateIntervalMs = 1000;
+	private static long _lastAutoOnTargetTick = long.MinValue;
+	private const long AutoOnTargetIntervalMs = 200;
+	private static DateTime _lastTargetFrame;
+	internal static bool UpdatedThisFrame => _lastTargetFrame == Svc.Framework.LastUpdateUTC;
 
 	internal static void UpdateTargets()
+	{
+		_lastAutoOnTargetTick = long.MinValue;
+		RefreshTargets();
+	}
+
+	internal static void UpdateTargetsForAutoOn()
+	{
+		var now = Environment.TickCount64;
+		if (!DataCenter.InCombat && _lastAutoOnTargetTick != long.MinValue && now - _lastAutoOnTargetTick < AutoOnTargetIntervalMs)
+		{
+			return;
+		}
+
+		RefreshTargets();
+		_lastAutoOnTargetTick = now;
+	}
+
+	private static void RefreshTargets()
 	{
 		DataCenter.TargetsByRange.Clear();
 		DataCenter.AllTargets = GetAllTargets();
@@ -49,6 +71,7 @@ internal static partial class TargetUpdater
 		}
 
 		UpdateLists();
+		_lastTargetFrame = Svc.Framework.LastUpdateUTC;
 		DataCenter.DeathTarget = GetDeathTarget();
 		DataCenter.DispelTarget = GetDispelTarget();
 		DataCenter.ProvokeTarget = (DataCenter.Role == JobRole.Tank || StatusHelper.PlayerHasStatus(true, StatusID.VariantUltimatumSet))

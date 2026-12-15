@@ -241,12 +241,12 @@ internal sealed class UpdateNotesWindow : M3Window
 		var textY = origin.Y + ((height - textHeight) * 0.5f);
 		using (ImRaii.PushFont(M3.HeadlineSmall))
 		{
-			drawList.AddText(new Vector2(textX, textY), M3.U32(s.OnSurface), title);
+			drawList.AddText(new Vector2(textX, textY), M3.TextU32(s.OnSurface), title);
 		}
 
 		using (ImRaii.PushFont(M3.TitleMedium))
 		{
-			drawList.AddText(new Vector2(textX, textY + titleSize.Y + (2f * scale)), M3.U32(s.Primary), subtitle);
+			drawList.AddText(new Vector2(textX, textY + titleSize.Y + (2f * scale)), M3.TextU32(s.Primary), subtitle);
 		}
 
 		var versionLabel = $"v{_currentVersion}";
@@ -298,7 +298,7 @@ internal sealed class UpdateNotesWindow : M3Window
 
 		using (ImRaii.PushFont(M3.TitleMedium))
 		{
-			drawList.AddText(new Vector2(x, origin.Y), M3.U32(s.Primary), label);
+			drawList.AddText(new Vector2(x, origin.Y), M3.TextU32(s.Primary), label);
 			x += ImGui.CalcTextSize(label).X + (14f * scale);
 		}
 
@@ -306,7 +306,7 @@ internal sealed class UpdateNotesWindow : M3Window
 		{
 			var text = M3Navigation.Truncate(tagline, origin.X + width - x);
 			var textSize = ImGui.CalcTextSize(text);
-			drawList.AddText(new Vector2(x, origin.Y + ((height - textSize.Y) * 0.5f)), M3.U32(s.OnSurfaceVariant, 0.9f), text);
+			drawList.AddText(new Vector2(x, origin.Y + ((height - textSize.Y) * 0.5f)), M3.TextU32(s.OnSurfaceVariant, 0.9f), text);
 		}
 	}
 
@@ -431,7 +431,7 @@ internal sealed class UpdateNotesWindow : M3Window
 
 		if (message.Length > 0)
 		{
-			using var color = ImRaii.PushColor(ImGuiCol.Text, M3.Alpha(s.OnSurfaceVariant, 0.95f));
+			using var color = ImRaii.PushColor(ImGuiCol.Text, M3.TextColor(s.OnSurfaceVariant, 0.95f));
 			ImGui.TextUnformatted(message);
 		}
 
@@ -492,7 +492,7 @@ internal sealed class UpdateNotesWindow : M3Window
 		{
 			var label = M3Navigation.Truncate(title, max.X - x - (12f * scale));
 			var labelSize = ImGui.CalcTextSize(label);
-			drawList.AddText(new Vector2(x, min.Y + ((height - labelSize.Y) * 0.5f)), M3.U32(s.OnSecondaryContainer), label);
+			drawList.AddText(new Vector2(x, min.Y + ((height - labelSize.Y) * 0.5f)), M3.TextU32(s.OnSecondaryContainer), label);
 		}
 	}
 
@@ -562,7 +562,7 @@ internal sealed class UpdateNotesWindow : M3Window
 		var avatarCenter = new Vector2(min.X + (6f * scale) + (avatar * 0.5f), min.Y + (height * 0.5f));
 		drawList.AddCircleFilled(avatarCenter, avatar * 0.5f, M3.U32(s.SecondaryContainer), 24);
 		var initial = Initial(credit.Name);
-		drawList.AddText(avatarCenter - (ImGui.CalcTextSize(initial) * 0.5f), M3.U32(s.OnSecondaryContainer), initial);
+		drawList.AddText(avatarCenter - (ImGui.CalcTextSize(initial) * 0.5f), M3.TextU32(s.OnSecondaryContainer), initial);
 
 		var nameX = avatarCenter.X + (avatar * 0.5f) + (12f * scale);
 		var right = max.X - (8f * scale);
@@ -576,14 +576,14 @@ internal sealed class UpdateNotesWindow : M3Window
 
 		var name = M3Navigation.Truncate(credit.Name, MathF.Max(8f * scale, right - nameX));
 		var nameSize = ImGui.CalcTextSize(name);
-		drawList.AddText(new Vector2(nameX, min.Y + ((height - nameSize.Y) * 0.5f)), M3.U32(s.OnSurface), name);
+		drawList.AddText(new Vector2(nameX, min.Y + ((height - nameSize.Y) * 0.5f)), M3.TextU32(s.OnSurface), name);
 
 		var roleRoom = right - (nameX + nameSize.X + (16f * scale));
 		if (!string.IsNullOrEmpty(credit.Role) && roleRoom > 24f * scale)
 		{
 			var role = M3Navigation.Truncate(credit.Role, roleRoom);
 			var roleSize = ImGui.CalcTextSize(role);
-			drawList.AddText(new Vector2(right - roleSize.X, min.Y + ((height - roleSize.Y) * 0.5f)), M3.U32(s.OnSurfaceVariant, 0.9f), role);
+			drawList.AddText(new Vector2(right - roleSize.X, min.Y + ((height - roleSize.Y) * 0.5f)), M3.TextU32(s.OnSurfaceVariant, 0.9f), role);
 		}
 
 		if (clicked)

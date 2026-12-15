@@ -432,7 +432,7 @@ internal class FullControlWindow : FullCtrlWindow, IWindowAppearance
 	private static void Overline(string text)
 	{
 		using var font = ImRaii.PushFont(M3.LabelSmall);
-		using var color = ImRaii.PushColor(ImGuiCol.Text, M3.Alpha(M3.Scheme.OnSurfaceVariant, 0.9f));
+		using var color = ImRaii.PushColor(ImGuiCol.Text, M3.TextColor(M3.Scheme.OnSurfaceVariant, 0.9f));
 		ImGui.TextUnformatted(text.ToUpperInvariant());
 	}
 
@@ -552,7 +552,7 @@ internal class FullControlWindow : FullCtrlWindow, IWindowAppearance
 			if (caption.X + M3.Space1 <= (columnWidth - size.X) * 0.5f)
 			{
 				drawList.AddText(new Vector2(origin.X, origin.Y + ((rowHeight - caption.Y) * 0.5f)),
-					M3.U32(s.OnSurfaceVariant, 0.9f), "AOE");
+					M3.TextU32(s.OnSurfaceVariant, 0.9f), "AOE");
 			}
 		}
 
@@ -790,14 +790,14 @@ internal class FullControlWindow : FullCtrlWindow, IWindowAppearance
 		using (ImRaii.PushFont(M3.LabelSmall))
 		{
 			var captionY = stacked ? min.Y + inset : min.Y + ((height - captionHeight) * 0.5f);
-			drawList.AddText(new Vector2(min.X, captionY), M3.U32(s.OnSurfaceVariant, 0.9f), label);
+			drawList.AddText(new Vector2(min.X, captionY), M3.TextU32(s.OnSurfaceVariant, 0.9f), label);
 		}
 
 		var valuePosition = stacked
 			? new Vector2(min.X, min.Y + inset + captionHeight)
 			: new Vector2(min.X + labelWidth + M3.Space2, min.Y + ((height - lineHeight) * 0.5f));
 		var text = M3Navigation.Truncate(value, min.X + width - valuePosition.X);
-		drawList.AddText(valuePosition, M3.U32(s.OnSurface, 0.92f), text);
+		drawList.AddText(valuePosition, M3.TextU32(s.OnSurface, 0.92f), text);
 
 		if (hovered && text != value)
 		{
@@ -916,7 +916,7 @@ internal class FullControlWindow : FullCtrlWindow, IWindowAppearance
 			var labelSize = ImGui.CalcTextSize(tile.Label);
 			labelHeight = labelSize.Y;
 			drawList.AddText(new Vector2(min.X + ((size.X - labelSize.X) * 0.5f), max.Y - padding.Y - labelSize.Y),
-				M3.U32(active ? accent : s.OnSurfaceVariant, 0.95f * dim), tile.Label);
+				M3.TextU32(active ? accent : s.OnSurfaceVariant, 0.95f * dim), tile.Label);
 		}
 
 		DrawTileIcons(drawList, tile.Glyph, gcd, ability,
@@ -932,7 +932,7 @@ internal class FullControlWindow : FullCtrlWindow, IWindowAppearance
 			var badgePadding = new Vector2(5f, 1f) * scale;
 			var badgeMin = new Vector2(max.X - timeSize.X - (badgePadding.X * 2f) - (3f * scale), min.Y + (3f * scale));
 			drawList.AddRectFilled(badgeMin, badgeMin + timeSize + (badgePadding * 2f), M3.U32(s.InverseSurface, 0.92f), M3.ShapeFull);
-			drawList.AddText(badgeMin + badgePadding, M3.U32(s.InverseOnSurface), time);
+			drawList.AddText(badgeMin + badgePadding, M3.TextU32(s.InverseOnSurface), time);
 		}
 
 		if (hovered)

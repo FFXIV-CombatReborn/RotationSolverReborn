@@ -15,14 +15,14 @@ public partial class MainWindow
 		using (var hero = M3Card.Begin("about_hero", null, style: M3CardStyle.Elevated))
 		{
 			using (ImRaii.PushFont(M3.TitleLarge))
-			using (ImRaii.PushColor(ImGuiCol.Text, scheme.Primary))
+			using (ImRaii.PushColor(ImGuiCol.Text, M3.TextColor(scheme.Primary)))
 			{
 				ImGui.TextWrapped(UiString.ConfigWindow_About_Punchline.GetDescription());
 			}
 
 			ImGui.Dummy(new Vector2(0f, M3.Space2));
 
-			using (ImRaii.PushColor(ImGuiCol.Text, M3.Alpha(scheme.OnSurfaceVariant, 0.95f)))
+			using (ImRaii.PushColor(ImGuiCol.Text, M3.TextColor(scheme.OnSurfaceVariant, 0.95f)))
 			{
 				ImGui.TextWrapped(UiString.ConfigWindow_About_Description.GetDescription());
 			}
@@ -257,7 +257,7 @@ public partial class MainWindow
 
 			if (!string.IsNullOrEmpty(item.Features))
 			{
-				using (ImRaii.PushColor(ImGuiCol.Text, M3.Alpha(scheme.OnSurfaceVariant, 0.9f)))
+				using (ImRaii.PushColor(ImGuiCol.Text, M3.TextColor(scheme.OnSurfaceVariant, 0.9f)))
 				{
 					ImGui.TextWrapped(item.Features);
 				}

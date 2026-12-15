@@ -348,7 +348,7 @@ public partial class MainWindow
 					action.CanUse(out _, skipCastingCheck: true, skipStatusProvideCheck: true, skipTargetStatusNeedCheck: true, skipAoeCheck: true);
 					if (target == null)
 					{
-						ImGui.TextColored(ImGuiColors.DalamudRed, "Target is not set.");
+						ImGui.TextColored(M3.TextColor(ImGuiColors.DalamudRed), "Target is not set.");
 					}
 					else if (target != null)
 					{
@@ -372,7 +372,7 @@ public partial class MainWindow
 								MovementSafetyStatus.NotApplicable => "N/A",
 								_ => "Unknown"
 							};
-							ImGui.TextColored(color, $"BMR Safetycheck: {statusText}");
+							ImGui.TextColored(M3.TextColor(color), $"BMR Safetycheck: {statusText}");
 							if (!string.IsNullOrEmpty(safetyResult.Reason))
 							{
 								ImGui.Text($"Reason: {safetyResult.Reason}");
@@ -382,7 +382,7 @@ public partial class MainWindow
 				}
 				catch (Exception ex)
 				{
-					ImGui.TextColored(ImGuiColors.DalamudRed, "Error: " + ex.Message);
+					ImGui.TextColored(M3.TextColor(ImGuiColors.DalamudRed), "Error: " + ex.Message);
 				}
 			}
 			else if (_activeAction is IBaseItem item)
@@ -410,7 +410,7 @@ public partial class MainWindow
 				}
 				catch (Exception ex)
 				{
-					ImGui.TextColored(ImGuiColors.DalamudRed, "Error: " + ex.Message);
+					ImGui.TextColored(M3.TextColor(ImGuiColors.DalamudRed), "Error: " + ex.Message);
 				}
 			}
 		}

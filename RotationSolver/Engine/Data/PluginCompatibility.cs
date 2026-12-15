@@ -58,43 +58,13 @@ public readonly struct IncompatiblePlugin
 	/// Checks if the plugin is enabled.
 	/// </summary>
 	[Newtonsoft.Json.JsonIgnore]
-	public readonly bool IsEnabled
-	{
-		get
-		{
-			var name = Name;
-			var installedPlugins = Svc.PluginInterface.InstalledPlugins;
-			foreach (var x in installedPlugins)
-			{
-				if ((x.Name.Equals(name, StringComparison.OrdinalIgnoreCase) || x.InternalName.Equals(name, StringComparison.OrdinalIgnoreCase)) && x.IsLoaded)
-				{
-					return true;
-				}
-			}
-			return false;
-		}
-	}
+	public readonly bool IsEnabled => PluginCompatibility.IsPluginEnabled(Name);
 
 	/// <summary>
 	/// Checks if the plugin is installed.
 	/// </summary>
 	[Newtonsoft.Json.JsonIgnore]
-	public readonly bool IsInstalled
-	{
-		get
-		{
-			var name = Name;
-			var installedPlugins = Svc.PluginInterface.InstalledPlugins;
-			foreach (var x in installedPlugins)
-			{
-				if (x.Name.Equals(name, StringComparison.OrdinalIgnoreCase) || x.InternalName.Equals(name, StringComparison.OrdinalIgnoreCase))
-				{
-					return true;
-				}
-			}
-			return false;
-		}
-	}
+	public readonly bool IsInstalled => PluginCompatibility.IsPluginInstalled(Name);
 
 	/// <summary>
 	/// 
@@ -104,6 +74,63 @@ public readonly struct IncompatiblePlugin
 
 internal static class PluginCompatibility
 {
+	private const long CacheTtlMs = 1000;
+	private static readonly Lock _cacheLock = new();
+	private static long _cacheTick = long.MinValue;
+	private static readonly HashSet<string> _installedNames = new(StringComparer.OrdinalIgnoreCase);
+	private static readonly HashSet<string> _enabledNames = new(StringComparer.OrdinalIgnoreCase);
+
+	private static void EnsureCache()
+	{
+		var now = Environment.TickCount64;
+		if (_cacheTick != long.MinValue && now - _cacheTick < CacheTtlMs)
+		{
+			return;
+		}
+
+		_installedNames.Clear();
+		_enabledNames.Clear();
+		foreach (var x in Svc.PluginInterface.InstalledPlugins)
+		{
+			_ = _installedNames.Add(x.Name);
+			_ = _installedNames.Add(x.InternalName);
+			if (x.IsLoaded)
+			{
+				_ = _enabledNames.Add(x.Name);
+				_ = _enabledNames.Add(x.InternalName);
+			}
+		}
+		_cacheTick = now;
+	}
+
+	internal static bool IsPluginEnabled(string name)
+	{
+		if (string.IsNullOrEmpty(name))
+		{
+			return false;
+		}
+
+		lock (_cacheLock)
+		{
+			EnsureCache();
+			return _enabledNames.Contains(name);
+		}
+	}
+
+	internal static bool IsPluginInstalled(string name)
+	{
+		if (string.IsNullOrEmpty(name))
+		{
+			return false;
+		}
+
+		lock (_cacheLock)
+		{
+			EnsureCache();
+			return _installedNames.Contains(name);
+		}
+	}
+
 	public static readonly IncompatiblePlugin[] IncompatiblePlugins =
 	[
 		new()

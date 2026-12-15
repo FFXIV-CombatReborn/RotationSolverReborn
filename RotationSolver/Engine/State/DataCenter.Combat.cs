@@ -440,6 +440,7 @@ internal static partial class DataCenter
 		lock (_tankbusterLock)
 		{
 			TankbusterTargetIds.Clear();
+			_hasTankbusterTargets = false;
 		}
 		_isHostileCastingAoe.Reset();
 		_isHostileCastingToTank.Reset();
@@ -748,23 +749,13 @@ internal static partial class DataCenter
 	], StringComparer.OrdinalIgnoreCase);
 
 	private static readonly StringComparison PathCmp = StringComparison.OrdinalIgnoreCase;
+	private static volatile bool _hasTankbusterTargets;
+
 	internal static bool IsTrackedVfxPath(string path)
 	{
-		return path.StartsWith("vfx/lockon/", PathCmp) || StartsWithAny(path, SharedDamagePaths) || StartsWithAny(path, MultiHitSharedPaths)
-			|| StartsWithAny(path, SpreadDamagePaths) || StartsWithAny(path, TankbusterPaths);
-	}
-
-	private static bool StartsWithAny(string path, FrozenSet<string> prefixes)
-	{
-		foreach (var p in prefixes)
-		{
-			if (path.StartsWith(p, PathCmp))
-			{
-				return true;
-			}
-		}
-
-		return false;
+		return path.StartsWith("vfx/lockon/", PathCmp)
+			|| path.StartsWith("vfx/monster/gimmick2/eff/z3o7_b1_g06c0t", PathCmp)
+			|| path.StartsWith("vfx/monster/gimmick4/eff/z5r1_b4_g09c0c", PathCmp);
 	}
 
 	private static readonly FrameCached<bool> _isHostileCastingAoe = new(() => InCombat && (IsCastingAreaVfx() || AnyHostile(IsHostileCastingArea)));
@@ -784,9 +775,13 @@ internal static partial class DataCenter
 	{
 		if (!InCombat)
 		{
-			lock (_tankbusterLock)
+			if (_hasTankbusterTargets)
 			{
-				TankbusterTargetIds.Clear();
+				lock (_tankbusterLock)
+				{
+					TankbusterTargetIds.Clear();
+					_hasTankbusterTargets = false;
+				}
 			}
 
 			return false;
@@ -885,9 +880,15 @@ internal static partial class DataCenter
 
 	public static bool IsCastingTankVfx()
 	{
+		if ((VfxDataQueue == null || VfxDataQueue.IsEmpty) && !_hasTankbusterTargets)
+		{
+			return false;
+		}
+
 		lock (_tankbusterLock)
 		{
 			TankbusterTargetIds.Clear();
+			_hasTankbusterTargets = false;
 			if (!Player.Available || Player.Object == null)
 			{
 				return false;
@@ -927,6 +928,7 @@ internal static partial class DataCenter
 						if (Svc.Objects.SearchById(s.ObjectId) is IBattleChara obj && obj.IsParty() && !obj.IsDead && !TankbusterTargetIds.Contains(obj.GameObjectId))
 						{
 							TankbusterTargetIds.Add(obj.GameObjectId);
+							_hasTankbusterTargets = true;
 						}
 
 						found = true;

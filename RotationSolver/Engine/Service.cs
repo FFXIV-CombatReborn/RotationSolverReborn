@@ -14,7 +14,7 @@ using System.Text;
 
 namespace RotationSolver.Engine;
 
-internal class Service : IDisposable
+internal sealed class Service : IDisposable
 {
 	public const string COMMAND = "/rotation";
 	public const string ALTCOMMAND = "/rsr";
@@ -76,18 +76,73 @@ internal class Service : IDisposable
 		}
 	}
 
+	private static unsafe bool IsTrackedVfxPrefix(char* a1)
+	{
+		if (a1 == null)
+		{
+			return false;
+		}
+
+		var ptr = (byte*)a1;
+		var len = 0;
+		while (len < 64 && ptr[len] != 0)
+		{
+			len++;
+		}
+
+		var span = new ReadOnlySpan<byte>(ptr, len);
+		return StartsWithAsciiIgnoreCase(span, "vfx/lockon/"u8)
+			|| StartsWithAsciiIgnoreCase(span, "vfx/monster/gimmick2/eff/z3o7_b1_g06c0t"u8)
+			|| StartsWithAsciiIgnoreCase(span, "vfx/monster/gimmick4/eff/z5r1_b4_g09c0c"u8);
+	}
+
+	private static bool StartsWithAsciiIgnoreCase(ReadOnlySpan<byte> span, ReadOnlySpan<byte> prefix)
+	{
+		if (span.Length < prefix.Length)
+		{
+			return false;
+		}
+
+		for (var i = 0; i < prefix.Length; i++)
+		{
+			var a = span[i];
+			var b = prefix[i];
+			if (a == b)
+			{
+				continue;
+			}
+
+			if ((uint)(a - 'A') <= 'Z' - 'A')
+			{
+				a = (byte)(a + 32);
+			}
+
+			if ((uint)(b - 'A') <= 'Z' - 'A')
+			{
+				b = (byte)(b + 32);
+			}
+
+			if (a != b)
+			{
+				return false;
+			}
+		}
+
+		return true;
+	}
+
 	private unsafe IntPtr ActorVfxCreateDetour(char* a1, nint a2, nint a3, float a4, char a5, ushort a6, char a7)
 	{
 		try
 		{
-			var path = Dalamud.Memory.MemoryHelper.ReadString(new nint(a1), Encoding.ASCII, 256);
-			if (string.IsNullOrEmpty(path) || !DataCenter.IsTrackedVfxPath(path) || Svc.Objects.CreateObjectReference(a2) is not IBattleChara battleChara)
+			if (IsTrackedVfxPrefix(a1))
 			{
-				return actorVfxCreateHook!.Original(a1, a2, a3, a4, a5, a6, a7);
+				var path = Dalamud.Memory.MemoryHelper.ReadString(new nint(a1), Encoding.ASCII, 256);
+				if (!string.IsNullOrEmpty(path) && DataCenter.IsTrackedVfxPath(path) && Svc.Objects.CreateObjectReference(a2) is IBattleChara battleChara)
+				{
+					DataCenter.VfxDataQueue.Enqueue(new(battleChara.GameObjectId, path, battleChara.RemainingCastTime));
+				}
 			}
-
-			VfxNewData newVfx = new(battleChara.GameObjectId, path, battleChara.RemainingCastTime);
-			DataCenter.VfxDataQueue.Enqueue(newVfx);
 		}
 		catch (Exception ex)
 		{
@@ -219,10 +274,7 @@ internal class Service : IDisposable
 		return Svc.Data.GetExcelSheet<T>()!;
 	}
 
-	/// <summary>
-	/// Releases unmanaged resources and performs other cleanup operations.
-	/// </summary>
-	protected virtual void Dispose(bool disposing)
+	public void Dispose()
 	{
 		if (_disposed)
 		{
@@ -230,26 +282,12 @@ internal class Service : IDisposable
 		}
 		_disposed = true;
 
-		if (disposing)
+		actorVfxCreateHook?.Disable();
+
+		if (!_canMove)
 		{
-			// Dispose the EzHook instance
-			actorVfxCreateHook?.Disable();
-
-			// Clean up ForceDisableMovement if necessary
-			if (!_canMove)
-			{
-				DecrementForceDisableMovement();
-				_canMove = true;
-			}
+			DecrementForceDisableMovement();
+			_canMove = true;
 		}
-	}
-
-	/// <summary>
-	/// Releases unmanaged resources and performs other cleanup operations.
-	/// </summary>
-	public void Dispose()
-	{
-		Dispose(true);
-		GC.SuppressFinalize(this);
 	}
 }

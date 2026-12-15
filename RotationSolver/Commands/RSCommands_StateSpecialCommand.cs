@@ -10,7 +10,19 @@ namespace RotationSolver.Commands
 	{
 		public static string _stateString = "Off", _specialString = string.Empty;
 
-		internal static string EntryString => $"{_stateString}{(DataCenter.SpecialTimeLeft < 0 ? string.Empty : $" - {_specialString}: {DataCenter.SpecialTimeLeft:F2}s")}";
+		internal static string EntryString
+		{
+			get
+			{
+				if (DataCenter.SpecialType == SpecialCommandType.EndSpecial)
+				{
+					return _stateString;
+				}
+
+				var timeLeft = DataCenter.SpecialTimeLeft;
+				return timeLeft < 0 ? _stateString : $"{_stateString} - {_specialString}: {timeLeft:F2}s";
+			}
+		}
 
 		private static string _lastToastMessage = string.Empty;
 
@@ -380,7 +392,7 @@ namespace RotationSolver.Commands
 
 			if (DataCenter.State)
 			{
-				ActionUpdater.AutoCancelTime = DateTime.MinValue;
+				ActionUpdater.AutoCancelTick = 0;
 			}
 			else
 			{

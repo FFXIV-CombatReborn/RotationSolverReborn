@@ -501,6 +501,7 @@ internal static class RotationUpdater
 		}
 
 		CurrentRotationActions = rotation.AllActions;
+		_actionsRefreshTick = Environment.TickCount64;
 	}
 
 	private static bool RetryFailedRotations()

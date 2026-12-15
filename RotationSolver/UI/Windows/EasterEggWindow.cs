@@ -3,6 +3,7 @@ using Dalamud.Interface.Utility.Raii;
 using Dalamud.Interface.Windowing;
 using ECommons.DalamudServices;
 using ECommons.Logging;
+using RebornMaterial;
 
 namespace RotationSolver.UI.Windows;
 
@@ -98,7 +99,7 @@ internal class EasterEggWindow : Window
 		ImGui.Text("I made this because i was bored");
 		ImGui.Spacing();
 
-		using (var __ = ImRaii.PushColor(ImGuiCol.Text, ImGuiColors.DalamudYellow))
+		using (var __ = ImRaii.PushColor(ImGuiCol.Text, M3.TextColor(ImGuiColors.DalamudYellow)))
 		{
 			ImGui.TextWrapped(_status);
 		}
