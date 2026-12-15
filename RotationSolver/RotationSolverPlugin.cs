@@ -25,6 +25,8 @@ public sealed class RotationSolverPlugin : IAsyncDalamudPlugin
 	private readonly WindowSystem windowSystem;
 	private readonly WindowAppearanceStore windowAppearance = new();
 	private bool windowAppearancePending;
+	private bool? _lastCompactLayout;
+	private float _windowCloseTimeLeft;
 
 	private static MainWindow? _mainWindow;
 	private static bool _restoreMainWindowPending;
@@ -253,6 +255,20 @@ public sealed class RotationSolverPlugin : IAsyncDalamudPlugin
 		DataCenter.ResetAllRecords();
 	}
 
+	private bool HasOpenWindow()
+	{
+		var windows = windowSystem.Windows;
+		for (var i = 0; i < windows.Count; i++)
+		{
+			if (windows[i].IsOpen)
+			{
+				return true;
+			}
+		}
+
+		return false;
+	}
+
 	private void OnDraw()
 	{
 		if (Svc.GameGui.GameUiHidden)
@@ -260,8 +276,26 @@ public sealed class RotationSolverPlugin : IAsyncDalamudPlugin
 			return;
 		}
 
+		if (HasOpenWindow() || Service.Config.ShowStateControlWindow.Value || _restoreMainWindowPending || _restoreStateWindowPending)
+		{
+			_windowCloseTimeLeft = 0.1f;
+		}
+		else if (_windowCloseTimeLeft > 0)
+		{
+			_windowCloseTimeLeft -= ImGui.GetIO().DeltaTime;
+		}
+		else if (!windowAppearancePending)
+		{
+			return;
+		}
+
 		Loc.ApplyFonts();
-		M3Appearance.ApplyDensity();
+		var compactLayout = Service.Config.UiCompactLayout;
+		if (_lastCompactLayout != compactLayout)
+		{
+			_lastCompactLayout = compactLayout;
+			M3Appearance.ApplyDensity();
+		}
 		M3.BeginFrame();
 		if (_restoreMainWindowPending)
 		{
@@ -391,7 +425,7 @@ public sealed class RotationSolverPlugin : IAsyncDalamudPlugin
 		_nextActionWindow!.IsOpen = isValid && Service.Config.ShowNextActionWindow;
 		_interceptedActionWindow!.IsOpen = isValid && Service.Config.ShowInterceptedActionWindow;
 		UpdateActionTimeline(isValid);
-		_overlayWindow!.IsOpen = isValid && Service.Config.TeachingMode;
+		_overlayWindow!.IsOpen = isValid && Service.Config.TeachingMode && HotbarHighlightManager.Enable && HotbarHighlightManager.Elements2D.Length > 0;
 	}
 
 	private static void UpdateActionTimeline(bool isValid)

@@ -10,7 +10,7 @@ namespace RotationSolver.Integrations.ActionTimeline;
 /// <summary>
 /// Manages action timeline data for timeline visualization
 /// </summary>
-public class ActionTimelineManager : IDisposable
+public sealed class ActionTimelineManager : IDisposable
 {
 	internal const byte GCDCooldownGroup = 58;
 
@@ -58,7 +58,6 @@ public class ActionTimelineManager : IDisposable
 		_count = 0;
 		_head = 0;
 		_pendingCasts.Clear();
-		GC.SuppressFinalize(this);
 	}
 
 	private static unsafe float GCD

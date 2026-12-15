@@ -4,6 +4,7 @@ using Dalamud.Interface.Textures.TextureWraps;
 using Dalamud.Interface.Utility.Raii;
 using ECommons.DalamudServices;
 using ECommons.ImGuiMethods;
+using RebornMaterial;
 using RotationSolver.Commands;
 
 namespace RotationSolver.UI;
@@ -165,7 +166,7 @@ internal static class ImGuiHelper
 		using var colorScope = ImRaii.PushColor(ImGuiCol.ButtonActive, ImGui.ColorConvertFloat4ToU32(*ImGui.GetStyleColorVec4(ImGuiCol.HeaderActive)))
 			.Push(ImGuiCol.ButtonHovered, ImGui.ColorConvertFloat4ToU32(*ImGui.GetStyleColorVec4(ImGuiCol.HeaderHovered)))
 			.Push(ImGuiCol.Button, 0);
-		using var textColorScope = color.HasValue ? ImRaii.PushColor(ImGuiCol.Text, color.Value) : null;
+		using var textColorScope = color.HasValue ? ImRaii.PushColor(ImGuiCol.Text, M3.TextColor(color.Value)) : null;
 		return ImGui.Button(name);
 	}
 
@@ -513,14 +514,14 @@ internal static class ImGuiHelper
 	{
 		if (type == CombatType.None)
 		{
-			ImGui.TextColored(ImGuiColors.DalamudRed, " None of PvE or PvP!");
+			ImGui.TextColored(M3.TextColor(ImGuiColors.DalamudRed), " None of PvE or PvP!");
 			return;
 		}
 
 		var first = true;
 		if (type.HasFlag(CombatType.PvE))
 		{
-			ImGui.TextColored(ImGuiColors.DalamudYellow, " PvE");
+			ImGui.TextColored(M3.TextColor(ImGuiColors.DalamudYellow), " PvE");
 			first = false;
 		}
 
@@ -531,7 +532,7 @@ internal static class ImGuiHelper
 				ImGui.SameLine();
 			}
 
-			ImGui.TextColored(ImGuiColors.TankBlue, " PvP");
+			ImGui.TextColored(M3.TextColor(ImGuiColors.TankBlue), " PvP");
 		}
 	}
 }

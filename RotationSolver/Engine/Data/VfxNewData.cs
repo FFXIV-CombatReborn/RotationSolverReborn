@@ -1,4 +1,5 @@
-﻿using ECommons.DalamudServices;
+﻿using System.Diagnostics;
+using ECommons.DalamudServices;
 
 namespace RotationSolver.Engine.Data;
 
@@ -21,6 +22,7 @@ public readonly record struct VfxNewData
 	/// Gets the time when the VFX data was created.
 	/// </summary>
 	public readonly DateTime Time;
+	private readonly long _createdTimestamp;
 
 	/// <summary>
 	/// Gets the estimated duration for the VFX (seconds).
@@ -39,13 +41,14 @@ public readonly record struct VfxNewData
 		ObjectId = objectId;
 		Path = path;
 		Time = DateTime.Now;
+		_createdTimestamp = Stopwatch.GetTimestamp();
 		Duration = duration;
 	}
 
 	/// <summary>
 	/// Gets the duration since the VFX data was created.
 	/// </summary>
-	public TimeSpan TimeDuration => DateTime.Now - Time;
+	public TimeSpan TimeDuration => Stopwatch.GetElapsedTime(_createdTimestamp);
 
 	/// <summary>
 	/// Returns a string that represents the current object.

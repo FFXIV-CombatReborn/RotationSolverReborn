@@ -63,6 +63,11 @@ internal static class HotbarHighlightManager
 
 	public static void ClearElements()
 	{
+		if (_pending.Count == 0 && _lastSeen.Length == 0 && _displayed == null && Elements2D.Length == 0)
+		{
+			return;
+		}
+
 		_pending.Clear();
 		_lastSeen = [];
 		_displayed = null;

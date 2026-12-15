@@ -141,9 +141,13 @@ internal static class MajorUpdater
 			|| Service.Config.StartOnFieldOpInCombat2
 			|| Service.Config.StartOnPartyIsInCombat2) && !DataCenter.IsInDutyReplay();
 
-		if (autoOnEnabled || isActivated)
+		if (isActivated)
 		{
 			Run("(RSRActivatedCore): TargetUpdater.UpdateTargets", TargetUpdater.UpdateTargets);
+		}
+		else if (autoOnEnabled)
+		{
+			Run("(RSRActivatedCore): TargetUpdater.UpdateTargetsForAutoOn", TargetUpdater.UpdateTargetsForAutoOn);
 		}
 
 		if (!isActivated)

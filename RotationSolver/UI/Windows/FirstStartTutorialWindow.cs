@@ -320,12 +320,12 @@ internal sealed class FirstStartTutorialWindow : M3Window
 		var textY = origin.Y + ((height - textHeight) * 0.5f);
 		using (ImRaii.PushFont(M3.HeadlineSmall))
 		{
-			drawList.AddText(new Vector2(textX, textY), M3.U32(s.OnSurface), M3Navigation.Truncate(title, textWidth));
+			drawList.AddText(new Vector2(textX, textY), M3.TextU32(s.OnSurface), M3Navigation.Truncate(title, textWidth));
 		}
 
 		using (ImRaii.PushFont(M3.TitleMedium))
 		{
-			drawList.AddText(new Vector2(textX, textY + titleHeight + (2f * scale)), M3.U32(s.Primary), M3Navigation.Truncate(subtitle, textWidth));
+			drawList.AddText(new Vector2(textX, textY + titleHeight + (2f * scale)), M3.TextU32(s.Primary), M3Navigation.Truncate(subtitle, textWidth));
 		}
 	}
 
@@ -441,7 +441,7 @@ internal sealed class FirstStartTutorialWindow : M3Window
 				var color = current ? s.OnSecondaryContainer
 					: done ? M3.Alpha(s.OnSurface, 0.9f)
 					: M3.Alpha(s.OnSurfaceVariant, 0.85f);
-				drawList.AddText(new Vector2(textX, center.Y - (labelSize.Y * 0.5f)), M3.U32(color), label);
+				drawList.AddText(new Vector2(textX, center.Y - (labelSize.Y * 0.5f)), M3.TextU32(color), label);
 			}
 			else if (hovered)
 			{
@@ -466,7 +466,7 @@ internal sealed class FirstStartTutorialWindow : M3Window
 	{
 		using var font = ImRaii.PushFont(M3.LabelSmall);
 		var text = number.ToString();
-		drawList.AddText(center - (ImGui.CalcTextSize(text) * 0.5f), M3.U32(color), text);
+		drawList.AddText(center - (ImGui.CalcTextSize(text) * 0.5f), M3.TextU32(color), text);
 	}
 
 	private void DrawPage(float height)
@@ -540,7 +540,7 @@ internal sealed class FirstStartTutorialWindow : M3Window
 		var textTop = origin.Y + ((height - textHeight) * 0.5f);
 		using (ImRaii.PushFont(M3.LabelSmall))
 		{
-			drawList.AddText(new Vector2(textX, textTop), M3.U32(s.Primary), M3Navigation.Truncate(overline, textWidth));
+			drawList.AddText(new Vector2(textX, textTop), M3.TextU32(s.Primary), M3Navigation.Truncate(overline, textWidth));
 		}
 
 		using (ImRaii.PushFont(M3.HeadlineSmall))
@@ -551,7 +551,7 @@ internal sealed class FirstStartTutorialWindow : M3Window
 		ImGui.SetCursorScreenPos(new Vector2(origin.X, origin.Y + height));
 		ImGui.Dummy(new Vector2(width, M3.Space1));
 
-		using (ImRaii.PushColor(ImGuiCol.Text, M3.Alpha(s.OnSurfaceVariant, 0.95f)))
+		using (ImRaii.PushColor(ImGuiCol.Text, M3.TextColor(s.OnSurfaceVariant, 0.95f)))
 		{
 			ImGui.TextWrapped(step.Summary);
 		}
@@ -657,7 +657,7 @@ internal sealed class FirstStartTutorialWindow : M3Window
 		var labelGap = 6f * scale;
 		var blockTop = top + ((height - (labelSize.Y + labelGap + barHeight)) * 0.5f);
 
-		ImGui.GetWindowDrawList().AddText(new Vector2(left + ((width - labelSize.X) * 0.5f), blockTop), M3.U32(s.OnSurfaceVariant, 0.9f), label);
+		ImGui.GetWindowDrawList().AddText(new Vector2(left + ((width - labelSize.X) * 0.5f), blockTop), M3.TextU32(s.OnSurfaceVariant, 0.9f), label);
 
 		var fraction = M3Motion.Approach("##tutorial_progress", (_stepIndex + 1) / (float)_steps.Length, M3Motion.EmphasisedDuration);
 		ImGui.SetCursorScreenPos(new Vector2(left, blockTop + labelSize.Y + labelGap));
@@ -874,10 +874,10 @@ internal sealed class FirstStartTutorialWindow : M3Window
 		var textTop = origin.Y + ((height - textHeight) * 0.5f);
 		using (ImRaii.PushFont(M3.TitleMedium))
 		{
-			drawList.AddText(new Vector2(textX, textTop), M3.U32(accent), M3Navigation.Truncate(name, textWidth));
+			drawList.AddText(new Vector2(textX, textTop), M3.TextU32(accent), M3Navigation.Truncate(name, textWidth));
 		}
 
-		drawList.AddText(new Vector2(textX, textTop + titleHeight + (2f * scale)), M3.U32(s.OnSurfaceVariant, 0.9f),
+		drawList.AddText(new Vector2(textX, textTop + titleHeight + (2f * scale)), M3.TextU32(s.OnSurfaceVariant, 0.9f),
 			M3Navigation.Truncate(subtitle, textWidth));
 
 		ImGui.SetCursorScreenPos(new Vector2(origin.X + width - buttonWidth, origin.Y + ((height - M3Widgets.ButtonHeight) * 0.5f)));
@@ -895,7 +895,7 @@ internal sealed class FirstStartTutorialWindow : M3Window
 		var description = FirstParagraph(rotation.Description ?? attributes?.Description);
 		if (description.Length > 0)
 		{
-			using var color = ImRaii.PushColor(ImGuiCol.Text, M3.Alpha(s.OnSurfaceVariant, 0.95f));
+			using var color = ImRaii.PushColor(ImGuiCol.Text, M3.TextColor(s.OnSurfaceVariant, 0.95f));
 			ImGui.TextWrapped(description);
 		}
 	}
@@ -982,7 +982,7 @@ internal sealed class FirstStartTutorialWindow : M3Window
 		}
 
 		Gap(4f);
-		using var color = ImRaii.PushColor(ImGuiCol.Text, M3.Alpha(M3.Scheme.OnSurfaceVariant, 0.95f));
+		using var color = ImRaii.PushColor(ImGuiCol.Text, M3.TextColor(M3.Scheme.OnSurfaceVariant, 0.95f));
 		ImGui.TextWrapped(current switch
 		{
 			0 => "Off: single-target actions only. The safest choice near enemies you must not pull.",
@@ -1012,7 +1012,7 @@ internal sealed class FirstStartTutorialWindow : M3Window
 		var types = Service.Config.TargetingTypes;
 		if (types.Count == 0)
 		{
-			using var color = ImRaii.PushColor(ImGuiCol.Text, M3.Alpha(s.OnSurfaceVariant, 0.95f));
+			using var color = ImRaii.PushColor(ImGuiCol.Text, M3.TextColor(s.OnSurfaceVariant, 0.95f));
 			ImGui.TextWrapped("The list is empty. RSR fills in its defaults the first time it needs a rule.");
 			return;
 		}
@@ -1393,7 +1393,7 @@ internal sealed class FirstStartTutorialWindow : M3Window
 		var y = origin.Y + ((height - textHeight) * 0.5f);
 		foreach (var line in lines)
 		{
-			drawList.AddText(new Vector2(origin.X + padding.X, y), M3.U32(s.OnSurface, 0.95f), M3Navigation.Truncate(line, textWidth));
+			drawList.AddText(new Vector2(origin.X + padding.X, y), M3.TextU32(s.OnSurface, 0.95f), M3Navigation.Truncate(line, textWidth));
 			y += lineHeight + lineGap;
 		}
 

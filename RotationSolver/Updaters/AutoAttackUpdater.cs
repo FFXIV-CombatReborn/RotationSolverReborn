@@ -45,8 +45,8 @@ namespace RotationSolver.Updaters
 			}
 		}
 
-		private static readonly TimeSpan ToggleCooldown = TimeSpan.FromMilliseconds(500);
-		private static DateTime _lastToggle = DateTime.MinValue;
+		private const long ToggleCooldownMs = 500;
+		private static long _lastToggleTick = long.MinValue;
 
 		public static unsafe void Update()
 		{
@@ -64,13 +64,13 @@ namespace RotationSolver.Updaters
 					return;
 				}
 
-				var now = DateTime.Now;
+				var now = Environment.TickCount64;
 				if (uiState->WeaponState.AutoAttackState.IsAutoAttacking
-					&& now - _lastToggle >= ToggleCooldown
+					&& (_lastToggleTick == long.MinValue || now - _lastToggleTick >= ToggleCooldownMs)
 					&& PlayerHasNoCastingStatus())
 				{
 					actionManager->UseAction(ActionType.GeneralAction, 1);
-					_lastToggle = now;
+					_lastToggleTick = now;
 					PluginLog.Information("[AutoAttackUpdater] Disabled active auto attacks due to NoCastingStatus.");
 				}
 			}

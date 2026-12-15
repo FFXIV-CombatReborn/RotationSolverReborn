@@ -19,9 +19,18 @@ internal class OverlayWindow : Window
 	public OverlayWindow()
 		: base(nameof(OverlayWindow), BaseFlags, true)
 	{
-		IsOpen = true;
+		IsOpen = false;
+		DisableWindowSounds = true;
+		DisableFadeInFadeOut = true;
 		AllowClickthrough = true;
 		RespectCloseHotkey = false;
+	}
+
+	public override bool DrawConditions()
+	{
+		return HotbarHighlightManager.Enable
+			&& HotbarHighlightManager.Elements2D.Length > 0
+			&& Svc.Objects.LocalPlayer != null;
 	}
 
 	public override void PreDraw()

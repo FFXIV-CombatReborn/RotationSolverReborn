@@ -12,11 +12,13 @@ namespace RotationSolver.Engine.Data;
 /// <param name="getRange">The function to get the range of delay times.</param>
 public class ObjectListDelay<T>(Func<(float min, float max)> getRange) : IEnumerable<T> where T : IGameObject
 {
-	private IEnumerable<T> _list = [];
+	private List<T> _list = [];
+	private List<T> _next = [];
+	private readonly List<ulong> _stale = [];
 	private readonly Func<(float min, float max)> _getRange = getRange;
-	private readonly Dictionary<ulong, DateTime> _revealTime = [];
-	private readonly Dictionary<ulong, DateTime> _lastSeen = [];
-	private static readonly TimeSpan StaleGracePeriod = TimeSpan.FromSeconds(2);
+	private readonly Dictionary<ulong, long> _revealTime = [];
+	private readonly Dictionary<ulong, long> _lastSeen = [];
+	private const long StaleGracePeriodMs = 2000;
 
 	/// <summary>
 	/// Initializes a new instance of the <see cref="ObjectListDelay{T}"/> class.
@@ -37,8 +39,14 @@ public class ObjectListDelay<T>(Func<(float min, float max)> getRange) : IEnumer
 	/// <param name="originData">The original list of objects.</param>
 	public void Delay(IEnumerable<T> originData)
 	{
-		List<T> outList = [];
-		var now = DateTime.Now;
+		if (originData is ICollection<T> { Count: 0 } && _lastSeen.Count == 0)
+		{
+			_list.Clear();
+			return;
+		}
+
+		_next.Clear();
+		var now = Environment.TickCount64;
 
 		foreach (var item in originData)
 		{
@@ -49,38 +57,36 @@ public class ObjectListDelay<T>(Func<(float min, float max)> getRange) : IEnumer
 			{
 				(var min, var max) = _getRange();
 				var delaySecond = min + ((float)Random.Shared.NextDouble() * (max - min));
-				time = now + TimeSpan.FromMilliseconds(delaySecond * 1000);
+				time = now + (long)(delaySecond * 1000f);
 				_revealTime[id] = time;
 			}
 
 			if (now >= time)
 			{
-				outList.Add(item);
+				_next.Add(item);
 			}
 		}
 
 		if (_lastSeen.Count > 0)
 		{
-			List<ulong>? stale = null;
+			_stale.Clear();
 			foreach (var kvp in _lastSeen)
 			{
-				if (now - kvp.Value > StaleGracePeriod)
+				if (now - kvp.Value > StaleGracePeriodMs)
 				{
-					(stale ??= []).Add(kvp.Key);
+					_stale.Add(kvp.Key);
 				}
 			}
 
-			if (stale != null)
+			for (var i = 0; i < _stale.Count; i++)
 			{
-				foreach (var id in stale)
-				{
-					_lastSeen.Remove(id);
-					_revealTime.Remove(id);
-				}
+				var id = _stale[i];
+				_lastSeen.Remove(id);
+				_revealTime.Remove(id);
 			}
 		}
 
-		_list = outList;
+		(_list, _next) = (_next, _list);
 	}
 
 	/// <summary>

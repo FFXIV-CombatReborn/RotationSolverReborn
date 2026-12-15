@@ -1,4 +1,6 @@
-﻿namespace RotationSolver.Engine.Data;
+﻿using System.Diagnostics;
+
+namespace RotationSolver.Engine.Data;
 
 /// <summary>
 /// Randomly delays the change of a boolean value.
@@ -9,7 +11,7 @@
 /// <param name="getRange">A function that returns the range of delay times.</param>
 public struct RandomDelay(Func<(float min, float max)> getRange)
 {
-	private DateTime _startDelayTime = DateTime.Now;
+	private long _startDelayTimestamp;
 	private float _delayTime = -1;
 	private bool _lastValue = false;
 
@@ -38,10 +40,17 @@ public struct RandomDelay(Func<(float min, float max)> getRange)
 	/// <returns>The delayed boolean value.</returns>
 	public bool Delay(bool originData)
 	{
+		if (!originData)
+		{
+			_lastValue = false;
+			_delayTime = -1;
+			return false;
+		}
+
 		(var min, var max) = GetRange();
 		if (max <= 0)
 		{
-			return originData;
+			return true;
 		}
 
 		min = Math.Max(0f, min);
@@ -50,20 +59,13 @@ public struct RandomDelay(Func<(float min, float max)> getRange)
 			max = min;
 		}
 
-		if (!originData)
-		{
-			_lastValue = false;
-			_delayTime = -1;
-			return false;
-		}
-
 		if (_delayTime < 0 && !_lastValue)
 		{
 			_lastValue = true;
-			_startDelayTime = DateTime.Now;
+			_startDelayTimestamp = Stopwatch.GetTimestamp();
 			_delayTime = min + ((float)Random.Shared.NextDouble() * (max - min));
 		}
-		else if ((DateTime.Now - _startDelayTime).TotalSeconds >= _delayTime)
+		else if (Stopwatch.GetElapsedTime(_startDelayTimestamp).TotalSeconds >= _delayTime)
 		{
 			_delayTime = -1;
 			return true;

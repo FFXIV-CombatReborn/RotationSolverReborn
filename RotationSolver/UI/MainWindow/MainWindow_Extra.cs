@@ -28,7 +28,7 @@ public partial class MainWindow
 
 	private static void DrawInternalTab()
 	{
-		using (ImRaii.PushColor(ImGuiCol.Text, M3.Scheme.OnSurfaceVariant))
+		using (ImRaii.PushColor(ImGuiCol.Text, M3.TextColor(M3.Scheme.OnSurfaceVariant)))
 		{
 			ImGui.TextWrapped($"Configs and backups live in {Svc.PluginInterface.ConfigFile.Directory}");
 		}

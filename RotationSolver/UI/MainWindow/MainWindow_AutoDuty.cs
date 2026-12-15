@@ -119,7 +119,7 @@ public partial class MainWindow
 			if (!string.IsNullOrEmpty(advice))
 			{
 				ImGui.Dummy(new Vector2(0f, M3.Space1));
-				using (ImRaii.PushColor(ImGuiCol.Text, M3.Alpha(scheme.OnSurfaceVariant, 0.92f)))
+				using (ImRaii.PushColor(ImGuiCol.Text, M3.TextColor(scheme.OnSurfaceVariant, 0.92f)))
 				{
 					ImGui.TextWrapped(advice);
 				}

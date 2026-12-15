@@ -13,6 +13,8 @@ internal static class HotbarDisabledColor
 {
 	private static readonly HashSet<uint> _disabledActionIds = [];
 	private static readonly List<nint> _addons = [];
+	private static long _lastApplyTick = long.MinValue;
+	private const long ApplyIntervalMs = 100;
 
 	internal static bool HasTint { get; private set; }
 
@@ -23,6 +25,13 @@ internal static class HotbarDisabledColor
 			Reset();
 			return;
 		}
+
+		var now = Environment.TickCount64;
+		if (_lastApplyTick != long.MinValue && now - _lastApplyTick < ApplyIntervalMs)
+		{
+			return;
+		}
+		_lastApplyTick = now;
 
 		var framework = Framework.Instance();
 		var uiModule = framework == null ? null : framework->GetUIModule();
@@ -35,6 +44,12 @@ internal static class HotbarDisabledColor
 
 		CollectDisabledActionIds();
 		HasTint = true;
+
+		var tint = Service.Config.HotbarDisabledTintColor;
+		var alpha = Math.Clamp(tint.W, 0f, 1f);
+		var tintR = (byte)Math.Clamp((int)(float.Lerp(1f, Math.Clamp(tint.X, 0f, 1f), alpha) * 255f), 0, 255);
+		var tintG = (byte)Math.Clamp((int)(float.Lerp(1f, Math.Clamp(tint.Y, 0f, 1f), alpha) * 255f), 0, 255);
+		var tintB = (byte)Math.Clamp((int)(float.Lerp(1f, Math.Clamp(tint.Z, 0f, 1f), alpha) * 255f), 0, 255);
 
 		for (var hotBarIndex = 0; hotBarIndex < HotbarAddonHelper.AddonCount; hotBarIndex++)
 		{
@@ -84,7 +99,7 @@ internal static class HotbarDisabledColor
 				var shouldRedden = adjusted != 0 && (_disabledActionIds.Contains(adjusted) || _disabledActionIds.Contains((uint)slot.ActionId));
 				if (iconAddon->Component != null)
 				{
-					ApplyIconReddening((AtkComponentIcon*)iconAddon->Component, shouldRedden);
+					ApplyIconReddening((AtkComponentIcon*)iconAddon->Component, shouldRedden, tintR, tintG, tintB);
 				}
 			}
 		}
@@ -92,6 +107,7 @@ internal static class HotbarDisabledColor
 
 	internal static void Reset()
 	{
+		_lastApplyTick = long.MinValue;
 		if (!HasTint)
 		{
 			return;
@@ -125,7 +141,7 @@ internal static class HotbarDisabledColor
 		}
 	}
 
-	private static unsafe void ApplyIconReddening(AtkComponentIcon* iconComponent, bool redden)
+	private static unsafe void ApplyIconReddening(AtkComponentIcon* iconComponent, bool redden, byte tintR, byte tintG, byte tintB)
 	{
 		if (iconComponent == null || iconComponent->IconImage == null)
 		{
@@ -134,11 +150,9 @@ internal static class HotbarDisabledColor
 
 		if (redden)
 		{
-			var tint = Service.Config.HotbarDisabledTintColor;
-			var alpha = Math.Clamp(tint.W, 0f, 1f);
-			iconComponent->IconImage->Color.R = (byte)Math.Clamp((int)(float.Lerp(1f, Math.Clamp(tint.X, 0f, 1f), alpha) * 255f), 0, 255);
-			iconComponent->IconImage->Color.G = (byte)Math.Clamp((int)(float.Lerp(1f, Math.Clamp(tint.Y, 0f, 1f), alpha) * 255f), 0, 255);
-			iconComponent->IconImage->Color.B = (byte)Math.Clamp((int)(float.Lerp(1f, Math.Clamp(tint.Z, 0f, 1f), alpha) * 255f), 0, 255);
+			iconComponent->IconImage->Color.R = tintR;
+			iconComponent->IconImage->Color.G = tintG;
+			iconComponent->IconImage->Color.B = tintB;
 		}
 		else
 		{
@@ -167,7 +181,7 @@ internal static class HotbarDisabledColor
 					continue;
 				}
 
-				ApplyIconReddening((AtkComponentIcon*)slot.Icon->Component, false);
+				ApplyIconReddening((AtkComponentIcon*)slot.Icon->Component, false, 0xFF, 0xFF, 0xFF);
 			}
 		}
 	}

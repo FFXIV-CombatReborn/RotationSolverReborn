@@ -505,7 +505,7 @@ internal class ActionTimelineWindow : Window
 		}
 
 		var position = new Vector2(((axis.Left + axis.NowX) - size.X) * 0.5f, ((top + bottom) - size.Y) * 0.5f);
-		drawList.AddText(position, M3.U32(M3.Scheme.OnSurfaceVariant, 0.7f), EmptyText);
+		drawList.AddText(position, M3.TextU32(M3.Scheme.OnSurfaceVariant, 0.7f), EmptyText);
 	}
 
 	#endregion
@@ -516,7 +516,7 @@ internal class ActionTimelineWindow : Window
 	{
 		ImGui.TextUnformatted(string.IsNullOrEmpty(item.Name) ? "Unknown action" : item.Name);
 
-		using var color = ImRaii.PushColor(ImGuiCol.Text, M3.Scheme.OnSurfaceVariant);
+		using var color = ImRaii.PushColor(ImGuiCol.Text, M3.TextColor(M3.Scheme.OnSurfaceVariant));
 		ImGui.TextUnformatted(Describe(item));
 		ImGui.TextUnformatted(item.State == TimelineItemState.Casting
 			? "Casting now"

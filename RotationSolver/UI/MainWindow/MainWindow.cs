@@ -20,6 +20,7 @@ public partial class MainWindow : M3FoldWindow, IWindowAppearance
 	private List<IncompatiblePlugin> _enabledIncompatiblePlugins = [];
 	private static DiagInfo? _cachedDiagInfo;
 	private bool _showResetPopup = false;
+	private bool _resetPopupOpen = false;
 
 	internal static SearchableCollection _allSearchable = new();
 
@@ -148,6 +149,12 @@ public partial class MainWindow : M3FoldWindow, IWindowAppearance
 		{
 			ImGui.OpenPopup(title);
 			_showResetPopup = false;
+			_resetPopupOpen = true;
+		}
+
+		if (!_resetPopupOpen)
+		{
+			return;
 		}
 
 		ImGui.SetNextWindowSizeConstraints(new Vector2(380, 0) * Scale, new Vector2(520, 400) * Scale);
@@ -155,6 +162,7 @@ public partial class MainWindow : M3FoldWindow, IWindowAppearance
 		using var popup = ImRaii.PopupModal(title, ImGuiWindowFlags.AlwaysAutoResize | ImGuiWindowFlags.NoTitleBar);
 		if (!popup)
 		{
+			_resetPopupOpen = false;
 			return;
 		}
 
@@ -165,7 +173,7 @@ public partial class MainWindow : M3FoldWindow, IWindowAppearance
 
 		ImGui.Dummy(new Vector2(0f, M3.Space2));
 
-		using (ImRaii.PushColor(ImGuiCol.Text, M3.Scheme.OnSurfaceVariant))
+		using (ImRaii.PushColor(ImGuiCol.Text, M3.TextColor(M3.Scheme.OnSurfaceVariant)))
 		{
 			ImGui.TextWrapped(UiString.ConfigWindow_Reset_Body.GetDescription());
 		}
@@ -349,7 +357,7 @@ public partial class MainWindow : M3FoldWindow, IWindowAppearance
 			return;
 		}
 
-		using (ImRaii.PushColor(ImGuiCol.Text, M3.Alpha(M3.Scheme.OnSurfaceVariant, 0.92f)))
+		using (ImRaii.PushColor(ImGuiCol.Text, M3.TextColor(M3.Scheme.OnSurfaceVariant, 0.92f)))
 		{
 			ImGui.TextWrapped(text);
 		}
