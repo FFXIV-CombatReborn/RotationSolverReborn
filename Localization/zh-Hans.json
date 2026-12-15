@@ -549,6 +549,8 @@
   "Configs.UiMotionScale.Name": "Animation length",
   "Configs.UiPaddingScale.Description": "Scales the space around and between things, without resizing them.",
   "Configs.UiPaddingScale.Name": "Spacing",
+  "Configs.UiTextContrast.Description": "Brightens text and descriptions against the background. 0% is the standard look.",
+  "Configs.UiTextContrast.Name": "Text contrast",
   "Configs.UiTextScale.Description": "Scales the text, on top of Dalamud's own font size.",
   "Configs.UiTextScale.Name": "Text size",
   "Configs.UseAbility.Name": "Use oGCD abilities",
