@@ -28,9 +28,9 @@
       },
       "RebornMaterial": {
         "type": "Direct",
-        "requested": "[7.5.8.20, )",
-        "resolved": "7.5.8.20",
-        "contentHash": "vrDoAmoeFdJA4Qzln/Knf0lJ21IPUVI9q2lBUytlhW2apMGQcJ/7k6jRrG1jYQ5MY8GaJ9r7fsud4/ln04HkwA=="
+        "requested": "[7.5.8.21, )",
+        "resolved": "7.5.8.21",
+        "contentHash": "aK+noU6U2A55UR0szg9e9GPvlSZV7X6S13e+MqdzHo6zygGhrxw3RkucUQO6X6AGNFJSv4Wm3Z7S811QYul7Ug=="
       }
     }
   }
