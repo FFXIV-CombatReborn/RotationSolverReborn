@@ -16,9 +16,9 @@
       },
       "ECommons": {
         "type": "Direct",
-        "requested": "[3.2.1.28, )",
-        "resolved": "3.2.1.28",
-        "contentHash": "BV1+/KxqomEGtqiG7HK8u7S5YTalsYtrGn5eA34tW3Eo8yf7TQUPLqr0tKO9UVracfASDHNT5RU6hEa0QF5v2Q=="
+        "requested": "[3.2.1.30, )",
+        "resolved": "3.2.1.30",
+        "contentHash": "ZtTw5M0iZafys+bHMT2x1MVOCPZNt5Q3xN9cD2SaLVagaEUge4HEvpA/fK9m4ByJoLg402U7fOEPlfIkb9cZ8Q=="
       },
       "Microsoft.CodeAnalysis.BannedApiAnalyzers": {
         "type": "Direct",
@@ -28,9 +28,9 @@
       },
       "RebornMaterial": {
         "type": "Direct",
-        "requested": "[7.5.8.22, )",
-        "resolved": "7.5.8.22",
-        "contentHash": "VSJhwU3duF9VFAHh3cn+ZDZdMPUYg0qARPNehhLruxM64vy+XBXIhKFDKMUw3bzet0Yo5FRdoBcNotHELqP0mA=="
+        "requested": "[7.5.8.24, )",
+        "resolved": "7.5.8.24",
+        "contentHash": "pwwihzUKE47n/APbBYdb8xrn68QqUDKO6BxFHt2K/kvC/C0W+s30LkGvpXhuBy4YZlRt7mtpsvUFXUYbTxGw5Q=="
       }
     }
   }

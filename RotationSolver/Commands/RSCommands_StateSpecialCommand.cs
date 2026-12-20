@@ -312,9 +312,8 @@ namespace RotationSolver.Commands
 			{
 				if (Service.Config.TargetingTypes.Count > 0)
 				{
-					var lastIdx = Service.Config.TargetingTypes.Count - 1;
-					Service.Config.TargetingIndex = lastIdx;
-					DoStateCommandType(StateCommandType.Auto, lastIdx);
+					Service.Config.TargetingIndex = 0;
+					DoStateCommandType(StateCommandType.Auto, 0);
 				}
 				else
 				{

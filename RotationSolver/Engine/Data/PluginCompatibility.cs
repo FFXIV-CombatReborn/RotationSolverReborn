@@ -167,14 +167,6 @@ internal static class PluginCompatibility
 		},
 		new()
 		{
-			Name = "BossMod Reborn",
-			Icon = "https://raw.githubusercontent.com/FFXIV-CombatReborn/RebornAssets/main/IconAssets/BMR_Icon.png",
-			Url = "https://github.com/FFXIV-CombatReborn/BossmodReborn",
-			Features = "Combat Reborn's fork of Boss Mod. May conflict with autorotation and targeting, though mitigations exist",
-			Type = CompatibleType.Skill_Usage
-		},
-		new()
-		{
 			Name = "BossMod",
 			Icon = "https://raw.githubusercontent.com/awgil/ffxiv_bossmod/master/Data/icon.png",
 			Url = "https://github.com/FFXIV-CombatReborn/BossmodReborn",
