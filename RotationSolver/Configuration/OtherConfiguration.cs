@@ -608,22 +608,57 @@ internal class OtherConfiguration
 		return name.Length == 0 ? directory : Path.Combine(directory, $"{name}.json");
 	}
 
+	private const int ListFileVersion = 1;
+
+	private static bool IsListEnvelope(string text)
+		=> Newtonsoft.Json.Linq.JToken.Parse(text) is Newtonsoft.Json.Linq.JObject { Count: 2 } envelope
+			&& envelope["Version"] is { Type: Newtonsoft.Json.Linq.JTokenType.Integer } && envelope["Data"] != null;
+
 	private static T? ReadFile<T>(string path) where T : class
 	{
-		if (!File.Exists(path))
+		if (ConfigFiles.RecoverFromDowngrade(path, IsListEnvelope) is { } downgraded)
 		{
-			return null;
+			ConfigStore.Report($"An older version of Rotation Solver Reborn replaced {Path.GetFileName(path)}. The list this version saved last was restored, and the older file was kept as {Path.GetFileName(downgraded)}.");
 		}
 
-		try
+		foreach (var candidate in new[] { path, ConfigFiles.BackupPath(path) })
 		{
-			return JsonConvert.DeserializeObject<T>(File.ReadAllText(path), DeserializerSettings);
+			if (!File.Exists(candidate))
+			{
+				continue;
+			}
+
+			try
+			{
+				var token = Newtonsoft.Json.Linq.JToken.Parse(File.ReadAllText(candidate));
+				if (token is Newtonsoft.Json.Linq.JObject { Count: 2 } envelope && envelope["Version"] is { Type: Newtonsoft.Json.Linq.JTokenType.Integer } version && envelope["Data"] is { } data)
+				{
+					if ((int)version > ListFileVersion)
+					{
+						PluginLog.Warning($"{candidate} comes from a newer version of Rotation Solver Reborn.");
+					}
+					token = data;
+				}
+
+				var value = token.ToObject<T>(JsonSerializer.Create(DeserializerSettings));
+				if (candidate != path)
+				{
+					ConfigStore.Report($"{Path.GetFileName(path)} was restored from {Path.GetFileName(candidate)}.");
+				}
+				return value;
+			}
+			catch (Exception ex)
+			{
+				PluginLog.Warning($"Failed to load {candidate}: {ex.Message}");
+				if (candidate == path)
+				{
+					var kept = ConfigFiles.Quarantine(candidate);
+					ConfigStore.Report($"{Path.GetFileName(path)} could not be read and was kept as {Path.GetFileName(kept ?? candidate)}.");
+				}
+			}
 		}
-		catch (Exception ex)
-		{
-			PluginLog.Warning($"Failed to load {path}: {ex.Message}");
-			return null;
-		}
+
+		return null;
 	}
 
 	private static readonly ConcurrentDictionary<string, Lock> _fileLocks = new(StringComparer.OrdinalIgnoreCase);
@@ -636,11 +671,9 @@ internal class OtherConfiguration
 			const int retryCount = 3;
 			for (var i = 0; i < retryCount; i++)
 			{
-				var tempPath = $"{path}.{Guid.NewGuid():N}.tmp";
 				try
 				{
-					File.WriteAllText(tempPath, json);
-					File.Move(tempPath, path, true);
+					ConfigFiles.WriteAtomic(path, $"{{\n  \"Version\": {ListFileVersion},\n  \"Data\": {json}\n}}\n");
 					return;
 				}
 				catch (IOException ex) when (i < retryCount - 1)
@@ -652,19 +685,6 @@ internal class OtherConfiguration
 				{
 					PluginLog.Warning($"Failed to save the file to {path}: {ex.Message}");
 					return;
-				}
-				finally
-				{
-					if (File.Exists(tempPath))
-					{
-						try
-						{
-							File.Delete(tempPath);
-						}
-						catch
-						{
-						}
-					}
 				}
 			}
 		}

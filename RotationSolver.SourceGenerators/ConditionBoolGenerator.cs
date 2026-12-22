@@ -136,7 +136,10 @@ public class ConditionBoolGenerator : IIncrementalGenerator
 			"RotationSolver.Engine.Attributes.UIAttribute",
 			"RotationSolver.Engine.Attributes.UnitAttribute",
 			"RotationSolver.Engine.Attributes.RangeAttribute",
-			"RotationSolver.Engine.Attributes.LinkDescriptionAttribute");
+			"RotationSolver.Engine.Attributes.LinkDescriptionAttribute",
+			"RotationSolver.Engine.Attributes.NodeAttribute",
+			"RotationSolver.Engine.Attributes.FormerKeysAttribute",
+			"RotationSolver.Engine.Attributes.AllowTransparencyAttribute");
 
 		return new ConditionBoolModel(namespaceName, typeHierarchy, variableName, propertyName, attributes, null);
 	}

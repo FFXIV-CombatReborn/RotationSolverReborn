@@ -7,7 +7,7 @@ using static RotationSolver.Configuration.ConfigTypes;
 
 namespace RotationSolver.UI.Windows;
 
-internal class StateControlWindow : M3Window, IWindowAppearance
+internal class StateControlWindow : M3Window, IM3BackgroundBlur
 {
 	private const ImGuiWindowFlags BaseFlags = ImGuiWindowFlags.NoTitleBar
 		| ImGuiWindowFlags.NoCollapse

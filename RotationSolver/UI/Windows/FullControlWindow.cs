@@ -8,7 +8,7 @@ using RotationSolver.Updaters;
 
 namespace RotationSolver.UI.Windows;
 
-internal class FullControlWindow : FullCtrlWindow, IWindowAppearance
+internal class FullControlWindow : FullCtrlWindow, IM3BackgroundBlur
 {
 	private const string StatusPaneId = "##rsr_control_status";
 	private const string SpecialsPaneId = "##rsr_control_specials";

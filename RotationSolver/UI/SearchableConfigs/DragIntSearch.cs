@@ -41,12 +41,13 @@ internal class DragIntSearch : Searchable
 		var trackWidth = Scale * DRAG_WIDTH;
 		var controlSize = new Vector2(trackWidth + M3Widgets.SliderValueGutter(Max.ToString()), M3Widgets.ButtonHeight);
 
-		var row = M3SettingRow.Begin(Name, SupportingText, controlSize, leadingIcon: RowIcon);
+		var row = M3SettingRow.Begin(RowLabel, SupportingText, controlSize, labelColor: LabelColor, leadingIcon: RowIcon);
 
 		ImGui.SetCursorScreenPos(row.ControlPosition);
 		if (M3Widgets.SliderInt(ControlId, ref value, Min, Max, value.ToString(), trackWidth))
 		{
 			Value = value;
+			OnUserChanged();
 		}
 
 		RowInteractions(row);

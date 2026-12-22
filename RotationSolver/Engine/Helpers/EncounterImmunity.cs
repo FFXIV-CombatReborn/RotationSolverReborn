@@ -184,7 +184,8 @@ internal static class EncounterImmunity
 		}
 
 		return IsTinyMageImmune(target) || IsJagdDollImmune(target) || IsColossusRubricatusImmune(target)
-			|| IsDrakeImmune(target) || IsHanselOrGretelShielded(target) || IsSpikedSahaginImmune(target);
+			|| IsDrakeImmune(target) || IsHanselOrGretelShielded(target) || IsSpikedSahaginImmune(target)
+			|| IsNumberedMobImmune(target);
 	}
 
 	private static bool IsAlive(uint nameId)
@@ -266,6 +267,31 @@ internal static class EncounterImmunity
 		uint[] chain = [11463, 11464, 11465, 11466, 11467];
 		var index = Array.IndexOf(chain, target.NameId);
 		return index > 0 && IsAlive(chain[index]) && IsAlive(chain[index - 1]);
+	}
+
+	private static bool IsNumberedMobImmune(IBattleChara target)
+	{
+		if (!Service.Config.TreasuredungeonnumberedStrict || !DataCenter.IsInTreasureHunt)
+		{
+			return false;
+		}
+
+		var number = ObjectHelper.GetNamePlateIconPriority(target.GetNamePlateIcon());
+		if (number == int.MaxValue)
+		{
+			return false;
+		}
+
+		foreach (var other in DataCenter.AllTargets)
+		{
+			if (other?.CurrentHp > 0 && ObjectHelper.GetNamePlateIconPriority(other.GetNamePlateIcon()) < number)
+			{
+				LogImmune("Treasure dungeon numbered mobs", target);
+				return true;
+			}
+		}
+
+		return false;
 	}
 
 	private static bool IsSpikedSahaginImmune(IBattleChara target)

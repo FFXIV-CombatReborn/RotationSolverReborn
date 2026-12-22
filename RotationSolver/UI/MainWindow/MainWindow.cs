@@ -10,11 +10,11 @@ using RebornMaterial;
 
 namespace RotationSolver.UI;
 
-public partial class MainWindow : M3FoldWindow, IWindowAppearance
+public partial class MainWindow : M3ShellWindow
 {
 	private static float Scale => M3.Scale;
 
-	private MainWindowTab _activeTab;
+	private int _pagesSignature;
 
 	private List<IncompatiblePlugin> _crashPlugins = [];
 	private List<IncompatiblePlugin> _enabledIncompatiblePlugins = [];
@@ -33,12 +33,122 @@ public partial class MainWindow : M3FoldWindow, IWindowAppearance
 	}
 
 	public MainWindow()
-	: base("###rsrConfigWindow", "RSR - Settings", DefaultSize, DefaultSizeConstraints)
+	: base("###rsrConfigWindow", "rsr", M3Brand.Name, "RSR - Settings", DefaultSize, DefaultSizeConstraints)
 	{
 		RespectCloseHotkey = true;
 
 		AllowPinning = true;
 		AllowClickthrough = true;
+		RefreshPages(false);
+	}
+
+	protected override bool SupportsSearch => true;
+
+	protected override string SearchHint => UiString.ConfigWindow_Searching.GetDescription();
+
+	protected override string? BrandPageId => nameof(MainWindowTab.About);
+
+	protected override float BrandHoldSeconds => (float)RsrIconHoldSeconds;
+
+	protected override float MinimumDrawerWidth => MathF.Max(M3Widgets.PillSize(BmrIntegrationLabel, FontAwesomeIcon.Link).X / Scale, M3Navigation.DrawerBreakpoint);
+
+	protected override void OnBrandHeld()
+	{
+		RotationSolverPlugin.OpenTicTacToe();
+	}
+
+	protected override void BeforeDrawShell()
+	{
+		RefreshPages(true);
+	}
+
+	protected override void OnSearchChanged(string text)
+	{
+		_searchResults = text.Length == 0 ? [] : _allSearchable.SearchItems(text);
+	}
+
+	protected override string SearchSubtitle(string text)
+	{
+		return string.Format("{0} matching settings", _searchResults.Length);
+	}
+
+	protected override void DrawSearchResults(string text)
+	{
+		DrawSearchResultCards();
+	}
+
+	protected override void DrawNavigationHeader(float width, bool expanded)
+	{
+		DrawRotationCard(width, expanded, Service.Config.UiIconSidebar);
+	}
+
+	private void RefreshPages(bool live)
+	{
+		var hasPlayer = live && Player.Object != null;
+		var inDuty = hasPlayer && DataCenter.IsInDuty && DataCenter.CurrentDutyRotation != null;
+		var jobLabel = hasPlayer ? JobDisplayName() : Loc.Name(MainWindowTab.Job);
+		var dutyLabel = inDuty ? GetDutyRotationTabName() : Loc.Name(MainWindowTab.DutyRotation);
+		var signature = HashCode.Combine(Loc.Version, jobLabel, dutyLabel);
+		if (signature == _pagesSignature)
+		{
+			return;
+		}
+
+		_pagesSignature = signature;
+		List<M3Page> pages = [];
+		foreach (var tab in _navigableTabs)
+		{
+			var label = tab switch
+			{
+				MainWindowTab.Job => jobLabel,
+				MainWindowTab.DutyRotation => dutyLabel,
+				_ => Loc.Name(tab),
+			};
+
+			pages.Add(new M3Page(tab.ToString(), label, tab.Glyph(), string.Empty, tab.GetDescription(), PageDraw(tab),
+				visible: tab == MainWindowTab.DutyRotation ? DutyRotationVisible : null,
+				tool: tab == MainWindowTab.Debug,
+				separatorAfter: tab is MainWindowTab.Main or MainWindowTab.DutyRotation or MainWindowTab.Debug));
+		}
+
+		pages.Add(new M3Page(nameof(MainWindowTab.About), Loc.Name(MainWindowTab.About), MainWindowTab.About.Glyph(), string.Empty,
+			MainWindowTab.About.GetDescription(), PageDraw(MainWindowTab.About), inNavigation: false));
+		pages.Add(new M3Page(nameof(MainWindowTab.Rotation), Loc.Name(MainWindowTab.Rotation), MainWindowTab.Rotation.Glyph(), string.Empty,
+			MainWindowTab.Rotation.GetDescription(), PageDraw(MainWindowTab.Rotation), inNavigation: false));
+		SetPages(pages);
+	}
+
+	private static bool DutyRotationVisible()
+	{
+		return Player.Object != null && DataCenter.IsInDuty && DataCenter.CurrentDutyRotation != null;
+	}
+
+	private Action PageDraw(MainWindowTab tab)
+	{
+		Action draw = tab switch
+		{
+			MainWindowTab.Main or MainWindowTab.About => DrawAbout,
+			MainWindowTab.Job or MainWindowTab.Rotation => DrawRotation,
+			MainWindowTab.DutyRotation => DrawDutyRotationBody,
+			MainWindowTab.AutoDuty => DrawAutoduty,
+			MainWindowTab.Actions => DrawActions,
+			MainWindowTab.List => DrawList,
+			MainWindowTab.Basic => DrawBasic,
+			MainWindowTab.Appearance => DrawAppearance,
+			MainWindowTab.Windows => DrawWindows,
+			MainWindowTab.Auto => DrawAuto,
+			MainWindowTab.Target => DrawTarget,
+			MainWindowTab.Duty => DrawDutySpecific,
+			MainWindowTab.Extra => DrawExtra,
+			MainWindowTab.Debug => DrawDebug,
+			_ => static () => ImGui.TextUnformatted("Unknown tab selected."),
+		};
+
+		return () =>
+		{
+			_ = DrawNotices();
+			draw();
+		};
 	}
 
 	public override void OnOpen()
@@ -80,65 +190,12 @@ public partial class MainWindow : M3FoldWindow, IWindowAppearance
 
 	internal void SetActiveTab(MainWindowTab tab)
 	{
-		_activeTab = tab;
-		ClearSearch();
+		ShowPage(tab.ToString());
 	}
 
 	protected override void DrawLast()
 	{
 		DrawResetDialog();
-	}
-
-	protected override void DrawOpen()
-	{
-
-		try
-		{
-			var available = MathF.Max(1f, ImGui.GetContentRegionAvail().X);
-			var dividerGap = M3Style.Spacing(8f, 6f);
-			var contentGap = M3Style.Spacing(16f, 12f);
-			var spacing = dividerGap + contentGap;
-			var iconsOnly = Service.Config.UiIconSidebar;
-			var sidebarWidth = iconsOnly
-				? MathF.Min(IconStripWidth, available * 0.3f)
-				: NavigationColumnWidth(available);
-			var expanded = !iconsOnly && sidebarWidth >= M3Navigation.DrawerBreakpoint * Scale;
-
-			var origin = ImGui.GetCursorScreenPos();
-			var paneHeight = MathF.Max(1f, ImGui.GetContentRegionAvail().Y);
-			var dividerX = origin.X + sidebarWidth + dividerGap;
-			ImGui.GetWindowDrawList().AddLine(
-				new Vector2(dividerX, origin.Y),
-				new Vector2(dividerX, origin.Y + paneHeight),
-				M3.U32(M3.Scheme.OutlineVariant, 0.45f), 1f * Scale);
-
-			try
-			{
-				DrawNavigationColumn(sidebarWidth, expanded, iconsOnly);
-			}
-			catch (Exception ex)
-			{
-				PluginLog.Warning($"Something wrong with sideBar: {ex.Message}");
-			}
-
-			ImGui.SameLine(0f, spacing);
-
-			try
-			{
-				DrawBody(expanded);
-			}
-			catch (Exception ex)
-			{
-				PluginLog.Warning($"Something wrong with body: {ex.Message}");
-			}
-
-			DrawSnackbar(new Vector2(origin.X + sidebarWidth + spacing, origin.Y),
-				new Vector2(origin.X + available, origin.Y + paneHeight));
-		}
-		catch (Exception ex)
-		{
-			PluginLog.Warning($"Something wrong with config window: {ex.Message}");
-		}
 	}
 
 	private void DrawResetDialog()
@@ -197,144 +254,8 @@ public partial class MainWindow : M3FoldWindow, IWindowAppearance
 
 		if (M3Widgets.Button("##reset_confirm", resetLabel, M3ButtonStyle.Danger, FontAwesomeIcon.TrashAlt))
 		{
-			Service.Config = new Configs();
-			Service.Config.Save();
+			ConfigStore.Instance?.ResetAll();
 			ImGui.CloseCurrentPopup();
-		}
-	}
-
-	private void DrawTopAppBar()
-	{
-		var searching = _searchResults is { Length: > 0 };
-		var title = searching
-			? UiString.ConfigWindow_Search_Result.GetDescription()
-			: GetActiveTabTitle();
-		var subtitle = searching
-			? string.Format("{0} matching settings", _searchResults!.Length)
-			: _activeTab.GetDescription();
-		var clearWidth = searching ? M3Widgets.IconButtonSize + (4f * Scale) : 0f;
-
-		using var bar = M3TopAppBar.Begin(title, subtitle, TotalWindowActionCount, Brand, clearWidth, M3.Space1, MinimumActions, ShowCloseButton, IsPinned, IsClickthrough, ShowWindowOptionsMenu);
-		SetActionBar(bar.ShownActions, bar.BarTop);
-		HandleHeaderInteraction(bar.Min, bar.Max);
-
-		if (searching)
-		{
-			ImGui.SetCursorScreenPos(bar.TrailingPosition(M3Widgets.IconButtonSize));
-			if (M3Widgets.IconButton("##appbar_clear_search", FontAwesomeIcon.Eraser, "Clear search results"))
-			{
-				ClearSearch();
-			}
-		}
-	}
-
-	private string GetActiveTabTitle()
-	{
-		if (_activeTab == MainWindowTab.Job && Player.Object != null)
-		{
-			return JobDisplayName();
-		}
-
-		if (_activeTab == MainWindowTab.DutyRotation)
-		{
-			return GetDutyRotationTabName();
-		}
-
-		return Loc.Name(_activeTab);
-	}
-
-	private void DrawBody(bool expanded)
-	{
-		using var child = ImRaii.Child("Rotation Solver Body", -Vector2.One, false,
-			ImGuiWindowFlags.NoScrollbar | ImGuiWindowFlags.NoScrollWithMouse | ClickthroughFlags);
-		if (!child)
-		{
-			return;
-		}
-
-		DrawTopAppBar();
-		if (!expanded)
-		{
-			DrawRailSearchField();
-		}
-
-		using var page = ImRaii.Child("Rotation Solver Page", -Vector2.One, false, ClickthroughFlags);
-		if (!page)
-		{
-			return;
-		}
-
-		if (_searchResults is { Length: > 0 })
-		{
-			DrawSearchResults();
-			return;
-		}
-
-		_ = DrawNotices();
-
-		switch (_activeTab)
-		{
-			case MainWindowTab.Main:
-			case MainWindowTab.About:
-			DrawAbout();
-			break;
-
-			case MainWindowTab.Job:
-			case MainWindowTab.Rotation:
-			DrawRotation();
-			break;
-
-			case MainWindowTab.DutyRotation:
-			DrawDutyRotationBody();
-			break;
-
-			case MainWindowTab.AutoDuty:
-			DrawAutoduty();
-			break;
-
-			case MainWindowTab.Actions:
-			DrawActions();
-			break;
-
-			case MainWindowTab.List:
-			DrawList();
-			break;
-
-			case MainWindowTab.Basic:
-			DrawBasic();
-			break;
-
-			case MainWindowTab.Appearance:
-			DrawAppearance();
-			break;
-
-			case MainWindowTab.Windows:
-			DrawWindows();
-			break;
-
-			case MainWindowTab.Auto:
-			DrawAuto();
-			break;
-
-			case MainWindowTab.Target:
-			DrawTarget();
-			break;
-
-			case MainWindowTab.Duty:
-			DrawDutySpecific();
-			break;
-
-			case MainWindowTab.Extra:
-			DrawExtra();
-			break;
-
-			case MainWindowTab.Debug:
-			DrawDebug();
-			break;
-
-			default:
-			ImGui.TextUnformatted("Unknown tab selected.");
-			break;
 		}
 	}
 

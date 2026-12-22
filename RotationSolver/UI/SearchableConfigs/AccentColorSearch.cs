@@ -17,12 +17,13 @@ internal class AccentColorSearch(PropertyInfo property) : ColorEditSearch(proper
 		var lines = (count + perLine - 1) / perLine;
 		var controlSize = new Vector2(width, (lines * swatch) + ((lines - 1) * gap));
 
-		var row = M3SettingRow.Begin(Name, SupportingText, controlSize, leadingIcon: RowIcon);
+		var row = M3SettingRow.Begin(RowLabel, SupportingText, controlSize, labelColor: LabelColor, leadingIcon: RowIcon);
 
 		ImGui.SetCursorScreenPos(row.ControlPosition);
 		if (M3Widgets.ColorChoices(ControlId, ref value, Presets, custom: true, maxWidth: width))
 		{
 			Value = value;
+			OnUserChanged();
 		}
 
 		RowInteractions(row);

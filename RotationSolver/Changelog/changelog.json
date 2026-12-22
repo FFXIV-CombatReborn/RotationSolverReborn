@@ -2,16 +2,15 @@
   "tagline": "Just minor updates til Evercold",
   "entries": [
     {
-      "version": "7.5.8.24",
-      "title": "Language setting",
-      "date": "December 14, 2026",
+      "version": "7.5.8.29",
+      "title": "Treasure dungeon mob order",
+      "date": "December 22, 2026",
       "sections": [
         {
           "title": "Changes",
-          "icon": "Language",
+          "icon": "Gem",
           "items": [
-            "New Language setting in Appearance > Customize UI. By default RSR follows Dalamud's language.",
-            "RSR is getting ready for Chinese (Simplified and Traditional), Japanese, Korean, French and German. Text that isn't translated yet stays in English."
+            "Added better handling of treasure dungeon mob targeting."
           ]
         }
       ]

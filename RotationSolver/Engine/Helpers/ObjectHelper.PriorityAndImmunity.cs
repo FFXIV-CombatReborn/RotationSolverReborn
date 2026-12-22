@@ -83,7 +83,7 @@ public static partial class ObjectHelper
 			}
 		}
 
-		if (Service.Config.Treasuredungeontimed && battleChara.TreasureDungeonPrio())
+		if (GetTimedTreasureMobIndex(battleChara) >= 0)
 		{
 			return true;
 		}
@@ -386,124 +386,44 @@ public static partial class ObjectHelper
 		return false;
 	}
 
-	internal static bool TreasureDungeonPrio(this IBattleChara battleChara)
+	private static readonly NPCName[] TimedTreasureMobs =
+	[
+		NPCName.GoldWhisker,
+		NPCName.GoldWhisker_7625,
+		NPCName.NamazuStickywhisker,
+		NPCName.FuathTrickster,
+		NPCName.FuathTrickster_9774,
+		NPCName.GoldenSupporter,
+		NPCName.GymnasiouLampas,
+		NPCName.AlpacaOfFortune,
+		NPCName.GoldyCat,
+		NPCName.AltarMatanga,
+		NPCName.Abharamu,
+		NPCName.TheKeeperOfTheKeys,
+		NPCName.TheKeeperOfTheKeys_9773,
+		NPCName.RainbowGolem,
+		NPCName.GymnasiouLyssa,
+		NPCName.UolonOfFortune,
+		NPCName.Vaultkeeper,
+	];
+
+	private static int GetTimedTreasureMobIndex(IBattleChara battleChara)
 	{
-		if (DataCenter.IsInTreasureHunt)
+		return Service.Config.Treasuredungeontimed && DataCenter.IsInTreasureHunt
+			? Array.IndexOf(TimedTreasureMobs, (NPCName)battleChara.NameId)
+			: -1;
+	}
+
+	internal static int GetTopPriorityOrder(this IBattleChara battleChara)
+	{
+		var number = GetNamePlateIconPriority(battleChara.GetNamePlateIcon());
+		if (number != int.MaxValue)
 		{
-			if (DataCenter.IsInTheLostCanalsofUznair)
-			{
-				if (battleChara.IsNamed(NPCName.NamazuStickywhisker))
-				{
-					return true;
-				}
-			}
-
-			if (DataCenter.IsInTheShiftingAltarsofUznair)
-			{
-				if (battleChara.IsNamed(NPCName.GoldWhisker))
-				{
-					return true;
-				}
-
-				if (battleChara.IsNamed(NPCName.GoldWhisker_7625))
-				{
-					return true;
-				}
-			}
-
-			if (DataCenter.IsInTheHiddenCanalsofUznair)
-			{
-				if (battleChara.IsNamed(NPCName.NamazuStickywhisker))
-				{
-					return true;
-				}
-
-				if (battleChara.IsNamed(NPCName.Abharamu))
-				{
-					return true;
-				}
-			}
-
-			if (DataCenter.IsInTheDungeonsofLyheGhiah)
-			{
-				if (battleChara.IsNamed(NPCName.FuathTrickster))
-				{
-					return true;
-				}
-
-				if (battleChara.IsNamed(NPCName.TheKeeperOfTheKeys))
-				{
-					return true;
-				}
-			}
-
-			if (DataCenter.IsInTheShiftingOubliettesofLyheGhiah)
-			{
-				if (battleChara.IsNamed(NPCName.FuathTrickster_9774))
-				{
-					return true;
-				}
-
-				if (battleChara.IsNamed(NPCName.TheKeeperOfTheKeys_9773))
-				{
-					return true;
-				}
-			}
-
-			if (DataCenter.IsInTheExcitatron6000)
-			{
-				if (battleChara.IsNamed(NPCName.RainbowGolem))
-				{
-					return true;
-				}
-
-				if (battleChara.IsNamed(NPCName.GoldenSupporter))
-				{
-					return true;
-				}
-			}
-
-			if (DataCenter.IsInTheShiftingGymnasionAgonon)
-			{
-				if (battleChara.IsNamed(NPCName.GymnasiouLampas))
-				{
-					return true;
-				}
-
-				if (battleChara.IsNamed(NPCName.GymnasiouLyssa))
-				{
-					return true;
-				}
-			}
-
-			if (DataCenter.IsInCenoteJaJaGural)
-			{
-				if (battleChara.IsNamed(NPCName.AlpacaOfFortune))
-				{
-					return true;
-				}
-
-				if (battleChara.IsNamed(NPCName.UolonOfFortune))
-				{
-					return true;
-				}
-			}
-
-			if (DataCenter.IsInVaultOneiron)
-			{
-				if (battleChara.IsNamed(NPCName.Vaultkeeper))
-				{
-					return true;
-				}
-
-				if (battleChara.IsNamed(NPCName.GoldyCat))
-				{
-					return true;
-				}
-			}
+			return number;
 		}
 
-		return false;
+		var index = GetTimedTreasureMobIndex(battleChara);
+		return index < 0 ? int.MaxValue : 100 + index;
 	}
 
 	internal static bool IsForlorn(this IBattleChara battleChara)

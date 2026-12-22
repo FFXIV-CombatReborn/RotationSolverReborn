@@ -18,8 +18,6 @@ public partial class MainWindow
 	private RotationAttribute _curRotationAttribute = new("Unknown", CombatType.PvE);
 	private ICustomRotation? _currentRotation;
 
-	private double _rsrIconPressStart = -1;
-	private bool _rsrIconTriggered = false;
 	private const double RsrIconHoldSeconds = 1.2;
 
 	private static readonly MainWindowTab[] _navigableTabs = BuildNavigableTabs();
@@ -39,54 +37,6 @@ public partial class MainWindow
 		return [.. tabs];
 	}
 
-	private void DrawNavigationColumn(float columnWidth, bool expanded, bool iconsOnly)
-	{
-		using var child = ImRaii.Child("Rotation Solver Side bar", new Vector2(columnWidth, -1f), false,
-			ImGuiWindowFlags.NoScrollbar | ImGuiWindowFlags.NoScrollWithMouse | ClickthroughFlags);
-		if (!child)
-		{
-			return;
-		}
-
-		var wholeWidth = ImGui.GetContentRegionAvail().X;
-
-		DrawBrandCard(wholeWidth, expanded);
-		ImGui.Dummy(new Vector2(0f, M3.Space1));
-		DrawRotationCard(wholeWidth, expanded, iconsOnly);
-		ImGui.Dummy(new Vector2(0f, M3.Space1));
-
-		if (expanded)
-		{
-			SearchingBox(wholeWidth);
-		}
-		else
-		{
-			DrawRailSearchToggle(wholeWidth);
-		}
-
-		ImGui.Dummy(new Vector2(0f, M3.Space1));
-
-		var listHeight = MathF.Max(80f * Scale, ImGui.GetContentRegionAvail().Y - NavigationFooterHeight(iconsOnly));
-
-		using (var list = ImRaii.Child("Rotation Solver Nav List", new Vector2(-1f, listHeight), false,
-			(iconsOnly ? ImGuiWindowFlags.NoScrollbar : ImGuiWindowFlags.None) | ClickthroughFlags))
-		{
-			if (list)
-			{
-				var items = BuildNavigationItems();
-				var clicked = M3Navigation.Draw("rsr_nav", items, expanded, iconsOnly);
-				if (clicked != null && Enum.TryParse<MainWindowTab>(clicked, out var tab))
-				{
-					SetActiveTab(tab);
-				}
-			}
-		}
-
-		DrawNavigationFooter(wholeWidth, iconsOnly);
-	}
-
-	private static float IconStripWidth => MathF.Max(44f * Scale, (UiBuilder.IconFont.FontSize * 1.25f) + (8f * Scale));
-
 	private static void CenterInSidebar(float width, float itemWidth)
 	{
 		ImGui.SetCursorPosX(ImGui.GetCursorPosX() + MathF.Max(0f, (width - itemWidth) * 0.5f));
@@ -99,46 +49,6 @@ public partial class MainWindow
 		ImGui.Dummy(new Vector2(extent));
 		M3Draw.IconCentered(ImGui.GetWindowDrawList(), icon, ImGui.GetItemRectMin(), ImGui.GetItemRectMax(), color);
 		M3Tooltip.Hovered(tooltip);
-	}
-
-	private List<M3NavItem> BuildNavigationItems()
-	{
-		var scheme = M3.Scheme;
-		List<M3NavItem> items = [];
-
-		foreach (var item in _navigableTabs)
-		{
-			var displayName = Loc.Name(item);
-
-			if (item == MainWindowTab.Job && Player.Object != null)
-			{
-				displayName = JobDisplayName();
-			}
-			else if (item == MainWindowTab.DutyRotation)
-			{
-				if (Player.Object == null || !DataCenter.IsInDuty || DataCenter.CurrentDutyRotation == null)
-				{
-					continue;
-				}
-
-				displayName = GetDutyRotationTabName();
-			}
-
-			var separator = item is MainWindowTab.Main
-				or MainWindowTab.DutyRotation
-				or MainWindowTab.Debug;
-
-			items.Add(new M3NavItem(
-				Id: item.ToString(),
-				Label: displayName,
-				Icon: item.Glyph(),
-				Selected: _activeTab == item,
-				Tooltip: item.GetDescription(),
-				Accent: item == MainWindowTab.Debug ? scheme.Tertiary : scheme.Primary,
-				SeparatorAfter: separator));
-		}
-
-		return items;
 	}
 
 	private static string JobDisplayName()
@@ -159,90 +69,6 @@ public partial class MainWindow
 			var _ when DataCenter.Orbonne => UiString.ConfigWindow_DutyTab_Orbonne.GetDescription(),
 			_ => UiString.ConfigWindow_DutyTab.GetDescription(),
 		};
-	}
-
-	private void DrawBrandCard(float width, bool expanded)
-	{
-		var scheme = M3.Scheme;
-		var size = MathF.Min(40f * Scale, width);
-		var height = size + (2f * M3.Space1);
-		var origin = ImGui.GetCursorScreenPos();
-		var max = origin + new Vector2(width, height);
-
-		var pressed = ImGui.InvisibleButton("##rsr_brand", new Vector2(width, height));
-		var hovered = ImGui.IsItemHovered();
-		var active = ImGui.IsItemActive();
-		var drawList = ImGui.GetWindowDrawList();
-
-		if (hovered)
-		{
-			drawList.AddRectFilled(origin, max, M3.U32(scheme.OnSurface, M3.StateHover), M3.ShapeMedium);
-			ImGui.SetMouseCursor(ImGuiMouseCursor.Hand);
-			M3Tooltip.Show(Loc.Name(MainWindowTab.About));
-		}
-
-		M3Draw.FocusRing(origin, max, M3.ShapeMedium);
-
-		var logoMin = new Vector2(expanded ? origin.X + M3.Space2 : origin.X + ((width - size) * 0.5f), origin.Y + M3.Space1);
-		M3Brand.DrawLogo(drawList, logoMin, size);
-
-		if (expanded)
-		{
-			var textX = logoMin.X + size + M3.Space2;
-			var textWidth = MathF.Max(1f, max.X - textX - M3.Space1);
-			var lineGap = 2f * Scale;
-			var titleFont = M3.TitleMedium;
-
-			float titleSize;
-			float titleHeight;
-			using (ImRaii.PushFont(titleFont))
-			{
-				var measured = ImGui.CalcTextSize(M3Brand.Name);
-				var fit = measured.X > textWidth ? textWidth / measured.X : 1f;
-				titleSize = ImGui.GetFontSize() * fit;
-				titleHeight = measured.Y * fit;
-			}
-
-			string version;
-			float versionHeight;
-			using (ImRaii.PushFont(M3.LabelSmall))
-			{
-				version = M3Navigation.Truncate($"v{M3Brand.Version}", textWidth);
-				versionHeight = ImGui.CalcTextSize(version).Y;
-			}
-
-			var top = logoMin.Y + ((size - titleHeight - versionHeight - lineGap) * 0.5f);
-			drawList.AddText(titleFont, titleSize, new Vector2(textX, top), M3.TextU32(scheme.OnSurface), M3Brand.Name);
-
-			using (ImRaii.PushFont(M3.LabelSmall))
-			{
-				drawList.AddText(new Vector2(textX, top + titleHeight + lineGap), M3.TextU32(scheme.OnSurfaceVariant, 0.9f), version);
-			}
-		}
-
-		if (active)
-		{
-			var now = ImGui.GetTime();
-			if (_rsrIconPressStart < 0)
-			{
-				_rsrIconPressStart = now;
-			}
-			else if (!_rsrIconTriggered && now - _rsrIconPressStart >= RsrIconHoldSeconds)
-			{
-				RotationSolverPlugin.OpenTicTacToe();
-				_rsrIconTriggered = true;
-			}
-		}
-		else
-		{
-			_rsrIconPressStart = -1;
-			_rsrIconTriggered = false;
-		}
-
-		if (pressed && !_rsrIconTriggered)
-		{
-			SetActiveTab(MainWindowTab.About);
-		}
 	}
 
 	private void DrawRotationCard(float wholeWidth, bool expanded, bool iconsOnly)
@@ -287,7 +113,7 @@ public partial class MainWindow
 		var min = ImGui.GetItemRectMin();
 		var max = ImGui.GetItemRectMax();
 		var drawList = ImGui.GetWindowDrawList();
-		var selected = _activeTab == MainWindowTab.Rotation;
+		var selected = CurrentPageId == nameof(MainWindowTab.Rotation);
 
 		var fill = selected ? M3.Alpha(scheme.SecondaryContainer, 0.75f) : M3.Alpha(scheme.SurfaceContainer, 0.75f);
 		if (hovered || held)
@@ -469,12 +295,6 @@ public partial class MainWindow
 	private const string DiagnosticsShortLabel = "Diag";
 	private const string BmrIntegrationLabel = "BMR integration";
 
-	private static float NavigationColumnWidth(float available)
-	{
-		var width = MathF.Max(M3Widgets.PillSize(BmrIntegrationLabel, FontAwesomeIcon.Link).X, M3Navigation.DrawerBreakpoint * Scale);
-		return MathF.Min(MathF.Ceiling(width), available * 0.5f);
-	}
-
 	private static string DiagnosticsLabelFor(float width)
 	{
 		if (OtherConfiguration.RotationSolverRecord.TicTacToeWinStar)
@@ -492,8 +312,9 @@ public partial class MainWindow
 			: DiagnosticsShortLabel;
 	}
 
-	private static float NavigationFooterHeight(bool iconsOnly)
+	protected override float NavigationFooterHeight(bool expanded)
 	{
+		var iconsOnly = Service.Config.UiIconSidebar;
 		var spacing = ImGui.GetStyle().ItemSpacing.Y;
 		if (!iconsOnly)
 		{
@@ -504,8 +325,9 @@ public partial class MainWindow
 		return ((M3Widgets.IconButtonSize + spacing) * rows) + (2f * Scale);
 	}
 
-	private void DrawNavigationFooter(float wholeWidth, bool iconsOnly)
+	protected override void DrawNavigationFooter(float wholeWidth, bool expanded)
 	{
+		var iconsOnly = Service.Config.UiIconSidebar;
 		var tick = Environment.TickCount64;
 		if (_diagInfoTick == long.MinValue || tick - _diagInfoTick >= DiagInfoRefreshMs)
 		{

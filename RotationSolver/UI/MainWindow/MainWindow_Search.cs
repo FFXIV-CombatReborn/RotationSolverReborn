@@ -5,68 +5,9 @@ namespace RotationSolver.UI;
 
 public partial class MainWindow
 {
-	private string _searchText = string.Empty;
 	private ISearchable[] _searchResults = [];
-	private bool _railSearch;
-	private bool _focusSearch;
 
-	private bool RailSearchOpen => _railSearch || _searchText.Length > 0;
-
-	private void ClearSearch()
-	{
-		_searchText = string.Empty;
-		_searchResults = [];
-		_railSearch = false;
-	}
-
-	private void DrawRailSearchToggle(float width)
-	{
-		CenterInSidebar(width, M3Widgets.IconButtonSize);
-		var open = RailSearchOpen;
-		if (!M3Widgets.IconToggle("##rsr_search_toggle", FontAwesomeIcon.Search, ref open,
-			open ? "Close search" : UiString.ConfigWindow_Searching.GetDescription()))
-		{
-			return;
-		}
-
-		if (open)
-		{
-			_railSearch = _focusSearch = true;
-		}
-		else
-		{
-			ClearSearch();
-		}
-	}
-
-	private void DrawRailSearchField()
-	{
-		if (!RailSearchOpen)
-		{
-			return;
-		}
-
-		_railSearch = true;
-		if (_focusSearch)
-		{
-			_focusSearch = false;
-			ImGui.SetKeyboardFocusHere();
-		}
-
-		SearchingBox(ImGui.GetContentRegionAvail().X);
-		ImGui.Dummy(new Vector2(0f, M3.Space1));
-	}
-
-	private void SearchingBox(float width)
-	{
-		if (M3Widgets.SearchField("##Rotation Solver Reborn Search Box",
-			UiString.ConfigWindow_Searching.GetDescription(), ref _searchText, width, busy: _searchResults is { Length: > 0 }))
-		{
-			_searchResults = _allSearchable.SearchItems(_searchText);
-		}
-	}
-
-	private void DrawSearchResults()
+	private void DrawSearchResultCards()
 	{
 		foreach (var searchable in _searchResults)
 		{
@@ -161,7 +102,7 @@ public partial class MainWindow
 			return;
 		}
 
-		_activeTab = location.Tab;
+		ShowPage(location.Tab.ToString());
 		if (location.Section is { } section)
 		{
 			location.Group?.OpenHeaderByTitle(section.GetDescription());

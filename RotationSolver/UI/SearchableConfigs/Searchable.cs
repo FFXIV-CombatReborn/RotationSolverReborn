@@ -205,6 +205,17 @@ internal abstract class Searchable(PropertyInfo property) : ISearchable
 	private string? _controlId;
 	private string? _pvpFilterDescription;
 	private string? _pveFilterDescription;
+	private ConfigSetting? _setting;
+	private bool _settingResolved;
+	private Vector2 _accessoryPosition;
+	private float _accessorySize;
+	private bool _hasRow;
+	private string? _resetId;
+	private string? _overrideId;
+	private (Job Job, int Version, string Name, string Text) _rowLabel;
+	private (Job Job, int Version, string Text) _resetTooltip;
+	private (string Owner, int Version, string Text) _overrideNote;
+	private (string? Source, string Owner, string Text) _supporting;
 
 	public const float DRAG_WIDTH = 150;
 
@@ -273,8 +284,137 @@ internal abstract class Searchable(PropertyInfo property) : ISearchable
 			: null;
 	}
 
+	protected ConfigSetting? Setting
+	{
+		get
+		{
+			if (!_settingResolved)
+			{
+				_settingResolved = ConfigSchema.IsBuilt;
+				_setting = ConfigSchema.ForProperty(_property.Name);
+			}
+			return _setting;
+		}
+	}
+
+	private static float GutterSize => 22f * Scale;
+
+
+	protected string? OverrideOwner => Setting is { } setting && ConfigStore.Instance is { } store ? store.OverrideOwner(setting) : null;
+
+	protected Vector4? LabelColor => OverrideOwner != null ? M3.Scheme.Tertiary : null;
+
+	protected string RowLabel
+	{
+		get
+		{
+			var name = Name;
+			if (!IsJob)
+			{
+				return name;
+			}
+
+			var job = ConfigScope.Current;
+			var cached = _rowLabel;
+			if (cached.Job != job || cached.Version != Loc.Version || !ReferenceEquals(cached.Name, name))
+			{
+				_rowLabel = cached = (job, Loc.Version, name, $"{name} · {job}");
+			}
+			return cached.Text;
+		}
+	}
+
 	protected string? SupportingText
-		=> Service.Config.UiInlineDescriptions && !string.IsNullOrEmpty(Description) ? Description : null;
+	{
+		get
+		{
+			var text = Service.Config.UiInlineDescriptions && !string.IsNullOrEmpty(Description) ? Description : null;
+			if (OverrideOwner is not { } owner)
+			{
+				return text;
+			}
+
+			var cached = _supporting;
+			if (!ReferenceEquals(cached.Source, text) || !ReferenceEquals(cached.Owner, owner))
+			{
+				var note = OverrideNote(owner);
+				_supporting = cached = (text, owner, text == null ? note : $"{note}\n{text}");
+			}
+			return cached.Text;
+		}
+	}
+
+	private string OverrideNote(string owner)
+	{
+		if (!ReferenceEquals(_overrideNote.Owner, owner) || _overrideNote.Version != Loc.Version)
+		{
+			_overrideNote = (owner, Loc.Version, string.Format(UiString.ConfigRow_Override.GetDescription(), owner));
+		}
+		return _overrideNote.Text;
+	}
+
+	protected void OnUserChanged()
+	{
+		if (Setting is { } setting && ConfigStore.Instance is { } store)
+		{
+			store.UserChanged(setting, ImGui.IsAnyItemActive());
+		}
+	}
+
+	protected void RecordRow(in M3RowInfo row)
+	{
+		_accessoryPosition = row.AccessoryPosition;
+		_accessorySize = row.AccessorySize;
+		_hasRow = row.AccessorySize > 0f;
+	}
+
+	private void DrawGutter()
+	{
+		if (!_hasRow || Setting is not { } setting || ConfigStore.Instance is not { } store)
+		{
+			return;
+		}
+
+		var owner = store.OverrideOwner(setting);
+		if (owner == null && !store.IsStored(setting))
+		{
+			return;
+		}
+
+		var end = ImGui.GetCursorScreenPos();
+		var size = _accessorySize;
+		ImGui.SetCursorScreenPos(_accessoryPosition);
+		if (owner != null)
+		{
+			_ = M3Widgets.IconButton(_overrideId ??= $"##override_{ID}{GetHashCode()}", FontAwesomeIcon.Plug, OverrideNote(owner), tint: M3.Scheme.Tertiary, diameter: size);
+		}
+		else if (M3Widgets.IconButton(_resetId ??= $"##reset_{ID}{GetHashCode()}", FontAwesomeIcon.Undo, ResetTooltip(setting), tint: M3.Scheme.Primary, diameter: size))
+		{
+			var previous = setting.Get(store.Config);
+			var job = ConfigScope.Current;
+			store.Reset(setting);
+			M3Snackbar.Show(string.Format(UiString.ConfigRow_ResetDone.GetDescription(), Name), UiString.ConfigRow_Undo.GetDescription(), () =>
+			{
+				if (ConfigStore.Instance is { } current && (!setting.Scoped || ConfigScope.Current == job))
+				{
+					_ = current.Set(setting, previous);
+				}
+			});
+		}
+		ImGui.SetCursorScreenPos(end);
+	}
+
+	private string ResetTooltip(ConfigSetting setting)
+	{
+		var job = setting.Scoped ? ConfigScope.Current : default;
+		if (_resetTooltip.Text == null || _resetTooltip.Job != job || _resetTooltip.Version != Loc.Version)
+		{
+			_resetTooltip = (job, Loc.Version, setting.Scoped
+				? string.Format(UiString.ConfigRow_ResetJobTooltip.GetDescription(), job, setting.DefaultText)
+				: string.Format(UiString.ConfigRow_ResetTooltip.GetDescription(), setting.DefaultText));
+		}
+		return _resetTooltip.Text;
+	}
 
 	protected FontAwesomeIcon RowIcon => IsJob ? FontAwesomeIcon.UserCog : FontAwesomeIcon.None;
 
@@ -294,7 +434,11 @@ internal abstract class Searchable(PropertyInfo property) : ISearchable
 			return;
 		}
 
+		_hasRow = false;
+		M3SettingRow.ReserveNext(GutterSize);
 		DrawMain();
+		M3SettingRow.ReserveNext(0f);
+		DrawGutter();
 		PreparePopup();
 	}
 
@@ -302,7 +446,17 @@ internal abstract class Searchable(PropertyInfo property) : ISearchable
 
 	protected virtual void PreparePopup()
 	{
-		if (ImGui.IsPopupOpen(PopupKey))
+		if (!ImGui.IsPopupOpen(PopupKey))
+		{
+			return;
+		}
+
+		if (Setting is { Scoped: true } setting)
+		{
+			ImGuiHelper.DrawHotKeysPopup(PopupKey, Command, ("Reset to Default Value.", ResetToDefault, []),
+				(UiString.ConfigRow_ResetAllJobs.GetDescription(), () => ConfigStore.Instance?.Reset(setting, true), []));
+		}
+		else
 		{
 			ImGuiHelper.PrepareGroup(PopupKey, Command, ResetToDefault);
 		}
@@ -342,6 +496,7 @@ internal abstract class Searchable(PropertyInfo property) : ISearchable
 
 	protected void RowInteractions(in M3RowInfo row)
 	{
+		RecordRow(row);
 		RowTooltip(row, "Right-click for the matching chat command.");
 		ImGuiHelper.ReactPopupAt(row.Hovered, PopupKey, false);
 	}
@@ -363,6 +518,12 @@ internal abstract class Searchable(PropertyInfo property) : ISearchable
 
 	public virtual void ResetToDefault()
 	{
+		if (Setting is { } setting && ConfigStore.Instance is { } store)
+		{
+			store.Reset(setting);
+			return;
+		}
+
 		var v = _property.GetValue(Service.ConfigDefault);
 		if (v != null)
 		{

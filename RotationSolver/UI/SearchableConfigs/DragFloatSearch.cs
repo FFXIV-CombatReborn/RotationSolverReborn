@@ -51,6 +51,7 @@ internal class DragFloatSearch : UnitSearchable
 		if (M3Widgets.Slider(_compactId ??= $"##Config_{ID}{GetHashCode()}_compact", ref shown, Min * SliderScale, Max * SliderScale, Format(value), trackWidth, step: Step * SliderScale))
 		{
 			Value = FromSlider(shown);
+			OnUserChanged();
 		}
 
 		if (ImGui.IsItemHovered() && !ImGui.IsItemActive())
@@ -68,12 +69,13 @@ internal class DragFloatSearch : UnitSearchable
 		var trackWidth = Scale * DRAG_WIDTH;
 		var controlSize = new Vector2(trackWidth + M3Widgets.SliderValueGutter(Format(Max)), M3Widgets.ButtonHeight);
 
-		var row = M3SettingRow.Begin(Name, SupportingText, controlSize, leadingIcon: RowIcon);
+		var row = M3SettingRow.Begin(RowLabel, SupportingText, controlSize, labelColor: LabelColor, leadingIcon: RowIcon);
 
 		ImGui.SetCursorScreenPos(row.ControlPosition);
 		if (M3Widgets.Slider(ControlId, ref shown, Min * SliderScale, Max * SliderScale, Format(value), trackWidth, step: Step * SliderScale))
 		{
 			Value = FromSlider(shown);
+			OnUserChanged();
 		}
 
 		RowInteractions(row);

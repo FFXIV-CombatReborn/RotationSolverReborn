@@ -707,6 +707,24 @@
 		[Description("Reset everything")]
 		ConfigWindow_Reset_Confirm,
 
+		[Description("Changed from the default. Click to reset it to {0}.")]
+		ConfigRow_ResetTooltip,
+
+		[Description("Set for {0}. Click to reset it to the default ({1}).")]
+		ConfigRow_ResetJobTooltip,
+
+		[Description("Reset '{0}' to its default.")]
+		ConfigRow_ResetDone,
+
+		[Description("Undo")]
+		ConfigRow_Undo,
+
+		[Description("Set by {0} for now. Changing it here keeps your value.")]
+		ConfigRow_Override,
+
+		[Description("Reset for every job.")]
+		ConfigRow_ResetAllJobs,
+
 		[Description("Open first start tutorial")]
 		ConfigWindow_About_OpenTutorial,
 

@@ -43,11 +43,12 @@ internal class DragFloatRangeSearch : UnitSearchable
 		var trackWidth = Scale * DRAG_WIDTH;
 		var controlSize = new Vector2(trackWidth + M3Widgets.SliderValueGutter($"{Format(Max)} - {Format(Max)}"), M3Widgets.ButtonHeight);
 
-		var row = M3SettingRow.Begin(Name, SupportingText, controlSize, leadingIcon: RowIcon);
+		var row = M3SettingRow.Begin(RowLabel, SupportingText, controlSize, labelColor: LabelColor, leadingIcon: RowIcon);
 		ImGui.SetCursorScreenPos(row.ControlPosition);
 		if (M3Widgets.RangeSlider(ControlId, ref low, ref high, Min * SliderScale, Max * SliderScale, trackWidth, SliderFormat))
 		{
 			Value = new Vector2(low / SliderScale, high / SliderScale);
+			OnUserChanged();
 		}
 
 		RowInteractions(row);

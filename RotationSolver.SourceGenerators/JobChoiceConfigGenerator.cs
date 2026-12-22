@@ -131,7 +131,10 @@ public class JobChoiceConfigGenerator : IIncrementalGenerator
 			"RotationSolver.Engine.Attributes.UnitAttribute",
 			"RotationSolver.Engine.Attributes.RangeAttribute",
 			"RotationSolver.Engine.Attributes.JobChoiceConfigAttribute",
-			"RotationSolver.Engine.Attributes.LinkDescriptionAttribute");
+			"RotationSolver.Engine.Attributes.LinkDescriptionAttribute",
+			"RotationSolver.Engine.Attributes.NodeAttribute",
+			"RotationSolver.Engine.Attributes.FormerKeysAttribute",
+			"RotationSolver.Engine.Attributes.AllowTransparencyAttribute");
 
 		return new JobChoiceConfigModel(
 			namespaceName,
@@ -187,20 +190,23 @@ public class JobChoiceConfigGenerator : IIncrementalGenerator
                     private global::System.Collections.Concurrent.ConcurrentDictionary<Job, global::System.Collections.Concurrent.ConcurrentDictionary<string, {{item.FieldTypeDisplay}}>> {{item.VariableName}}Dict = new();
 
                     [JsonIgnore]
+                    internal global::System.Collections.Concurrent.ConcurrentDictionary<Job, global::System.Collections.Concurrent.ConcurrentDictionary<string, {{item.FieldTypeDisplay}}>> {{item.PropertyName}}Scopes => {{item.VariableName}}Dict;
+
+                    [JsonIgnore]
                     {{attributeStr}}
                     public {{item.FieldTypeDisplay}} {{item.PropertyName}}
                     {
                         get
                         {
                             var choiceKey = (DataCenter.IsPvP ? PvPRotationChoice : RotationChoice) ?? string.Empty;
-                            var dict = {{item.VariableName}}Dict.GetOrAdd(DataCenter.Job, static _ => new global::System.Collections.Concurrent.ConcurrentDictionary<string, {{item.FieldTypeDisplay}}>());
+                            var dict = {{item.VariableName}}Dict.GetOrAdd(global::RotationSolver.Configuration.ConfigScope.Current, static _ => new global::System.Collections.Concurrent.ConcurrentDictionary<string, {{item.FieldTypeDisplay}}>());
                             if (dict.TryGetValue(choiceKey, out var value)) return value;
                             return dict.GetOrAdd(choiceKey, {{createExpr}});
                         }
                         set
                         {
                             var choiceKey = (DataCenter.IsPvP ? PvPRotationChoice : RotationChoice) ?? string.Empty;
-                            var dict = {{item.VariableName}}Dict.GetOrAdd(DataCenter.Job, static _ => new global::System.Collections.Concurrent.ConcurrentDictionary<string, {{item.FieldTypeDisplay}}>());
+                            var dict = {{item.VariableName}}Dict.GetOrAdd(global::RotationSolver.Configuration.ConfigScope.Current, static _ => new global::System.Collections.Concurrent.ConcurrentDictionary<string, {{item.FieldTypeDisplay}}>());
                             dict[choiceKey] = value;
                         }
                     }
