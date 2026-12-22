@@ -120,84 +120,54 @@ public static partial class RSCommands
 
 	private static void UpdateSetting(string settingName, string? command)
 	{
-		PropertyInfo[] properties = [.. typeof(Configs).GetRuntimeProperties()];
-		for (var i = 0; i < properties.Length; i++)
+		ConfigSetting? setting = null;
+		foreach (var candidate in ConfigSchema.Settings)
 		{
-			var property = properties[i];
-			var getMethod = property.GetMethod;
-			if (getMethod == null || !getMethod.IsPublic)
+			if (candidate.Key.Equals(settingName, StringComparison.OrdinalIgnoreCase) && candidate.Property.GetMethod is { IsPublic: true })
 			{
-				continue;
+				setting = candidate;
+				break;
 			}
+		}
 
-			if (!settingName.Equals(property.Name, StringComparison.OrdinalIgnoreCase))
-			{
-				continue;
-			}
-
-			if (property.PropertyType == typeof(ConditionBoolean))
-			{
-				if (property.GetValue(Service.Config) is not ConditionBoolean config)
-				{
-					Svc.Chat.PrintError("Failed to read the config value.");
-					return;
-				}
-
-				if (TryConvertValue(typeof(bool), command, out var parsedBool) && parsedBool is bool boolValue)
-				{
-					config.Value = boolValue;
-				}
-				else
-				{
-					config.Value = !config.Value;
-				}
-
-				Service.Config.Save();
-				command = FormatSettingValue(config);
-
-				if (Service.Config.ShowToggledSettingInChat)
-				{
-					Svc.Chat.Print($"Changed setting {property.Name} to {command}");
-				}
-
-				return;
-			}
-
-			if (property.SetMethod is not { IsPublic: true })
-			{
-				Svc.Chat.PrintError($"Setting {property.Name} is read-only.");
-				return;
-			}
-
-			if (!TryConvertValue(property.PropertyType, command, out var convertedValue))
-			{
-				Svc.Chat.PrintError("Failed to parse the value.");
-				return;
-			}
-
-			try
-			{
-				property.SetValue(Service.Config, convertedValue);
-			}
-			catch (Exception ex)
-			{
-				Svc.Log.Warning($"Failed to set config {property.Name}: {ex.Message}");
-				Svc.Chat.PrintError($"Failed to set {property.Name}.");
-				return;
-			}
-
-			Service.Config.Save();
-			command = FormatSettingValue(convertedValue);
-
-			if (Service.Config.ShowToggledSettingInChat)
-			{
-				Svc.Chat.Print($"Changed setting {property.Name} to {command}");
-			}
-
+		if (setting == null || ConfigStore.Instance is not { } store)
+		{
+			Svc.Chat.PrintError("Couldn't find that setting in this rotation. Check the name.");
 			return;
 		}
 
-		Svc.Chat.PrintError("Couldn't find that setting in this rotation. Check the name.");
+		if (setting.Kind == ConfigSettingKind.JobChoice || setting.Kind == ConfigSettingKind.Property && setting.Property.SetMethod is not { IsPublic: true })
+		{
+			Svc.Chat.PrintError($"Setting {setting.Key} is read-only.");
+			return;
+		}
+
+		object? value;
+		if (setting.ValueType == typeof(bool) && !(TryConvertValue(typeof(bool), command, out var parsedBool) && parsedBool is bool))
+		{
+			value = !(bool)setting.Get(store.Config)!;
+		}
+		else if (setting.ValueType == typeof(bool))
+		{
+			_ = TryConvertValue(typeof(bool), command, out value);
+		}
+		else if (!TryConvertValue(setting.ValueType, command, out value))
+		{
+			Svc.Chat.PrintError("Failed to parse the value.");
+			return;
+		}
+
+		if (!store.Set(setting, value))
+		{
+			Svc.Chat.PrintError($"Failed to set {setting.Key}.");
+			return;
+		}
+
+		command = FormatSettingValue(setting.Get(store.Config));
+		if (Service.Config.ShowToggledSettingInChat)
+		{
+			Svc.Chat.Print($"Changed setting {setting.Key} to {command}");
+		}
 	}
 
 	private static bool TryConvertValue(Type type, string? command, out object? convertedValue)

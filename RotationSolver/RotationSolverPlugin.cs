@@ -23,8 +23,7 @@ namespace RotationSolver;
 public sealed class RotationSolverPlugin : IAsyncDalamudPlugin
 {
 	private readonly WindowSystem windowSystem;
-	private readonly WindowAppearanceStore windowAppearance = new();
-	private bool windowAppearancePending;
+	private readonly M3WindowAppearanceStore windowAppearance = new();
 	private bool? _lastCompactLayout;
 	private float _windowCloseTimeLeft;
 
@@ -96,6 +95,23 @@ public sealed class RotationSolverPlugin : IAsyncDalamudPlugin
 		Svc.PluginInterface.UiBuilder.OpenConfigUi += OnOpenConfigUi;
 		Svc.PluginInterface.UiBuilder.OpenMainUi += OnOpenConfigUi;
 		Svc.PluginInterface.UiBuilder.Draw += OnDraw;
+		Svc.PluginInterface.UiBuilder.Draw += UpdateConfig;
+		Svc.PluginInterface.ActivePluginsChanged += OnActivePluginsChanged;
+	}
+
+	private static void UpdateConfig() => ConfigStore.Instance?.Update(ImGui.IsAnyItemActive());
+
+	private static void OnActivePluginsChanged(IActivePluginsChangedEventArgs args)
+	{
+		if (args.Kind is not PluginListInvalidationKind.Unloaded || ConfigStore.Instance is not { } store)
+		{
+			return;
+		}
+
+		foreach (var name in args.AffectedInternalNames)
+		{
+			_ = store.ClearTemporary(name);
+		}
 	}
 
 	public async Task LoadAsync(CancellationToken cancellationToken)
@@ -108,27 +124,11 @@ public sealed class RotationSolverPlugin : IAsyncDalamudPlugin
 
 		try
 		{
-			if (File.Exists(Svc.PluginInterface.ConfigFile.FullName))
-			{
-				var json = await File.ReadAllTextAsync(Svc.PluginInterface.ConfigFile.FullName, cancellationToken);
-				var oldConfigs = JsonConvert.DeserializeObject<Configs>(json) ?? new Configs();
-
-				var newConfigs = Configs.Migrate(oldConfigs);
-				if (newConfigs.Version != Configs.CurrentVersion)
-				{
-					newConfigs = new Configs();
-				}
-				Service.Config = newConfigs;
-			}
-			else
-			{
-				Service.Config = new Configs();
-			}
+			_ = ConfigStore.Load(Svc.PluginInterface.ConfigFile);
 		}
 		catch (Exception ex)
 		{
-			PluginLog.Warning($"Failed to load config: {ex.Message}");
-			BackupUnreadableConfig();
+			PluginLog.Error($"Failed to load config: {ex}");
 			Service.Config = new Configs();
 		}
 
@@ -160,22 +160,6 @@ public sealed class RotationSolverPlugin : IAsyncDalamudPlugin
 
 			ChangeUITranslation();
 		}, cancellationToken);
-	}
-
-	private static void BackupUnreadableConfig()
-	{
-		try
-		{
-			var file = Svc.PluginInterface.ConfigFile;
-			if (File.Exists(file.FullName) && file.DirectoryName != null)
-			{
-				File.Copy(file.FullName, Path.Combine(file.DirectoryName, "RotationSolver_LoadFailed.json"), true);
-			}
-		}
-		catch (Exception ex)
-		{
-			PluginLog.Warning($"Failed to back up the unreadable config: {ex.Message}");
-		}
 	}
 
 	private static void DutyState_DutyCompleted(IDutyStateEventArgs e)
@@ -284,7 +268,7 @@ public sealed class RotationSolverPlugin : IAsyncDalamudPlugin
 		{
 			_windowCloseTimeLeft -= ImGui.GetIO().DeltaTime;
 		}
-		else if (!windowAppearancePending)
+		else if (!windowAppearance.Pending)
 		{
 			return;
 		}
@@ -309,17 +293,8 @@ public sealed class RotationSolverPlugin : IAsyncDalamudPlugin
 			_stateControlWindow?.Restore();
 		}
 
-		if (windowAppearance.Sync(windowSystem, Service.Config.WindowOpacities, Service.Config.WindowBlurs))
-		{
-			windowAppearancePending = true;
-		}
-
+		windowAppearance.Update(windowSystem, Service.Config.WindowOpacities, Service.Config.WindowBlurs, static () => Service.Config.Save());
 		windowSystem.Draw();
-		if (windowAppearancePending && !ImGui.IsAnyItemActive())
-		{
-			windowAppearancePending = false;
-			Service.Config.Save();
-		}
 	}
 
 	internal static void ChangeUITranslation()
@@ -464,8 +439,23 @@ public sealed class RotationSolverPlugin : IAsyncDalamudPlugin
 
 		ActionTracer.Shutdown();
 
-		windowAppearance.Sync(windowSystem, Service.Config.WindowOpacities, Service.Config.WindowBlurs);
-		Service.Config.Save();
+		try
+		{
+			windowAppearance.Sync(windowSystem, Service.Config.WindowOpacities, Service.Config.WindowBlurs);
+		}
+		catch (Exception ex)
+		{
+			PluginLog.Error($"Failed to sync window appearance during unload: {ex}");
+		}
+
+		try
+		{
+			ConfigStore.Instance?.Dispose();
+		}
+		catch (Exception ex)
+		{
+			PluginLog.Error($"Failed to save config during unload: {ex}");
+		}
 
 		var saveLists = OtherConfiguration.Save();
 
@@ -480,6 +470,8 @@ public sealed class RotationSolverPlugin : IAsyncDalamudPlugin
 		Svc.PluginInterface.UiBuilder.OpenConfigUi -= OnOpenConfigUi;
 		Svc.PluginInterface.UiBuilder.OpenMainUi -= OnOpenConfigUi;
 		Svc.PluginInterface.UiBuilder.Draw -= OnDraw;
+		Svc.PluginInterface.UiBuilder.Draw -= UpdateConfig;
+		Svc.PluginInterface.ActivePluginsChanged -= OnActivePluginsChanged;
 
 		Svc.DutyState.DutyStarted -= DutyState_DutyStarted;
 		Svc.DutyState.DutyWiped -= DutyState_DutyWiped;

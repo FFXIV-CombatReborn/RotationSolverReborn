@@ -136,18 +136,20 @@ internal class EnumSearch(PropertyInfo property) : Searchable(property)
 			MathF.Max(M3Widgets.ComboWidthFor(displayNames[currentIndex]), DRAG_WIDTH * Scale),
 			M3SettingRow.MaxControlWidth(RowIcon));
 
-		var row = M3SettingRow.Begin(Name, SupportingText, new Vector2(comboWidth, M3Widgets.ComboHeight),
-			leadingIcon: RowIcon);
+		var row = M3SettingRow.Begin(RowLabel, SupportingText, new Vector2(comboWidth, M3Widgets.ComboHeight),
+			labelColor: LabelColor, leadingIcon: RowIcon);
 
 		ImGui.SetCursorScreenPos(row.ControlPosition);
 		if (M3Widgets.Combo(ControlId, ref currentIndex, displayNames, comboWidth)
 			&& currentIndex >= 0 && currentIndex < enumKeys.Length)
 		{
 			Value = enumKeys[currentIndex];
+			OnUserChanged();
 		}
 
 		RowTooltip(row, "Right-click for the matching chat commands.");
 		ImGuiHelper.ReactPopupAt(row.Hovered, PopupKey, false);
+		RecordRow(row);
 		M3SettingRow.End(row);
 	}
 }

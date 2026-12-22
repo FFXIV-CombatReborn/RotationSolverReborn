@@ -28,12 +28,13 @@ internal class ColorEditSearch(PropertyInfo property) : Searchable(property)
 		var value = Value;
 		var controlSize = Vector2.One * 28f * Scale;
 
-		var row = M3SettingRow.Begin(Name, SupportingText, controlSize, leadingIcon: RowIcon);
+		var row = M3SettingRow.Begin(RowLabel, SupportingText, controlSize, labelColor: LabelColor, leadingIcon: RowIcon);
 
 		ImGui.SetCursorScreenPos(row.ControlPosition);
 		if (M3Widgets.ColorSwatch(ControlId, ref value))
 		{
 			Value = value;
+			OnUserChanged();
 		}
 
 		RowInteractions(row);

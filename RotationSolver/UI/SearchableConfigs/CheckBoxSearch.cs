@@ -21,11 +21,6 @@ internal class CheckBoxCondition(PropertyInfo property, params ISearchable[] chi
 			}
 		}
 	}
-
-	public override void ResetToDefault()
-	{
-		Condition?.ResetValue();
-	}
 }
 
 internal class CheckBoxSearchNoCondition(PropertyInfo property, params ISearchable[] children)
@@ -95,13 +90,14 @@ internal abstract class CheckBoxSearch : Searchable
 		}
 
 		var enable = Value;
-		var row = M3SettingRow.Begin(Name, SupportingText, M3Widgets.SwitchSize(),
-			leadingIcon: RowIcon, leadingTexture: texture);
+		var row = M3SettingRow.Begin(RowLabel, SupportingText, M3Widgets.SwitchSize(),
+			labelColor: LabelColor, leadingIcon: RowIcon, leadingTexture: texture);
 
 		ImGui.SetCursorScreenPos(row.ControlPosition);
 		if (M3Widgets.Switch(_switchId ??= $"##{ID}_switch", ref enable))
 		{
 			Value = enable;
+			OnUserChanged();
 		}
 
 		RowInteractions(row);

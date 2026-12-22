@@ -120,7 +120,7 @@ public class JobConfigGenerator : IIncrementalGenerator
 				propertyName,
 				string.Empty,
 				false,
-				ImmutableArray<string>.Empty,
+				[],
 				new DiagnosticSpec("RS003", variableInfo.Identifier.GetLocation(), variableName));
 		}
 
@@ -139,7 +139,10 @@ public class JobConfigGenerator : IIncrementalGenerator
 			"RotationSolver.Engine.Attributes.UnitAttribute",
 			"RotationSolver.Engine.Attributes.RangeAttribute",
 			"RotationSolver.Engine.Attributes.JobConfigAttribute",
-			"RotationSolver.Engine.Attributes.LinkDescriptionAttribute");
+			"RotationSolver.Engine.Attributes.LinkDescriptionAttribute",
+			"RotationSolver.Engine.Attributes.NodeAttribute",
+			"RotationSolver.Engine.Attributes.FormerKeysAttribute",
+			"RotationSolver.Engine.Attributes.AllowTransparencyAttribute");
 
 		return new JobConfigModel(
 			namespaceName,
@@ -189,11 +192,22 @@ public class JobConfigGenerator : IIncrementalGenerator
 			foreach (var item in items)
 			{
 				var attributeStr = item.Attributes.Length == 0 ? string.Empty : $"[{string.Join(", ", item.Attributes)}]";
-				var defaultExpr = item.CanInstantiateDefault ? $"static _ => new {item.FieldTypeDisplay}()" : $"static _ => {item.VariableName}";
 				var createExpr = item.CanInstantiateDefault ? $"new {item.FieldTypeDisplay}()" : item.VariableName;
+				var missingExpr = item.CanInstantiateDefault
+					? $"{item.VariableName}Dict.GetOrAdd(global::RotationSolver.Configuration.ConfigScope.Current, {createExpr})"
+					: item.VariableName;
 				var propertyCode = $$"""
                     [JsonProperty]
                     private global::System.Collections.Concurrent.ConcurrentDictionary<Job, {{item.FieldTypeDisplay}}> {{item.VariableName}}Dict = new();
+
+                    [JsonIgnore]
+                    internal global::System.Collections.Concurrent.ConcurrentDictionary<Job, {{item.FieldTypeDisplay}}> {{item.PropertyName}}Scopes => {{item.VariableName}}Dict;
+
+                    [JsonIgnore]
+                    internal {{item.FieldTypeDisplay}} {{item.PropertyName}}Default => {{createExpr}};
+
+                    [JsonIgnore]
+                    internal global::RotationSolver.Configuration.ConfigOverrideSlot<{{item.FieldTypeDisplay}}> {{item.PropertyName}}Override { get; } = new();
 
                     [JsonIgnore]
                     {{attributeStr}}
@@ -201,12 +215,14 @@ public class JobConfigGenerator : IIncrementalGenerator
                     {
                         get
                         {
-                            if ({{item.VariableName}}Dict.TryGetValue(DataCenter.Job, out var value)) return value;
-                            return {{item.VariableName}}Dict.GetOrAdd(DataCenter.Job, {{createExpr}});
+                            if ({{item.PropertyName}}Override.Active) return {{item.PropertyName}}Override.Value;
+                            if ({{item.VariableName}}Dict.TryGetValue(global::RotationSolver.Configuration.ConfigScope.Current, out var value)) return value;
+                            return {{missingExpr}};
                         }
                         set
                         {
-                            {{item.VariableName}}Dict[DataCenter.Job] = value;
+                            {{item.PropertyName}}Override.Active = false;
+                            {{item.VariableName}}Dict[global::RotationSolver.Configuration.ConfigScope.Current] = value;
                         }
                     }
                 """;

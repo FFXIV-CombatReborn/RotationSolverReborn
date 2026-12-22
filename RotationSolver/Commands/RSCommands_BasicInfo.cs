@@ -58,6 +58,18 @@ namespace RotationSolver.Commands
 				return;
 			}
 
+			if (command.Equals("cfg", StringComparison.OrdinalIgnoreCase) || command.StartsWith("cfg ", StringComparison.OrdinalIgnoreCase))
+			{
+				if (ConfigStore.Instance is { } store)
+				{
+					foreach (var line in ConfigCommand.Run(store, command[3..].Trim()))
+					{
+						Svc.Chat.Print(line);
+					}
+				}
+				return;
+			}
+
 			if (string.Equals(command, "cancel", StringComparison.OrdinalIgnoreCase))
 			{
 				command = "off";
