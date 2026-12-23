@@ -2,6 +2,20 @@
   "tagline": "Just minor updates til Evercold",
   "entries": [
     {
+      "version": "7.5.8.30",
+      "title": "Ground targeting on missing floors",
+      "date": "December 23, 2026",
+      "sections": [
+        {
+          "title": "Fixes",
+          "icon": "Wrench",
+          "items": [
+            "Fix for ground targeting on missing floors."
+          ]
+        }
+      ]
+    },
+    {
       "version": "7.5.8.29",
       "title": "Treasure dungeon mob order",
       "date": "December 22, 2026",

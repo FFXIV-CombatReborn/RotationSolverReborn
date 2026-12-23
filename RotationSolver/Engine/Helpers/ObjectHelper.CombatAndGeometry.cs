@@ -248,9 +248,9 @@ public static partial class ObjectHelper
 		return visible;
 	}
 
-	private static unsafe bool Raycast(Vector3 origin, Vector3 direction, float maxDistance, out Vector3 point)
+	private static unsafe bool Raycast(Vector3 origin, Vector3 direction, float maxDistance, out RaycastHit hit)
 	{
-		point = default;
+		hit = default;
 		var framework = Framework.Instance();
 		if (framework == null)
 		{
@@ -263,26 +263,33 @@ public static partial class ObjectHelper
 			return false;
 		}
 
-		RaycastHit hit;
+		RaycastHit result;
 		var materialFilter = stackalloc int[] { 0x4000, 0, 0x4000, 0 };
-		if (!module->RaycastMaterialFilter(&hit, &origin, &direction, maxDistance, 1, materialFilter))
+		if (!module->RaycastMaterialFilter(&result, &origin, &direction, maxDistance, 1, materialFilter))
 		{
 			return false;
 		}
 
-		point = hit.Point;
+		hit = result;
 		return true;
 	}
 
-	internal static Vector3 SnapToGround(Vector3 position, float above = 2.5f, float below = 6f)
+	internal static Vector3 SnapToGround(Vector3 position)
 	{
-		var origin = position + (Vector3.UnitY * above);
-		if (Raycast(origin, -Vector3.UnitY, above + below, out var ground))
+		_ = TrySnapToGround(position, out var ground);
+		return ground;
+	}
+
+	internal static bool TrySnapToGround(Vector3 position, out Vector3 ground, float above = 2.5f, float below = 6f)
+	{
+		ground = position;
+		if (!Raycast(position + (Vector3.UnitY * above), -Vector3.UnitY, above + below, out var hit))
 		{
-			position.Y = ground.Y;
+			return false;
 		}
 
-		return position;
+		ground.Y = hit.Point.Y;
+		return !Service.IsFloorDisabled(ground, hit.Material);
 	}
 
 	internal static bool CanSeePosition(Vector3 position, float playerYOffset = 2.0f, float targetYOffset = 1.0f)

@@ -28,7 +28,14 @@ internal sealed class Service : IDisposable
 	[Signature("F3 0F 10 05 ?? ?? ?? ?? 0F 2E C7", ScanType = ScanType.StaticAddress, Fallibility = Fallibility.Infallible)]
 #pragma warning disable IDE0044 // cannot be made readonly
 	private static IntPtr forceDisableMovementPtr = IntPtr.Zero;
+
+	[Signature("48 8B C2 0F B6 15 ?? ?? ?? ?? F6 C2 01 74 ?? F6 C2 02 74 ?? 48 8B D1 41 B0 01", Fallibility = Fallibility.Fallible)]
+	private static IntPtr disabledFloorSectionPtr = IntPtr.Zero;
 #pragma warning restore IDE0044
+
+	internal static unsafe bool IsFloorDisabled(Vector3 position, ulong material)
+		=> disabledFloorSectionPtr != IntPtr.Zero
+			&& ((delegate* unmanaged<Vector3*, ulong, int>)disabledFloorSectionPtr)(&position, material) >= 0;
 
 	private static unsafe int GetForceDisableMovement()
 		=> forceDisableMovementPtr == IntPtr.Zero ? 0 : *(int*)(forceDisableMovementPtr + 4);
