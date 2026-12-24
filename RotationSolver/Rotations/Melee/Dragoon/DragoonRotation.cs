@@ -128,7 +128,7 @@ public partial class DragoonRotation
 	static partial void ModifyLifeSurgePvE(ref ActionSetting setting)
 	{
 		setting.StatusProvide = [StatusID.LifeSurge];
-		setting.ActionCheck = () => !IsLastAbility(ActionID.LifeSurgePvE);
+		setting.ActionCheck = () => !IsLastAction(ActionID.LifeSurgePvE);
 		setting.IsFriendly = true;
 	}
 
