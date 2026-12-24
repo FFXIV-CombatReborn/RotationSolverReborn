@@ -112,8 +112,8 @@ public sealed class DRG_Reborn : DragoonRotation
 		if (IsBurst && InCombat && HasHostilesInRange)
 		{
 			var lsOnBigHit =
-				nextGCD.IsTheSameTo(true, HeavensThrustPvE, DrakesbanePvE) &&
-				(HasBattleLitany || LOTDTime > 0 ||
+				nextGCD.IsTheSameTo(true, FullThrustPvE, HeavensThrustPvE, DrakesbanePvE) &&
+				(HasBattleLitany || LOTDTime > 0 || !LanceChargePvE.Info.EnoughLevelAndQuest() ||
 				 LanceChargePvE.Cooldown.IsCoolingDown || BattleLitanyPvE.Cooldown.IsCoolingDown);
 
 			var lsOnAltFinishersDuringBuff =
@@ -155,7 +155,7 @@ public sealed class DRG_Reborn : DragoonRotation
 			return true;
 		}
 
-		if ((BattleLitanyPvE.EnoughLevel && HasBattleLitany) || (!BattleLitanyPvE.EnoughLevel))
+		if (HasBattleLitany || !BattleLitanyPvE.Info.EnoughLevelAndQuest())
 		{
 			if ((DragonfireDiveMoving || (!DragonfireDiveMoving && !IsMoving)) && DragonfireDivePvE.CanUse(out act))
 			{
@@ -183,7 +183,7 @@ public sealed class DRG_Reborn : DragoonRotation
 			}
 		}
 
-		if (GeirskogulPvE.Cooldown.IsCoolingDown || LOTDTime > 0)
+		if (GeirskogulPvE.Cooldown.IsCoolingDown || LOTDTime > 0 || !GeirskogulPvE.Info.EnoughLevelAndQuest())
 		{
 			if (HighJumpPvE.CanUse(out act))
 			{

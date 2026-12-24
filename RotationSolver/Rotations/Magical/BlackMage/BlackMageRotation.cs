@@ -10,7 +10,7 @@ public partial class BlackMageRotation
 	/// <inheritdoc/>
 	public override bool IsBursting()
 	{
-		if (IsEnochianActive && (StatusHelper.PlayerHasStatus(true, StatusID.LeyLines) || LeyLinesPvE.Cooldown.RecastTimeRemainOneCharge > 15f))
+		if (IsEnochianActive && (StatusHelper.PlayerHasStatus(true, StatusID.LeyLines) || (!LeyLinesPvE.Cooldown.HasOneCharge && LeyLinesPvE.Cooldown.RecastTimeRemainOneCharge > 15f)))
 		{
 			return true; // Enochian is active and Ley Lines is available or has a long enough recast time remaining that we'll skip waiting
 		}

@@ -68,6 +68,8 @@ public readonly struct ActionCooldownInfo : ICooldown
 	/// </summary>
 	public ushort MaxCharges => Math.Max(ActionManager.GetMaxCharges(_action.Info.AdjustedID, (uint)DataCenter.PlayerSyncedLevel()), (ushort)1);
 
+	private ushort FullCharges => Math.Max(ActionManager.GetMaxCharges(_action.Info.AdjustedID, 100), (ushort)1);
+
 	/// <summary>
 	/// Gets the raw recast time for one charge.
 	/// </summary>
@@ -87,7 +89,7 @@ public readonly struct ActionCooldownInfo : ICooldown
 		get
 		{
 			var oneCharge = RecastTimeOneChargeRaw;
-			if (oneCharge <= 0f || !IsCoolingDown)
+			if (oneCharge <= 0f || CurrentCharges >= MaxCharges)
 			{
 				return 0f;
 			}
@@ -274,7 +276,8 @@ public readonly struct ActionCooldownInfo : ICooldown
 
 			if (!isEmpty)
 			{
-				if (RecastTimeRemain > DataCenter.DefaultGCDRemain + (DataCenter.DefaultGCDTotal * gcdCountForAbility))
+				var unavailable = (FullCharges - MaxCharges) * RecastTimeOneChargeRaw;
+				if (RecastTimeRemain - unavailable > DataCenter.DefaultGCDRemain + (DataCenter.DefaultGCDTotal * gcdCountForAbility))
 				{
 					return false;
 				}

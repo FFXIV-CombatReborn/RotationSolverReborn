@@ -1303,12 +1303,12 @@ public sealed class BeirutaWHM : WhiteMageRotation
 	{
 		act = null;
 
-		if (HasThinAir || IsLastAction(ActionID.ThinAirPvE) || IsLastAction() != IsLastGCD())
+		var raising = MergedStatus.HasFlag(AutoStatus.Raise) || nextGCD == RaisePvE;
+		if (HasThinAir || IsLastAction(ActionID.ThinAirPvE) || (HasWeaved() && !raising))
 		{
 			return false;
 		}
 
-		var raising = MergedStatus.HasFlag(AutoStatus.Raise) || nextGCD == RaisePvE;
 		var useLastCharge =
 			ThinAirLastChargeUsage == ThinAirUsageStrategy.UseAllCharges ||
 			(ThinAirLastChargeUsage == ThinAirUsageStrategy.ReserveLastChargeForRaise && raising);

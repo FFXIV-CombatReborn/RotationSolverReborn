@@ -2,6 +2,20 @@
   "tagline": "Just minor updates til Evercold",
   "entries": [
     {
+      "version": "7.5.8.31",
+      "title": "Merry chrysler",
+      "date": "December 24, 2026",
+      "sections": [
+        {
+          "title": "Fixes",
+          "icon": "Wrench",
+          "items": [
+            "Various fixes for sub-max level behaviour and charge tracking."
+          ]
+        }
+      ]
+    },
+    {
       "version": "7.5.8.30",
       "title": "Ground targeting on missing floors",
       "date": "December 23, 2026",

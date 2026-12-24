@@ -162,12 +162,9 @@ public sealed class RDM_Reborn : RedMageRotation
 			{
 				if (!EnhancedAccelerationTrait.EnoughLevel)
 				{
-					if (HasEmbolden || !EmboldenPvE.EnoughLevel)
+					if (AccelerationPvE.CanUse(out act))
 					{
-						if (AccelerationPvE.CanUse(out act))
-						{
-							return true;
-						}
+						return true;
 					}
 				}
 

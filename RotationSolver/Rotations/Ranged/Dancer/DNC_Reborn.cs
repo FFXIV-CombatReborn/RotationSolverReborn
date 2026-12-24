@@ -85,7 +85,7 @@ public sealed class DNC_Reborn : DancerRotation
 				return true;
 			}
 			// Similar handling for Double Standard Finish when level requirement is not met
-			else if (IsLastGCD(ActionID.DoubleStandardFinishPvE) && !TechnicalStepPvE.EnoughLevel)
+			else if (IsLastGCD(ActionID.DoubleStandardFinishPvE) && !TechnicalStepPvE.Info.EnoughLevelAndQuest())
 			{
 				return true;
 			}
@@ -162,7 +162,7 @@ public sealed class DNC_Reborn : DancerRotation
 				// Check for conditions to use Flourish
 				if ((HasDevilment && HasTechnicalFinish) || ((!HasDevilment) && (!HasTechnicalFinish)))
 				{
-					if (!HasThreefoldFanDance && TechnicalStepPvE.Cooldown.IsCoolingDown && !TechnicalStepPvE.Cooldown.WillHaveOneCharge(35) && FlourishPvE.CanUse(out act))
+					if (!HasThreefoldFanDance && (!TechnicalStepPvE.Info.EnoughLevelAndQuest() || (TechnicalStepPvE.Cooldown.IsCoolingDown && !TechnicalStepPvE.Cooldown.WillHaveOneCharge(35))) && FlourishPvE.CanUse(out act))
 					{
 						return true;
 					}
@@ -400,6 +400,11 @@ public sealed class DNC_Reborn : DancerRotation
 			return true;
 		}
 
+		if (HasLastDance && shouldUseLastDance && Esprit > 90)
+		{
+			return false;
+		}
+
 		// Check for hostiles in range and technical step conditions
 		if (!HasHostilesInRange)
 		{
@@ -466,7 +471,7 @@ public sealed class DNC_Reborn : DancerRotation
 		// Check for Standard Step if targets are in range or status is about to end.
 		if (HasStandardStep && CompletedSteps == 2 &&
 			(areDanceTargetsInRange || StatusHelper.PlayerWillStatusEnd(1f, true, StatusID.StandardStep)) &&
-			DoubleStandardFinishPvE.CanUse(out act, skipAoeCheck: true))
+			DoubleStandardFinishPvE.CanUse(out act, skipAoeCheck: true, skipStatusProvideCheck: true))
 		{
 			return true;
 		}

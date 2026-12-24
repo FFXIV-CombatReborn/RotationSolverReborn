@@ -139,12 +139,12 @@ public sealed class PLD_Reborn : PaladinRotation
 				return true;
 			}
 
-			if (!AtonementPvE.EnoughLevel && nextGCD.IsTheSameTo(true, RoyalAuthorityPvE, ProminencePvE) && FightOrFlightPvE.CanUse(out act))
+			if (!AtonementPvE.EnoughLevel && nextGCD.IsTheSameTo(true, RoyalAuthorityPvE, RageOfHalonePvE, ProminencePvE) && FightOrFlightPvE.CanUse(out act))
 			{
 				return true;
 			}
 
-			if (AtonementPvE.EnoughLevel && (StatusHelper.PlayerHasStatus(true, StatusID.AtonementReady, StatusID.SepulchreReady, StatusID.SupplicationReady, StatusID.DivineMight) || IsLastAction(true, RoyalAuthorityPvE)) && FightOrFlightPvE.CanUse(out act))
+			if (AtonementPvE.EnoughLevel && (StatusHelper.PlayerHasStatus(true, StatusID.AtonementReady, StatusID.SepulchreReady, StatusID.SupplicationReady, StatusID.DivineMight) || IsLastAction(true, RoyalAuthorityPvE, RageOfHalonePvE)) && FightOrFlightPvE.CanUse(out act))
 			{
 				return true;
 			}
