@@ -59,7 +59,19 @@ public readonly struct ActionCooldownInfo : ICooldown
 		get
 		{
 			var actionManager = ActionManager.Instance();
-			return actionManager == null ? (ushort)0 : (ushort)actionManager->GetCurrentCharges(_action.Info.AdjustedID);
+			if (actionManager == null)
+			{
+				return 0;
+			}
+
+			var fullCharges = FullCharges;
+			if (fullCharges > 1 && MaxCharges == 1)
+			{
+				var detail = CoolDownDetail;
+				return detail != null && detail->IsActive && detail->Elapsed < detail->Total / fullCharges ? (ushort)0 : (ushort)1;
+			}
+
+			return (ushort)actionManager->GetCurrentCharges(_action.Info.AdjustedID);
 		}
 	}
 
