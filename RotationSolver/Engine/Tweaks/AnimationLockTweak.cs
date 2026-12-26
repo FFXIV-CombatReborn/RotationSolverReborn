@@ -91,7 +91,7 @@ public sealed unsafe class AnimationLockTweak
 			return;
 		}
 
-		if (packetOriginalAnimLock == packetModifiedAnimLock && (packetOriginalAnimLock % 0.01f) is <= 0.0005f or >= 0.0095f)
+		if (packetOriginalAnimLock == packetModifiedAnimLock && packetOriginalAnimLock == gameCurrAnimLock && (packetOriginalAnimLock % 0.01f) is <= 0.0005f or >= 0.0095f)
 		{
 			return;
 		}
