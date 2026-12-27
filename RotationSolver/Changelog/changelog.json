@@ -2,6 +2,20 @@
   "tagline": "Just minor updates til Evercold",
   "entries": [
     {
+      "version": "7.5.8.34",
+      "title": "Font loading fix",
+      "date": "December 27, 2026",
+      "sections": [
+        {
+          "title": "Fixes",
+          "icon": "Wrench",
+          "items": [
+            "Fixed a freeze, rising memory use and crash while loading fonts, mainly on Chinese clients."
+          ]
+        }
+      ]
+    },
+    {
       "version": "7.5.8.31",
       "title": "Merry chrysler",
       "date": "December 24, 2026",
