@@ -32,13 +32,5 @@ https://raw.githubusercontent.com/FFXIV-CombatReborn/CombatRebornRepo/main/plugi
 Following these steps, you should be able to see all contained plugins in the Available Plugins tab in the Dalamud Plugin Installer.
 No Plugins will be installed, you have just made them available. You can now select which of these plugins you actually want to install.
 
-## Links
-
-The rotations definitions are [here](https://github.com/FFXIV-CombatReborn/RotationSolverReborn/tree/main/RotationSolver/RebornRotations).
-
-## Latest version of RSR for each FFXIV version
-7.41
-https://github.com/FFXIV-CombatReborn/RotationSolverReborn/releases/tag/7.4.1.10
-
-7.45
-https://github.com/FFXIV-CombatReborn/RotationSolverReborn/releases/tag/7.4.5.35
+## Other Languages
+- Multi-language support is available through Crowdin. If you want to help translate Rotation Solver Reborn into your language, please visit [Crowdin](https://crowdin.com/project/rotation-solver-reborn/).
