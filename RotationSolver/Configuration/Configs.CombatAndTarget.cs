@@ -240,12 +240,6 @@ internal partial class Configs
 	Parent = nameof(UsePhoenixDown))]
 	private static readonly bool _usePhoenixDownHealerLogic = true;
 
-	[Node("target")]
-	[ConditionBool, UI("Use AoE on marked targets",
-	Description = "AoE actions may hit targets with attack markers.",
-	Parent = nameof(ChooseAttackMark))]
-	private static readonly bool _canAttackMarkAOE = true;
-
 	[Node("ui.hotbars")]
 	[ConditionBool, UI("Teaching mode",
 		Description = "Highlights the action RSR would use next on your hotbars.",
@@ -345,15 +339,15 @@ internal partial class Configs
 	private static readonly bool _dispelAll = false;
 
 	[Node("debug")]
-	[ConditionBool, UI("Debug mode", Filter = Debug)]
+	[ConditionBool, NotLocalized, UI("Debug mode", Filter = Debug)]
 	private static readonly bool _inDebug = false;
 
 	[Node("debug")]
-	[ConditionBool, UI("Enable the action tracer (only at a developer's request)", Filter = Debug)]
+	[ConditionBool, NotLocalized, UI("Enable the action tracer (only at a developer's request)", Filter = Debug)]
 	private static readonly bool _enableActionTracer = false;
 
 	[Node("debug")]
-	[ConditionBool, UI("Mirror tracer output to the Dalamud log",
+	[ConditionBool, NotLocalized, UI("Mirror tracer output to the Dalamud log",
 		Parent = nameof(EnableActionTracer))]
 	private static readonly bool _traceMirrorToPluginLog = false;
 

@@ -2,53 +2,17 @@
 {
 	internal enum UiString
 	{
-		[Description("The condition value you chose. Click to modify.")]
-		ConfigWindow_ConditionSetDesc,
-
-		[Description("Condition Value")]
-		ConfigWindow_ConditionSet,
-
-		[Description("Action Condition")]
-		ConfigWindow_ActionSet,
-
-		[Description("Trait Condition")]
-		ConfigWindow_TraitSet,
-
-		[Description("Target Condition")]
-		ConfigWindow_TargetSet,
-
-		[Description("Rotation Condition")]
-		ConfigWindow_RotationSet,
-
-		[Description("Named Condition")]
-		ConfigWindow_NamedSet,
-
-		[Description("Territory Condition")]
-		ConfigWindow_Territoryset,
-
 		[Description("No rotations loaded.")]
 		ConfigWindow_NoRotation,
-
-		[Description("Current duty logic.")]
-		ConfigWindow_DutyRotationDesc,
 
 		[Description("Remove")]
 		ConfigWindow_List_Remove,
 
-		[Description("Load from folder")]
-		ActionSequencer_Load,
-
 		[Description("Reads PvE combat every frame and picks the best next action.")]
 		ConfigWindow_About_Punchline,
 
-		[Description("Invalid Rotation! \nPlease update to the latest version or contact {0}!")]
-		ConfigWindow_Rotation_InvalidRotation,
-
 		[Description("Click to switch rotations")]
 		ConfigWindow_Helper_SwitchRotation,
-
-		[Description("Search Result")]
-		ConfigWindow_Search_Result,
 
 		[Description("Health thresholds")]
 		ConfigWindow_HealingThresholds,
@@ -71,20 +35,8 @@
 		[Description("Compatibility")]
 		ConfigWindow_About_Compatibility,
 
-		[Description("Supporters")]
-		ConfigWindow_About_Supporters,
-
 		[Description("Links")]
 		ConfigWindow_About_Links,
-
-		[Description("System Warnings")]
-		ConfigWindow_About_Warnings,
-
-		[Description("Warning Message")]
-		ConfigWindow_About_Warnings_Warning,
-
-		[Description("Warning Time")]
-		ConfigWindow_About_Warnings_Time,
 
 		[Description("Rotation Solver chooses targets and clicks actions, so any plugin that changes either of these affects its decisions.\n\nThese plugins have caused compatibility issues before, though not in every version:")]
 		ConfigWindow_About_Compatibility_Description,
@@ -146,29 +98,11 @@
 		[Description("Check the statuses this action needs")]
 		ConfigWindow_Actions_CheckStatus,
 
-		[Description("Should this action check targets needed status effects")]
-		ConfigWindow_Actions_CheckTargetStatus,
-
 		[Description("GCDs left on the DoT or status when it is reapplied")]
 		ConfigWindow_Actions_GcdCount,
 
 		[Description("HP threshold for automatic healing (healing actions only)")]
 		ConfigWindow_Actions_HealRatio,
-
-		[Description("Forced Conditions have higher priority. If Forced Conditions are met, Disabled Conditions will be ignored.")]
-		ConfigWindow_Actions_ConditionDescription,
-
-		[Description("Forced Condition (Unsupported)")]
-		ConfigWindow_Actions_ForcedConditionSet,
-
-		[Description("Conditions for forced automatic use of action")]
-		ConfigWindow_Actions_ForcedConditionSet_Description,
-
-		[Description("Disabled Condition (Unsupported)")]
-		ConfigWindow_Actions_DisabledConditionSet,
-
-		[Description("Conditions that disable automatic use of an action")]
-		ConfigWindow_Actions_DisabledConditionSet_Description,
 
 		[Description("Lists that tell RSR how to react to certain statuses, actions and areas.")]
 		ConfigWindow_List_Description,
@@ -272,15 +206,6 @@
 		[Description("Add beneficial AoE location")]
 		ConfigWindow_List_AddPosition,
 
-		[Description("Ability")]
-		ActionAbility,
-
-		[Description("Friendly")]
-		ActionFriendly,
-
-		[Description("Attack")]
-		ActionAttack,
-
 		[Description("Normal Targets")]
 		NormalTargets,
 
@@ -299,12 +224,6 @@
 		[Description("HP threshold for single-target healing GCDs")]
 		HpSingleGcd,
 
-		[Description("No Move")]
-		InfoWindowNoMove,
-
-		[Description("Move")]
-		InfoWindowMove,
-
 		[Description("Setting Search")]
 		ConfigWindow_Searching,
 
@@ -314,47 +233,14 @@
 		[Description("Auto Switch")]
 		ConfigWindow_Basic_AutoSwitch,
 
-		[Description("Named Conditions")]
-		ConfigWindow_Basic_NamedConditions,
-
 		[Description("Commands")]
 		ConfigWindow_Basic_Commands,
-
-		[Description("The animation lock time for individual actions. For example, 0.6s.")]
-		ConfigWindow_Basic_AnimationLockTime,
-
-		[Description("The clicking duration - RSR will try to click at this moment.")]
-		ConfigWindow_Basic_ClickingDuration,
-
-		[Description("The ideal click time")]
-		ConfigWindow_Basic_IdealClickingTime,
-
-		[Description("The actual click time")]
-		ConfigWindow_Basic_RealClickingTime,
-
-		[Description("Auto turn-off conditions")]
-		ConfigWindow_Basic_SwitchCancelConditionSet,
-
-		[Description("Auto manual mode conditions")]
-		ConfigWindow_Basic_SwitchManualConditionSet,
-
-		[Description("Auto automatic mode conditions")]
-		ConfigWindow_Basic_SwitchAutoConditionSet,
-
-		[Description("Condition Name")]
-		ConfigWindow_Condition_ConditionName,
 
 		[Description("Information")]
 		ConfigWindow_UI_Information,
 
 		[Description("Customize UI")]
 		ConfigWindow_UI_Customize,
-
-		[Description("Overlay")]
-		ConfigWindow_UI_Overlay,
-
-		[Description("Windows")]
-		ConfigWindow_UI_Windows,
 
 		[Description("Hotbars")]
 		ConfigWindow_UI_Hotbars,
@@ -391,45 +277,6 @@
 
 		[Description("When and how RSR should raise dead party members")]
 		ConfigWindow_Auto_RaiseCondition_Description,
-
-		[Description("Custom State Condition (Unsupported)")]
-		ConfigWindow_Auto_StateCondition,
-
-		[Description("Heal Area Forced Condition")]
-		ConfigWindow_Auto_HealAreaConditionSet,
-
-		[Description("Heal Single Forced Condition")]
-		ConfigWindow_Auto_HealSingleConditionSet,
-
-		[Description("Defense Area Forced Condition")]
-		ConfigWindow_Auto_DefenseAreaConditionSet,
-
-		[Description("Defense Single Forced Condition")]
-		ConfigWindow_Auto_DefenseSingleConditionSet,
-
-		[Description("Dispel/Stance/Positional Forced Condition")]
-		ConfigWindow_Auto_DispelStancePositionalConditionSet,
-
-		[Description("Raise/Shirk Forced Condition")]
-		ConfigWindow_Auto_RaiseShirkConditionSet,
-
-		[Description("Move Forward Forced Condition")]
-		ConfigWindow_Auto_MoveForwardConditionSet,
-
-		[Description("Move Back Forced Condition")]
-		ConfigWindow_Auto_MoveBackConditionSet,
-
-		[Description("Anti-Knockback Forced Condition")]
-		ConfigWindow_Auto_AntiKnockbackConditionSet,
-
-		[Description("Speed Forced Condition")]
-		ConfigWindow_Auto_SpeedConditionSet,
-
-		[Description("No Casting Condition Set")]
-		ConfigWindow_Auto_NoCastingConditionSet,
-
-		[Description("Changes how RSR uses actions")]
-		ConfigWindow_Auto_ActionCondition_Description,
 
 		[Description("Configuration")]
 		ConfigWindow_Target_Config,
@@ -479,15 +326,6 @@
 		[Description("Delete Event")]
 		ConfigWindow_Events_RemoveEvent,
 
-		[Description("Click to reverse it.\nReversed: {0}")]
-		ActionSequencer_NotDescription,
-
-		[Description("Member Name")]
-		ConfigWindow_Actions_MemberName,
-
-		[Description("Rotation is null. Please log in or switch jobs!")]
-		ConfigWindow_Condition_RotationNullWarning,
-
 		[Description("Ultimate")]
 		ConfigWindow_Duty_Ultimate,
 
@@ -527,45 +365,6 @@
 		[Description("Crucible of the Unbroken")]
 		ConfigWindow_Duty_CrucibleOfTheUnbroken,
 
-		[Description("Delay its transition to true")]
-		ActionSequencer_Delay_Description,
-
-		[Description("Delay its transition")]
-		ActionSequencer_Offset_Description,
-
-		[Description("Sufficient Level")]
-		ActionConditionType_EnoughLevel,
-
-		[Description("Time Offset")]
-		ActionSequencer_TimeOffset,
-
-		[Description("Charges")]
-		ActionSequencer_Charges,
-
-		[Description("Original")]
-		ActionSequencer_Original,
-
-		[Description("Adjusted")]
-		ActionSequencer_Adjusted,
-
-		[Description("{0}'s target")]
-		ActionSequencer_ActionTarget,
-
-		[Description("From All")]
-		ActionSequencer_StatusAll,
-
-		[Description("From Self")]
-		ActionSequencer_StatusSelf,
-
-		[Description("You should not use this, as this target isn't the action's target. Try selecting it from the action instead.")]
-		ConfigWindow_Condition_TargetWarning,
-
-		[Description("Territory Name")]
-		ConfigWindow_Condition_TerritoryName,
-
-		[Description("Duty Name")]
-		ConfigWindow_Condition_DutyName,
-
 		[Description("Keep your mitigation and shield cooldowns on your own keybinds in case RSR fails at a crucial moment in {0}.")]
 		HighEndWarning,
 
@@ -584,86 +383,8 @@
 		[Description("Action Name")]
 		ConfigWindow_Events_ActionName,
 
-		[Description("Modify {0} to {1}")]
-		CommandsChangeSettingsValue,
-
-		[Description("Failed to find the config in this rotation. Please check it.")]
-		CommandsCannotFindConfig,
-
-		[Description("Will use it within {0}s")]
-		CommandsInsertAction,
-
 		[Description("Cannot find the action. Please check the action name.")]
 		CommandsInsertActionFailure,
-
-		[Description("Failed to get both value and config from string. Please make sure you provide both a config option and value.")]
-		CommandsMissingArgument,
-
-		[Description("Start")]
-		SpecialCommandType_Start,
-
-		[Description("Cancel")]
-		SpecialCommandType_Cancel,
-
-		[Description("Heal Area")]
-		SpecialCommandType_HealArea,
-
-		[Description("Heal Single")]
-		SpecialCommandType_HealSingle,
-
-		[Description("Defense Area")]
-		SpecialCommandType_DefenseArea,
-
-		[Description("Defense Single")]
-		SpecialCommandType_DefenseSingle,
-
-		[Description("Tank Stance")]
-		SpecialCommandType_TankStance,
-
-		[Description("Dispel")]
-		SpecialCommandType_Dispel,
-
-		[Description("Positional")]
-		SpecialCommandType_Positional,
-
-		[Description("Shirk")]
-		SpecialCommandType_Shirk,
-
-		[Description("Raise")]
-		SpecialCommandType_Raise,
-
-		[Description("Move Forward")]
-		SpecialCommandType_MoveForward,
-
-		[Description("Move Back")]
-		SpecialCommandType_MoveBack,
-
-		[Description("Anti-Knockback")]
-		SpecialCommandType_AntiKnockback,
-
-		[Description("Burst")]
-		SpecialCommandType_Burst,
-
-		[Description("End Special")]
-		SpecialCommandType_EndSpecial,
-
-		[Description("Speed")]
-		SpecialCommandType_Speed,
-
-		[Description("Limit Break")]
-		SpecialCommandType_LimitBreak,
-
-		[Description("No Casting")]
-		SpecialCommandType_NoCasting,
-
-		[Description("Auto Target")]
-		SpecialCommandType_Smart,
-
-		[Description("Manual Target")]
-		SpecialCommandType_Manual,
-
-		[Description("Off")]
-		SpecialCommandType_Off,
 
 		[Description("Open config window")]
 		Commands_Rotation,
@@ -677,23 +398,8 @@
 		[Description("Rotation Solver Reborn Settings v")]
 		ConfigWindowHeader,
 
-		[Description("This config is job-specific")]
-		JobConfigTip,
-
 		[Description("This option is unavailable with your current job\n \nRoles or jobs needed:\n{0}")]
 		NotInJob,
-
-		[Description("Welcome to Rotation Solver Reborn!")]
-		WelcomeWindow_Header,
-
-		[Description("Here's what you missed since you were last here")]
-		WelcomeWindow_WelcomeBack,
-
-		[Description("It looks like you might be new here! Let's get you started!")]
-		WelcomeWindow_Welcome,
-
-		[Description("Recent Changes:")]
-		WelcomeWindow_Changelog,
 
 		[Description("Reset all plugin settings?")]
 		ConfigWindow_Reset_Title,

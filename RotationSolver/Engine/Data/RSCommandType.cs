@@ -80,7 +80,7 @@ public enum SpecialCommandType : byte
 	/// <summary>
 	/// Open a window to use limit break.
 	/// </summary>
-	[Description("Start a timed window for limit break.")]
+	[Description("Start a timed window for limit break."), NotLocalized]
 	LimitBreak,
 
 	/// <summary>
@@ -92,7 +92,7 @@ public enum SpecialCommandType : byte
 	/// <summary>
 	/// Intercepting action.
 	/// </summary>
-	[Description("Shown while RSR is intercepting an action.")]
+	[Description("Shown while RSR is intercepting an action."), NotLocalized]
 	Intercepting,
 }
 
@@ -129,19 +129,19 @@ public enum StateCommandType : byte
 	/// <summary>
 	/// 
 	/// </summary>
-	[Description("This mode is managed by the AutoDuty plugin.")]
+	[Description("This mode is managed by the AutoDuty plugin."), NotLocalized]
 	AutoDuty,
 
 	/// <summary>
 	/// 
 	/// </summary>
-	[Description("This mode is managed by Henchman, or any other plugin that needs RSR to run the rotation without targeting.")]
+	[Description("This mode is managed by Henchman, or any other plugin that needs RSR to run the rotation without targeting."), NotLocalized]
 	Henched,
 
 	/// <summary>
 	/// 
 	/// </summary>
-	[Description("Optional mode for PvP-specific activities.")]
+	[Description("Optional mode for PvP-specific activities."), NotLocalized]
 	PvP,
 }
 
@@ -173,31 +173,31 @@ public enum OtherCommandType : byte
 	/// <summary>
 	/// Open the settings.
 	/// </summary>
-	[Description("Open the settings.")]
+	[Description("Open the settings."), NotLocalized]
 	Settings,
 
 	/// <summary>
 	/// Open the rotations.
 	/// </summary>
-	[Description("Open the rotations.")]
+	[Description("Open the rotations."), NotLocalized]
 	Rotations,
 
 	/// <summary>
 	/// Open the rotations.
 	/// </summary>
-	[Description("Open the duty rotations.")]
+	[Description("Open the duty rotations."), NotLocalized]
 	DutyRotations,
 
 	/// <summary>
 	/// Perform the actions.
 	/// </summary>
-	[Description("Use an action within the given seconds, e.g. \"Cure II-5\". End it with a macro target such as <t>, <f>, <mo> or <2>, or a targeting type such as <LowHP> or <Big>, to choose who it's used on.")]
+	[Description("Use an action within the given seconds, e.g. \"Cure II-5\". End it with a macro target such as <t>, <f>, <mo> or <2>, or a targeting type such as <LowHP> or <Big>, to choose who it's used on."), NotLocalized]
 	DoActions,
 
 	/// <summary>
 	/// Toggle the actions.
 	/// </summary>
-	[Description("Toggle the actions.")]
+	[Description("Toggle the actions."), NotLocalized]
 	ToggleActions,
 
 	/// <summary>
