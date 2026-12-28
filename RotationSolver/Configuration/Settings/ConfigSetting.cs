@@ -288,8 +288,13 @@ internal static class ConfigSchema
 
 	public static ConfigSetting? ForProperty(string name) => ByProperty.GetValueOrDefault(name);
 
-	public static ConfigSetting? FindPath(string path)
+	public static ConfigSetting? FindPath(string? path)
 	{
+		if (path == null)
+		{
+			return null;
+		}
+
 		var dot = path.LastIndexOf('.');
 		if (dot <= 0)
 		{

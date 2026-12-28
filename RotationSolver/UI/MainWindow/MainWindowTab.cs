@@ -47,7 +47,7 @@ internal enum MainWindowTab : byte
 	[Description("Events, backups and tweaks.")]
 	Extra,
 
-	[Description("Debug options for developers and rotation writers (disable when not in use).")]
+	[Description("Debug options for developers and rotation writers (disable when not in use)."), NotLocalized]
 	Debug,
 
 	[Description("AutoDuty settings and status.")]
