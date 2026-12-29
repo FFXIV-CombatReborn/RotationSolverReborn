@@ -413,7 +413,7 @@ public sealed class BLU_Reborn : BlueMageRotation
 			}
 		}
 
-		if (TripleTridentPvE.Info.IsOnSlot && (TripleTridentPvE.Cooldown.HasOneCharge || TripleTridentPvE.Cooldown.WillHaveOneChargeGCD(1)) && IsLastGCD(false, TinglePvE))
+		if (TripleTridentPvE.Info.IsOnSlot && (TripleTridentPvE.Cooldown.HasOneCharge || TripleTridentPvE.Cooldown.WillHaveOneChargeGCD(1)) && !IsLastGCD(false, TinglePvE) && NumberOfHostilesInRangeOf(3) > 0)
 		{
 			if (TinglePvE.CanUse(out act))
 			{

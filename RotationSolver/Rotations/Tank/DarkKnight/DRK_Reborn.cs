@@ -269,7 +269,7 @@ public sealed class DRK_Reborn : DarkKnightRotation
 
 		if (CheckDarkSide)
 		{
-			if (FloodOfDarknessPvE.CanUse(out act))
+			if (FloodOfDarknessPvE.CanUse(out act, skipAoeCheck: !EdgeOfDarknessPvE.Info.EnoughLevelAndQuest()))
 			{
 				return true;
 			}
@@ -290,7 +290,8 @@ public sealed class DRK_Reborn : DarkKnightRotation
 			return true;
 		}
 
-		if (NumberOfHostilesInRange >= 3 && AbyssalDrainPvE.CanUse(out act))
+		var noCarveAndSpit = !CarveAndSpitPvE.Info.EnoughLevelAndQuest();
+		if ((noCarveAndSpit || NumberOfHostilesInRange >= 3) && AbyssalDrainPvE.CanUse(out act, skipAoeCheck: noCarveAndSpit))
 		{
 			return true;
 		}
@@ -416,7 +417,10 @@ public sealed class DRK_Reborn : DarkKnightRotation
 	public override bool CanHealSingleAbility => false;
 
 	// Determines if currently in a burst phase based on cooldowns of key abilities.
-	private bool InTwoMIsBurst => BloodWeaponPvE.Cooldown.IsCoolingDown && DeliriumPvE.Cooldown.IsCoolingDown && ((LivingShadowPvE.Cooldown.IsCoolingDown && !LivingShadowPvE.Cooldown.ElapsedAfter(15)) || !LivingShadowPvE.EnoughLevel);
+	private bool InTwoMIsBurst => BloodWeaponPvE.Cooldown.IsCoolingDown && DeliriumPvE.Cooldown.IsCoolingDown
+		&& (LivingShadowPvE.EnoughLevel
+			? LivingShadowPvE.Cooldown.IsCoolingDown && !LivingShadowPvE.Cooldown.ElapsedAfter(15)
+			: !DeliriumPvE.Cooldown.ElapsedAfter(15));
 
 	// Manages DarkSide ability based on several conditions.
 	private bool CheckDarkSide
@@ -433,7 +437,7 @@ public sealed class DRK_Reborn : DarkKnightRotation
 				return true;
 			}
 
-			if (InTwoMIsBurst && BloodWeaponPvE.Cooldown.IsCoolingDown && LivingShadowPvE.Cooldown.IsCoolingDown && SaltedEarthPvE.Cooldown.IsCoolingDown && ShadowbringerPvE.Cooldown.CurrentCharges == 0 && CarveAndSpitPvE.Cooldown.IsCoolingDown
+			if (InTwoMIsBurst && SaltedEarthPvE.Cooldown.IsCoolingDown && (!ShadowbringerPvE.EnoughLevel || ShadowbringerPvE.Cooldown.CurrentCharges == 0) && CarveAndSpitPvE.Cooldown.IsCoolingDown
 				&& (!TheBlackestNight || CurrentMp >= 6000))
 			{
 				return true;

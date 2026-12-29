@@ -374,13 +374,18 @@ public sealed class GNB_Reborn : GunbreakerRotation
 	#endregion
 
 	#region GCD Logic
+	private bool SpendCartridge(out IAction? act)
+	{
+		return (!InGnashingFang && !InReignCombo && FatedCirclePvE.CanUse(out act)) || BurstStrikePvE.CanUse(out act);
+	}
+
 	protected override bool GeneralGCD(out IAction? act)
 	{
 		if (BurstStrikePvE.CanUse(out act))
 		{
 			if (IsAmmoCapped && BloodfestPvE.EnoughLevel && NoMercyPvE.Cooldown.WillHaveOneChargeGCD(1))
 			{
-				return true;
+				return SpendCartridge(out act);
 			}
 		}
 
@@ -454,7 +459,7 @@ public sealed class GNB_Reborn : GunbreakerRotation
 			{
 				if (StatusHelper.PlayerWillStatusEndGCD(OvercappedAmmo(), 0, true, StatusID.Bloodfest))
 				{
-					return true;
+					return SpendCartridge(out act);
 				}
 			}
 
@@ -470,10 +475,12 @@ public sealed class GNB_Reborn : GunbreakerRotation
 				// - Last GCD was Brutal Shell
 				// - Ready to Reign and last combo action was Keen Edge
 				// - Gnashing Fang is available and No Mercy is active
-				(IsAmmoCapped && (IsLastGCD(ActionID.BrutalShellPvE) || (HasReadyToReign && IsLastComboAction(false, KeenEdgePvE)) || (GnashingFangPvE.EnoughLevel && HasNoMercy)))
+				(IsAmmoCapped && (IsLastGCD(ActionID.BrutalShellPvE) || (HasReadyToReign && IsLastComboAction(false, KeenEdgePvE)) || (GnashingFangPvE.EnoughLevel && HasNoMercy))) ||
+
+				(IsAmmoCapped && !FatedCirclePvE.EnoughLevel && NumberOfHostilesInRange <= 3 && IsLastComboAction(false, DemonSlicePvE))
 				)
 			{
-				return true;
+				return SpendCartridge(out act);
 			}
 		}
 

@@ -333,6 +333,10 @@ public sealed class SMN_Reborn : SummonerRotation
 			{
 				return true;
 			}
+			if (EnergyDrainPvE.Cooldown.WillHaveOneChargeGCD(2))
+			{
+				return true;
+			}
 		}
 
 		if (NecrotizePvE.CanUse(out act))

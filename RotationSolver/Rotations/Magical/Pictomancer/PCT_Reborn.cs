@@ -437,7 +437,7 @@ public sealed class PCT_Reborn : PictomancerRotation
 		}
 
 		//white paint over cap protection
-		if (Paint == HolyCometMax && !HasStarryMuse && (UseCapCometHoly || UseCapCometOnly))
+		if (Paint >= HolyCometMax && !HasStarryMuse && (UseCapCometHoly || UseCapCometOnly))
 		{
 			if (CometInBlackPvE.CanUse(out act))
 			{

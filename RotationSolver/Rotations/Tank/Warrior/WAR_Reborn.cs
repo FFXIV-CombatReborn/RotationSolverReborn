@@ -180,7 +180,7 @@ public sealed class WAR_Reborn : WarriorRotation
 			}
 		}
 
-		if (Player?.GetHealthRatio() < ThrillOfBattleHeal)
+		if (InCombat && Player?.GetHealthRatio() < ThrillOfBattleHeal)
 		{
 			if (ThrillOfBattlePvE.CanUse(out act))
 			{

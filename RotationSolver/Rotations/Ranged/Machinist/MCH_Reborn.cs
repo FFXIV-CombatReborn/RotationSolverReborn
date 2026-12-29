@@ -158,16 +158,19 @@ public sealed class MCH_Reborn : MachinistRotation
 			return base.AttackAbility(nextGCD, out act);
 		}
 
+		var spreadReassembleCount = !DrillPvE.Info.EnoughLevelAndQuest() || (BioblasterPvE.EnoughLevel && !AirAnchorPvE.EnoughLevel) ? 3
+			: SpreadShotMasteryTrait.EnoughLevel ? 4 : 5;
+
 		// Reassemble Logic
 		// Check next GCD action and conditions for Reassemble.
 		var isReassembleUsable =
 			//Reassemble current # of charges and double proc protection
 			ReassemblePvE.Cooldown.CurrentCharges > 0 && !HasReassembled &&
 			(nextGCD.IsTheSameTo(true, [ChainSawPvE, ExcavatorPvE])
-			|| (!ChainSawPvE.EnoughLevel && nextGCD.IsTheSameTo(true, SpreadShotPvE) && ((IBaseAction)nextGCD).Target.AffectedTargets.Length >= (SpreadShotMasteryTrait.EnoughLevel ? 4 : 5))
+			|| (!ChainSawPvE.EnoughLevel && nextGCD.IsTheSameTo(true, SpreadShotPvE) && ((IBaseAction)nextGCD).Target.AffectedTargets.Length >= spreadReassembleCount)
 			|| nextGCD.IsTheSameTo(false, [AirAnchorPvE])
 			|| (!ChainSawPvE.EnoughLevel && nextGCD.IsTheSameTo(true, DrillPvE))
-			|| (!DrillPvE.EnoughLevel && nextGCD.IsTheSameTo(true, CleanShotPvE))
+			|| (!DrillPvE.Info.EnoughLevelAndQuest() && nextGCD.IsTheSameTo(true, CleanShotPvE))
 			|| (!CleanShotPvE.EnoughLevel && nextGCD.IsTheSameTo(false, HotShotPvE)));
 		// Attempt to use Reassemble if it's ready
 		if (isReassembleUsable)
@@ -335,7 +338,7 @@ public sealed class MCH_Reborn : MachinistRotation
 		}
 
 		// Overheated AOE
-		if (AutoCrossbowPvE.CanUse(out act))
+		if (AutoCrossbowPvE.CanUse(out act) && (!CheckmatePvE.EnoughLevel || AutoCrossbowPvE.Target.AffectedTargets.Length >= 5))
 		{
 			return true;
 		}
@@ -350,7 +353,7 @@ public sealed class MCH_Reborn : MachinistRotation
 			return true;
 		}
 
-		if (IsLastAction(false, HyperchargePvE) && HeatBlastPvE.EnoughLevel)
+		if (IsLastAction(false, HyperchargePvE) && HeatBlastPvE.Info.EnoughLevelAndQuest())
 		{
 			return base.GeneralGCD(out act);
 		}
@@ -494,7 +497,7 @@ public sealed class MCH_Reborn : MachinistRotation
 			(!AirAnchorPvE.EnoughLevel && HotShotPvE.EnoughLevel && HotShotPvE.Cooldown.WillHaveOneCharge(REST_TIME))
 			||
 			// Drill Charge Detection
-			(DrillPvE.EnoughLevel && DrillPvE.Cooldown.WillHaveXCharges(DrillPvE.Cooldown.MaxCharges, REST_TIME))
+			(DrillPvE.Info.EnoughLevelAndQuest() && DrillPvE.Cooldown.WillHaveXCharges(DrillPvE.Cooldown.MaxCharges, REST_TIME))
 			||
 			// Chainsaw Charge Detection
 			(ChainSawPvE.EnoughLevel && ChainSawPvE.Cooldown.WillHaveOneCharge(REST_TIME))))

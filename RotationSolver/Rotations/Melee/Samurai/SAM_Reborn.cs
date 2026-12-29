@@ -111,15 +111,19 @@ public sealed class SAM_Reborn : SamuraiRotation
 		var isTargetBoss = CurrentTarget?.IsBossFromTTK() ?? false;
 		var isTargetDying = CurrentTarget?.IsDying() ?? false;
 
+		var higanbanaSettled = (HiganbanaTargets && NumberOfAllHostilesInRange >= 2)
+			|| CurrentTarget?.GetTTK() < HiganbanaPvE.Config.TimeToKill
+			|| ((CurrentTarget?.HasStatus(true, StatusID.Higanbana) ?? false) && !(CurrentTarget?.WillStatusEndGCD(HiganbanaPvE.Config.StatusRefreshGcdCount, 0, true, StatusID.Higanbana) ?? false));
+
 		if (MeikyoShisuiPvE.CanUse(out act, usedUp: !EnhancedMeikyoShisuiTrait.EnoughLevel || (EnhancedMeikyoShisuiTrait.EnoughLevel && MeikyoShisuiPvE.Cooldown.WillHaveXChargesGCD(2, 1)) || TsubamegaeshiActionReady)
-			&& HasHostilesInRange && (!HasFugetsuAndFuka || (isTargetBoss && isTargetDying) || (CurrentTarget?.HasStatus(true, StatusID.Higanbana) ?? false) && !(CurrentTarget?.WillStatusEndGCD(HiganbanaPvE.Config.StatusRefreshGcdCount, 0, true, StatusID.Higanbana) ?? false)))
+			&& HasHostilesInRange && (!HasFugetsuAndFuka || (isTargetBoss && isTargetDying) || higanbanaSettled))
 		{
 			if ((!EnhancedHissatsuTrait.EnoughLevel && SenCount == 0 && !TsubamegaeshiActionReady) || !HasFugetsuAndFuka)
 			{
 				return true;
 			}
 
-			if (!HasFugetsuAndFuka || TsubamegaeshiActionReady || IsLastAction(false, TendoKaeshiSetsugekkaPvE))
+			if (!HasFugetsuAndFuka || TsubamegaeshiActionReady || IsLastAction(false, TendoKaeshiSetsugekkaPvE, TendoKaeshiGokenPvE))
 			{
 				return true;
 			}
@@ -130,7 +134,7 @@ public sealed class SAM_Reborn : SamuraiRotation
 			return true;
 		}
 
-		if ((MeleeMeditationcheck || IkishotenPvE.Cooldown.RecastTimeElapsed < 30) && !HasZanshinReady && !HasOgiNamikiri)
+		if ((MeleeMeditationcheck || IkishotenPvE.Cooldown.RecastTimeElapsed < 30) && !HasZanshinReady)
 		{
 			if (ShohaPvE.CanUse(out act))
 			{
@@ -205,11 +209,16 @@ public sealed class SAM_Reborn : SamuraiRotation
 
 		if (NumberOfHostilesInRange >= 3)
 		{
+			if (TendoKaeshiSetsugekkaPvE.CanUse(out act) || KaeshiSetsugekkaPvE.CanUse(out act))
+			{
+				return true;
+			}
+
 			switch (STtoAOE)
 			{
 				case STtoAOEStrategy.Hagakure:
 				default:
-				if (MidareSetsugekkaPvE.CanUse(out _) && HagakurePvE.CanUse(out act))
+				if (TendoSetsugekkaPvE.CanUse(out act) || (MidareSetsugekkaPvE.CanUse(out _) && HagakurePvE.CanUse(out act)))
 				{
 					return true;
 				}
@@ -306,12 +315,12 @@ public sealed class SAM_Reborn : SamuraiRotation
 				return true;
 			}
 
-			if (!HasFugetsu && MangetsuPvE.CanUse(out act))
+			if (!HasFugetsu && MangetsuPvE.CanUse(out act, skipComboCheck: HasMeikyoShisui && !HasGetsu))
 			{
 				return true;
 			}
 
-			if (!HasFuka && OkaPvE.CanUse(out act))
+			if (!HasFuka && OkaPvE.CanUse(out act, skipComboCheck: HasMeikyoShisui && !HasKa))
 			{
 				return true;
 			}

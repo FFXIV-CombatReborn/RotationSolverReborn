@@ -502,7 +502,7 @@ public sealed class SCH_Reborn : ScholarRotation
 			}
 		}
 
-		if ((ShouldDissipate && DissipationPvE.EnoughLevel && DissipationPvE.Cooldown.WillHaveOneChargeGCD(2) && DissipationPvE.IsEnabled) || AetherflowPvE.Cooldown.WillHaveOneChargeGCD(2))
+		if ((ShouldDissipate && DissipationPvE.EnoughLevel && DissipationPvE.Cooldown.WillHaveOneChargeGCD(2) && DissipationPvE.IsEnabled && Target.HasStatus(true, StatusID.ChainStratagem)) || AetherflowPvE.Cooldown.WillHaveOneChargeGCD(2))
 		{
 			if (EnergyDrainPvE.CanUse(out act, usedUp: true))
 			{

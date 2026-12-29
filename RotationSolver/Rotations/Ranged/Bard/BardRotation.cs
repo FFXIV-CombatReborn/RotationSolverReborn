@@ -219,7 +219,7 @@ public partial class BardRotation
 
 	static partial void ModifyWideVolleyPvE(ref ActionSetting setting)
 	{
-		setting.StatusNeed = [StatusID.HawksEye_3861];
+		setting.StatusNeed = [StatusID.HawksEye_3861, StatusID.Barrage];
 		setting.CreateConfig = () => new ActionConfig()
 		{
 			AoeCount = 3,

@@ -149,7 +149,7 @@ public sealed class AST_Reborn : AstrologianRotation
 			}
 		}
 
-		if (nextGCD.IsTheSameTo(false, HeliosConjunctionPvE, HeliosPvE))
+		if (nextGCD.IsTheSameTo(false, HeliosConjunctionPvE, AspectedHeliosPvE, HeliosPvE))
 		{
 			if (PartyMembersAverHP < HoroscopeHeal && HoroscopePvE.CanUse(out act))
 			{
@@ -404,7 +404,7 @@ public sealed class AST_Reborn : AstrologianRotation
 			return true;
 		}
 
-		if (IsBurst && !IsMoving && InCombat && DivinationPvE.CanUse(out act))
+		if (IsBurst && InCombat && DivinationPvE.CanUse(out act))
 		{
 			return true;
 		}
@@ -469,9 +469,17 @@ public sealed class AST_Reborn : AstrologianRotation
 			return base.DefenseAreaGCD(out act);
 		}
 
-		if ((NeutralSectPvE.CanUse(out _) || HasNeutralSect || IsLastAbility(false, NeutralSectPvE)) && HeliosConjunctionPvE.CanUse(out act, skipStatusProvideCheck: true))
+		if (NeutralSectPvE.CanUse(out _) || HasNeutralSect || IsLastAbility(false, NeutralSectPvE))
 		{
-			return true;
+			if (HeliosConjunctionPvE.CanUse(out act, skipStatusProvideCheck: true))
+			{
+				return true;
+			}
+
+			if (!HeliosConjunctionPvE.EnoughLevel && AspectedHeliosPvE.CanUse(out act, skipStatusProvideCheck: true, skipAoeCheck: true))
+			{
+				return true;
+			}
 		}
 
 		if ((MultiHitRestrict && IsCastingMultiHit) || !MultiHitRestrict)
