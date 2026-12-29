@@ -101,7 +101,7 @@ public partial class SamuraiRotation
 	/// <summary>
 	/// 
 	/// </summary>
-	public static bool HasOgiNamikiri => StatusHelper.PlayerHasStatus(true, StatusID.OgiNamikiri);
+	public static bool HasOgiNamikiri => StatusHelper.PlayerHasStatus(true, StatusID.OgiNamikiriReady);
 
 	/// <summary>
 	/// 

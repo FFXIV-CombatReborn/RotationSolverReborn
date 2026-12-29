@@ -198,6 +198,10 @@ public sealed class NIN_Reborn : NinjaRotation
 			{
 				_sawActiveNinjutsu = true;
 			}
+			else if (_ninActionAim == DotonPvE && HasDoton && !IsExecutingMudra && !WaitingForActionUpdate)
+			{
+				ClearNinjutsu();
+			}
 		}
 
 		if (IsInCountdown)
@@ -331,7 +335,7 @@ public sealed class NIN_Reborn : NinjaRotation
 		}
 
 		// Special handling if within Trick Attack's effective window:
-		if (InTrickAttack)
+		if (InTrickAttack || !TrickAction.IsEnabled || !CanPrepare(SuitonPvE) || !CanPrepare(JinPvE))
 		{
 			// If Dream Within A Dream is not yet available, checks if Assassinate can be used.
 			if (DreamWithinADreamPvE.CanUse(out act))
@@ -348,7 +352,7 @@ public sealed class NIN_Reborn : NinjaRotation
 		// - Not in the Mug's effective window or within Trick Attack's window
 		// - Certain cooldown conditions are met, or specific statuses are active.
 		if ((!InMug || InTrickAttack)
-			&& (!BunshinPvE.Cooldown.WillHaveOneCharge(10) || HasPhantomKamaitachi || MugPvE.Cooldown.WillHaveOneCharge(2)))
+			&& (!BunshinPvE.EnoughLevel || !BunshinPvE.Cooldown.WillHaveOneCharge(10) || HasPhantomKamaitachi || MugPvE.Cooldown.WillHaveOneCharge(2)))
 		{
 			if (HellfrogMediumPvE.CanUse(out act, skipAoeCheck: !BhavacakraPvE.EnoughLevel))
 			{
@@ -366,7 +370,7 @@ public sealed class NIN_Reborn : NinjaRotation
 			}
 		}
 
-		if (Ninki == 100)
+		if (Ninki >= 90)
 		{
 			if (HellfrogMediumPvE.CanUse(out act, skipAoeCheck: !BhavacakraPvE.EnoughLevel))
 			{

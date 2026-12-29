@@ -55,7 +55,7 @@ public sealed class BRD_Reborn : BardRotation
 	private float MAGERemainTime => 45 - MAGETime;
 	private float ARMYRemainTime => 45 - ARMYTime;
 
-	private bool InBurstStatus => (!BattleVoicePvE.EnoughLevel && HasRagingStrikes)
+	private bool InBurstStatus => (!BattleVoicePvE.Info.EnoughLevelAndQuest() && HasRagingStrikes)
 		|| (BattleVoicePvE.EnoughLevel && !RadiantFinalePvE.EnoughLevel && HasRagingStrikes && HasBattleVoice)
 		|| (MinstrelsCodaTrait.EnoughLevel && HasRagingStrikes && HasRadiantFinale && HasBattleVoice);
 
@@ -91,7 +91,7 @@ public sealed class BRD_Reborn : BardRotation
 		}
 		else if (!RagingStrikesPvE.EnoughLevel || HasRagingStrikes)
 		{
-			if (((EmpyrealArrowPvE.Cooldown.IsCoolingDown && !EmpyrealArrowPvE.Cooldown.WillHaveOneChargeGCD(1)) || !EmpyrealArrowPvE.EnoughLevel) && Repertoire != 3)
+			if (((EmpyrealArrowPvE.Cooldown.IsCoolingDown && !EmpyrealArrowPvE.Cooldown.WillHaveOneChargeGCD(1)) || !EmpyrealArrowPvE.Info.EnoughLevelAndQuest()) && Repertoire != 3)
 			{
 				if (!StatusHelper.PlayerHasStatus(true, StatusID.HawksEye_3861) && BarragePvE.CanUse(out act))
 				{
@@ -282,11 +282,11 @@ public sealed class BRD_Reborn : BardRotation
 			return true;
 		}
 
-		if (IsBurst && Song != Song.None && MagesBalladPvE.EnoughLevel)
+		if (IsBurst && Song != Song.None && MagesBalladPvE.Info.EnoughLevelAndQuest())
 		{
 			if (((!RadiantFinalePvE.EnoughLevel && !RagingStrikesPvE.Cooldown.IsCoolingDown)
 					|| (RadiantFinalePvE.EnoughLevel && !RadiantFinalePvE.Cooldown.IsCoolingDown && RagingStrikesPvE.EnoughLevel && (!RagingStrikesPvE.Cooldown.IsCoolingDown || RagingStrikesPvE.Cooldown.WillHaveOneCharge(BuffAlignment))))
-					&& ((CurrentTarget?.HasStatus(true, StatusID.Windbite, StatusID.Stormbite) == true && CurrentTarget?.HasStatus(true, StatusID.VenomousBite, StatusID.CausticBite) == true) || DOTBarrage) && BattleVoicePvE.CanUse(out act))
+					&& DotsReadyForBurst && BattleVoicePvE.CanUse(out act))
 			{
 				return true;
 			}
@@ -298,20 +298,20 @@ public sealed class BRD_Reborn : BardRotation
 
 			if (((RadiantFinalePvE.EnoughLevel && HasRadiantFinale && HasBattleVoice)
 				|| (!RadiantFinalePvE.EnoughLevel && BattleVoicePvE.EnoughLevel && HasBattleVoice)
-				|| (!RadiantFinalePvE.EnoughLevel && !BattleVoicePvE.EnoughLevel))
+				|| (!RadiantFinalePvE.EnoughLevel && !BattleVoicePvE.Info.EnoughLevelAndQuest()))
 				&& RagingStrikesPvE.CanUse(out act))
 			{
 				return true;
 			}
 		}
-		else if (!MagesBalladPvE.EnoughLevel)
+		else if (!MagesBalladPvE.Info.EnoughLevelAndQuest())
 		{
 			if (!StraightShotPvE.EnoughLevel && RagingStrikesPvE.CanUse(out act))
 			{
 				return true;
 			}
 
-			if (nextGCD.IsTheSameTo(true, StraightShotPvE) && RagingStrikesPvE.CanUse(out act))
+			if (nextGCD.IsTheSameTo(true, StraightShotPvE, WideVolleyPvE, QuickNockPvE) && RagingStrikesPvE.CanUse(out act))
 			{
 				return true;
 			}
@@ -322,7 +322,8 @@ public sealed class BRD_Reborn : BardRotation
 			return base.AttackAbility(nextGCD, out act);
 		}
 
-		if (RagingStrikesPvE.Cooldown.IsCoolingDown && !RagingStrikesPvE.Cooldown.WillHaveOneCharge(15) && Song != Song.None && EmpyrealArrowPvE.CanUse(out act))
+		var holdEmpyrealArrow = IsBurst && RagingStrikesPvE.IsEnabled && (!RagingStrikesPvE.Cooldown.IsCoolingDown || RagingStrikesPvE.Cooldown.WillHaveOneCharge(3));
+		if (!holdEmpyrealArrow && Song != Song.None && EmpyrealArrowPvE.CanUse(out act))
 		{
 			return true;
 		}
@@ -560,6 +561,12 @@ public sealed class BRD_Reborn : BardRotation
 	#endregion
 
 	#region Extra Methods
+	private bool DotsReadyForBurst => DOTBarrage
+		|| (DOTBoss && CurrentTarget?.IsBossFromIcon() != true)
+		|| (CurrentTarget?.HasStatus(true, StatusID.Windbite, StatusID.Stormbite) == true && CurrentTarget?.HasStatus(true, StatusID.VenomousBite, StatusID.CausticBite) == true)
+		|| QuickNockPvE.CanUse(out _, skipStatusProvideCheck: true)
+		|| LadonsbitePvE.CanUse(out _, skipStatusProvideCheck: true);
+
 	private bool CanUseApexArrow(out IAction act)
 	{
 		if (!ApexArrowPvE.CanUse(out act))
@@ -577,7 +584,8 @@ public sealed class BRD_Reborn : BardRotation
 			return true;
 		}
 
-		if (CurrentTarget?.WillStatusEndGCD(1, 1, true, StatusID.Windbite, StatusID.Stormbite, StatusID.VenomousBite, StatusID.CausticBite) ?? false)
+		if (CurrentTarget?.HasStatus(true, StatusID.Windbite, StatusID.Stormbite, StatusID.VenomousBite, StatusID.CausticBite) == true
+			&& CurrentTarget.WillStatusEndGCD(1, 1, true, StatusID.Windbite, StatusID.Stormbite, StatusID.VenomousBite, StatusID.CausticBite))
 		{
 			return false;
 		}

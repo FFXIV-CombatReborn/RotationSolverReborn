@@ -481,7 +481,7 @@ public sealed class RPR_Reborn : ReaperRotation
 					}
 					else
 					{
-						if (ShadowOfDeathPvE.CanUse(out act, skipAoeCheck: IsMoving))
+						if (ShadowOfDeathPvE.CanUse(out act, skipStatusProvideCheck: IsMoving))
 						{
 							return true;
 						}

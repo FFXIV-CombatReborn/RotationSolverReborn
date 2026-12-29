@@ -105,9 +105,13 @@ public sealed class WHM_Reborn : WhiteMageRotation
 	#region oGCD Logic
 	protected override bool EmergencyAbility(IAction nextGCD, out IAction? act)
 	{
-		var useLastThinAirCharge = ThinAirLastChargeUsage == ThinAirUsageStrategy.UseAllCharges || (ThinAirLastChargeUsage == ThinAirUsageStrategy.ReserveLastChargeForRaise && nextGCD == RaisePvE);
-		if (((nextGCD is IBaseAction action && action.Info.MPNeed >= ThinAirNeed && IActionHelper.IsLastActionGCD()) || ((MergedStatus.HasFlag(AutoStatus.Raise) || (nextGCD == RaisePvE)) && IActionHelper.IsLastActionGCD())) &&
-			ThinAirPvE.CanUse(out act, usedUp: useLastThinAirCharge))
+		var raiseNext = nextGCD == RaisePvE
+			|| (MergedStatus.HasFlag(AutoStatus.Raise)
+				&& (nextGCD == SwiftcastPvE || (CurrentMp < RaiseMPMinimum && (HasSwift || !SwiftcastPvE.Cooldown.IsCoolingDown))));
+		var useLastThinAirCharge = ThinAirLastChargeUsage == ThinAirUsageStrategy.UseAllCharges || (ThinAirLastChargeUsage == ThinAirUsageStrategy.ReserveLastChargeForRaise && raiseNext);
+		if (IActionHelper.IsLastActionGCD()
+			&& (raiseNext || (nextGCD is IBaseAction action && action.Info.MPNeed >= ThinAirNeed))
+			&& ThinAirPvE.CanUse(out act, usedUp: useLastThinAirCharge))
 		{
 			return true;
 		}

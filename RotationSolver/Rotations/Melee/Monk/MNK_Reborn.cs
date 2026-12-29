@@ -106,7 +106,7 @@ public sealed class MNK_Reborn : MonkRotation
 		// opener 2nd burst
 		if (AutoPB_Boss
 			&& HasRiddleOfFire && InBrotherhood
-			&& IsLastGCD(true, DragonKickPvE, LeapingOpoPvE, BootshinePvE) // PB must follow an Opo
+			&& IsLastGCDOpo // PB must follow an Opo
 			&& !HasFormlessFist && !HasFiresRumination && !HasWindsRumination)
 		{
 			if (PerfectBalancePvE.CanUse(out act, usedUp: true))
@@ -119,7 +119,7 @@ public sealed class MNK_Reborn : MonkRotation
 		if (AutoPB_Boss
 			&& HasRiddleOfFire
 			&& !PerfectBalancePvE.Cooldown.JustUsedAfter(20)
-			&& IsLastGCD(true, DragonKickPvE, LeapingOpoPvE, BootshinePvE)) // PB must follow an Opo 
+			&& IsLastGCDOpo) // PB must follow an Opo 
 		{
 			if (PerfectBalancePvE.CanUse(out act, usedUp: true))
 			{
@@ -131,7 +131,7 @@ public sealed class MNK_Reborn : MonkRotation
 		if (AutoPB_Boss
 			&& !HasRiddleOfFire
 			&& RiddleOfFirePvE.Cooldown.WillHaveOneChargeGCD(3) && BrotherhoodPvE.Cooldown.WillHaveOneCharge(3)
-			&& IsLastGCD(true, DragonKickPvE, LeapingOpoPvE, BootshinePvE)) // PB must follow an Opo 
+			&& IsLastGCDOpo) // PB must follow an Opo 
 		{
 			if (PerfectBalancePvE.CanUse(out act, usedUp: true))
 			{
@@ -239,31 +239,10 @@ public sealed class MNK_Reborn : MonkRotation
 			}
 		}
 
-		if (InBrotherhood)
+		// 'If you are not in brotherhood and brotherhood is about to be available, hold for burst.'
+		if ((InBrotherhood || !BrotherhoodPvE.Cooldown.IsCoolingDown || !BrotherhoodPvE.Cooldown.WillHaveOneChargeGCD(1)) && SpendChakra(out act))
 		{
-			// 'If you are not high enough level for brotherhood, use it.'
-			if (TheForbiddenChakraPvE.CanUse(out act))
-			{
-				return true;
-			}
-			// 'If you are not high enough level for TheForbiddenChakra, use immediately at 5 chakra.'
-			if (!TheForbiddenChakraPvE.Info.EnoughLevelAndQuest() && SteelPeakPvE.CanUse(out act))
-			{
-				return true;
-			}
-		}
-		else if (!BrotherhoodPvE.Cooldown.IsCoolingDown || !BrotherhoodPvE.Cooldown.WillHaveOneChargeGCD(1))
-		{
-			// 'If you are not in brotherhood and brotherhood is about to be available, hold for burst.'
-			if (TheForbiddenChakraPvE.CanUse(out act))
-			{
-				return true;
-			}
-			// 'If you are not high enough level for TheForbiddenChakra, use immediately at 5 chakra.'
-			if (!TheForbiddenChakraPvE.Info.EnoughLevelAndQuest() && SteelPeakPvE.CanUse(out act))
-			{
-				return true;
-			}
+			return true;
 		}
 
 		// use bh when bh and rof are ready (opener) or ask bh to wait for rof's cd to be close and then use bh
@@ -285,17 +264,30 @@ public sealed class MNK_Reborn : MonkRotation
 			return true; // Riddle Of Wind
 		}
 
-		if (EnlightenmentPvE.CanUse(out act, skipAoeCheck: HowlingSingle2))
-		{
-			return true;
-		}
-
-		if (HowlingFistPvE.CanUse(out act, skipAoeCheck: HowlingSingle2))
-		{
-			return true;
-		}
-
 		return base.AttackAbility(nextGCD, out act);
+	}
+
+	private bool IsLastGCDOpo => IsLastGCD(true, DragonKickPvE, LeapingOpoPvE, BootshinePvE, ArmOfTheDestroyerPvE);
+
+	private bool SpendChakra(out IAction? act)
+	{
+		if (EnlightenmentPvE.CanUse(out act))
+		{
+			return true;
+		}
+
+		if (!EnlightenmentPvE.EnoughLevel && HowlingFistPvE.CanUse(out act)
+			&& (!TheForbiddenChakraPvE.Info.EnoughLevelAndQuest() || HowlingFistPvE.Target.AffectedTargets.Length >= 5))
+		{
+			return true;
+		}
+
+		if (TheForbiddenChakraPvE.CanUse(out act))
+		{
+			return true;
+		}
+
+		return !TheForbiddenChakraPvE.Info.EnoughLevelAndQuest() && SteelPeakPvE.CanUse(out act);
 	}
 	#endregion
 
@@ -481,7 +473,8 @@ public sealed class MNK_Reborn : MonkRotation
 
 		// 'Because Fire¡¯s Reply grants formless, we have an imposed restriction that we prefer not to use it while under PB, or if we have a formless already.' + 'Cast Fire's Reply after an opo gcd'
 		// need to test and see if IsLastGCD(false, ...) is better
-		if (((!HasPerfectBalance && !HasFormlessFist && IsLastGCD(true, DragonKickPvE, LeapingOpoPvE, BootshinePvE)) || StatusHelper.PlayerWillStatusEnd(5, true, StatusID.FiresRumination)) && FiresReplyPvE.CanUse(out act))
+		var firesReplyEnding = StatusHelper.PlayerWillStatusEnd(5, true, StatusID.FiresRumination);
+		if (((!HasPerfectBalance && !HasFormlessFist && IsLastGCDOpo) || firesReplyEnding) && FiresReplyPvE.CanUse(out act, skipStatusProvideCheck: firesReplyEnding))
 		{
 			return true; // Fires Reply
 		}

@@ -869,8 +869,19 @@ public sealed class SGE_Reborn : SageRotation
 			return true;
 		}
 
-		if (DyskrasiaPvE.CanUse(out act))
+		if (DyskrasiaPvE.CanUse(out var dyskrasia))
 		{
+			if (PhlegmaPvE.CanUse(out act, usedUp: true))
+			{
+				return true;
+			}
+
+			if (DosisIiPvE.EnoughLevel && ToxikonPvE.CanUse(out act))
+			{
+				return true;
+			}
+
+			act = dyskrasia;
 			return true;
 		}
 
@@ -889,7 +900,7 @@ public sealed class SGE_Reborn : SageRotation
 			return true;
 		}
 
-		if (PhlegmaPvE.CanUse(out act, usedUp: IsMoving || PhlegmaPvE.Cooldown.WillHaveXChargesGCD(2, 1)))
+		if (PhlegmaPvE.CanUse(out act, usedUp: IsMoving || HasBuffs || PhlegmaPvE.Cooldown.WillHaveXChargesGCD(2, 1)))
 		{
 			return true;
 		}

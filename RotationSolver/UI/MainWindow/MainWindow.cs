@@ -200,11 +200,11 @@ public partial class MainWindow : M3ShellWindow
 
 	private void DrawResetDialog()
 	{
-		const string title = "Reset RSR Plugin Settings";
+		const string id = "##rsr_reset_settings";
 
 		if (_showResetPopup)
 		{
-			ImGui.OpenPopup(title);
+			M3Dialog.Open(id);
 			_showResetPopup = false;
 			_resetPopupOpen = true;
 		}
@@ -214,48 +214,22 @@ public partial class MainWindow : M3ShellWindow
 			return;
 		}
 
-		ImGui.SetNextWindowSizeConstraints(new Vector2(380, 0) * Scale, new Vector2(520, 400) * Scale);
-
-		using var popup = ImRaii.PopupModal(title, ImGuiWindowFlags.AlwaysAutoResize | ImGuiWindowFlags.NoTitleBar);
-		if (!popup)
+		using var dialog = M3Dialog.Begin(id, UiString.ConfigWindow_Reset_Title.GetDescription(),
+			UiString.ConfigWindow_Reset_Body.GetDescription(), width: 380f);
+		if (!dialog.IsOpen)
 		{
 			_resetPopupOpen = false;
 			return;
 		}
 
-		using (ImRaii.PushFont(M3.HeadlineSmall))
-		{
-			ImGui.TextUnformatted(UiString.ConfigWindow_Reset_Title.GetDescription());
-		}
-
-		ImGui.Dummy(new Vector2(0f, M3.Space2));
-
-		using (ImRaii.PushColor(ImGuiCol.Text, M3.TextColor(M3.Scheme.OnSurfaceVariant)))
-		{
-			ImGui.TextWrapped(UiString.ConfigWindow_Reset_Body.GetDescription());
-		}
-
-		ImGui.Dummy(new Vector2(0f, M3.Space3));
-
-		var cancelLabel = UiString.ConfigWindow_Reset_Cancel.GetDescription();
-		var resetLabel = UiString.ConfigWindow_Reset_Confirm.GetDescription();
-		var resetWidth = M3Widgets.ButtonWidth(FontAwesomeIcon.TrashAlt, resetLabel);
-		var cancelWidth = M3Widgets.ButtonWidth(FontAwesomeIcon.None, cancelLabel);
-
-		ImGui.SetCursorPosX(MathF.Max(ImGui.GetCursorPosX(),
-			ImGui.GetWindowWidth() - ImGui.GetStyle().WindowPadding.X - resetWidth - M3.Space2 - cancelWidth));
-
-		if (M3Widgets.Button("##reset_cancel", cancelLabel, M3ButtonStyle.Text))
-		{
-			ImGui.CloseCurrentPopup();
-		}
-
-		ImGui.SameLine(0f, M3.Space2);
-
-		if (M3Widgets.Button("##reset_confirm", resetLabel, M3ButtonStyle.Danger, FontAwesomeIcon.TrashAlt))
+		var pressed = M3Dialog.Actions(
+		[
+			new M3DialogAction(UiString.ConfigWindow_Reset_Cancel.GetDescription()),
+			new M3DialogAction(UiString.ConfigWindow_Reset_Confirm.GetDescription(), M3ButtonStyle.Danger, FontAwesomeIcon.TrashAlt),
+		]);
+		if (pressed == 1)
 		{
 			ConfigStore.Instance?.ResetAll();
-			ImGui.CloseCurrentPopup();
 		}
 	}
 
