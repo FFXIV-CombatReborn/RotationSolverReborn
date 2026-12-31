@@ -12,6 +12,7 @@ internal static class BMRPlanUpdater
 	private static long _lastPollTimestamp;
 
 	private static readonly HashSet<uint> _queuedActionIds = [];
+	private static bool _hasQueuedActions;
 
 	private static readonly HashSet<uint> _activeActionIds = [];
 
@@ -34,9 +35,19 @@ internal static class BMRPlanUpdater
 		}
 	}
 
-	public static void Reset()
+	private static void DropQueuedActions()
 	{
 		_queuedActionIds.Clear();
+		if (_hasQueuedActions)
+		{
+			_hasQueuedActions = false;
+			DataCenter.RemovePlannedActions();
+		}
+	}
+
+	public static void Reset()
+	{
+		DropQueuedActions();
 		_activeActionIds.Clear();
 		_dirty = true;
 		_clearQueued = false;
@@ -75,7 +86,7 @@ internal static class BMRPlanUpdater
 	{
 		if (!Service.Config.UseBmrPlan)
 		{
-			if (DataCenter.BMRPlannedActions.Count > 0 || _queuedActionIds.Count > 0)
+			if (DataCenter.BMRPlannedActions.Count > 0 || _hasQueuedActions)
 			{
 				DataCenter.ResetBmrPlanData();
 				Reset();
@@ -96,7 +107,7 @@ internal static class BMRPlanUpdater
 		if (_clearQueued)
 		{
 			_clearQueued = false;
-			_queuedActionIds.Clear();
+			DropQueuedActions();
 		}
 
 		var now = Stopwatch.GetTimestamp();
@@ -171,7 +182,8 @@ internal static class BMRPlanUpdater
 			}
 
 			_ = _queuedActionIds.Add(planned.ActionId);
-			DataCenter.AddCommandAction(matchingAction, windowEndIn);
+			DataCenter.AddCommandAction(matchingAction, windowEndIn, fromPlan: true);
+			_hasQueuedActions = true;
 			PluginLog.Debug($"[BMRPlanUpdater] Queued BMR planned action: {matchingAction.Name} (ActionId: {planned.ActionId}) for {windowEndIn:F1}s");
 		}
 	}

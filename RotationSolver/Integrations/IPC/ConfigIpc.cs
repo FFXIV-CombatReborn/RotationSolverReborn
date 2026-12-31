@@ -1,3 +1,4 @@
+using ECommons.DalamudServices;
 using ECommons.EzIpcManager;
 using ECommons.Logging;
 
@@ -21,18 +22,18 @@ internal sealed class ConfigIpc : IDisposable
 		=> ConfigStore.Instance is { } store && ConfigSchema.FindPath(path) is { } setting ? ConfigValues.Format(setting.Get(store.Config)) : null;
 
 	[EzIPC("Config.Set")]
-	public bool Set(string path, string value)
-		=> ConfigStore.Instance is { } store && ConfigSchema.FindPath(path) is { } setting
-		 && ConfigValues.TryParse(setting, value, out var parsed, out _) && store.Set(setting, parsed);
+	public bool Set(string path, string? value)
+		=> value != null && ConfigStore.Instance is { } store && ConfigSchema.FindPath(path) is { } setting
+		 && ConfigValues.TryParse(setting, value, out var parsed, out _) && OnFrameworkThread(() => store.Set(setting, parsed));
 
 	[EzIPC("Config.SetTemporary")]
-	public bool SetTemporary(string owner, string path, string value)
-		=> ConfigStore.Instance is { } store && ConfigSchema.FindPath(path) is { } setting
-		 && ConfigValues.TryParse(setting, value, out var parsed, out _) && store.SetTemporary(owner, setting, parsed);
+	public bool SetTemporary(string owner, string path, string? value)
+		=> value != null && ConfigStore.Instance is { } store && ConfigSchema.FindPath(path) is { } setting
+		 && ConfigValues.TryParse(setting, value, out var parsed, out _) && OnFrameworkThread(() => store.SetTemporary(owner, setting, parsed));
 
 	[EzIPC("Config.ClearTemporary")]
 	public int ClearTemporary(string owner)
-		=> ConfigStore.Instance?.ClearTemporary(owner) ?? 0;
+		=> OnFrameworkThread(() => ConfigStore.Instance?.ClearTemporary(owner) ?? 0);
 
 	[EzIPC("Config.Reset")]
 	public bool Reset(string path)
@@ -42,8 +43,11 @@ internal sealed class ConfigIpc : IDisposable
 			return false;
 		}
 
-		store.Reset(setting);
-		return true;
+		return OnFrameworkThread(() =>
+		{
+			store.Reset(setting);
+			return true;
+		});
 	}
 
 	public void Dispose()
@@ -54,6 +58,9 @@ internal sealed class ConfigIpc : IDisposable
 			token.Dispose();
 		}
 	}
+
+	private static T OnFrameworkThread<T>(Func<T> action)
+		=> Svc.Framework.RunOnFrameworkThread(action).GetAwaiter().GetResult();
 
 	private void OnChanged(string path)
 	{
