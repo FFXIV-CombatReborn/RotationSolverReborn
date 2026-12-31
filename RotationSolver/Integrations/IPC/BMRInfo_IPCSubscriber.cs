@@ -7,7 +7,7 @@ namespace RotationSolver.Integrations.IPC;
 internal static class BMRInfo_IPCSubscriber
 {
 	private static readonly EzIPCDisposalToken[] _disposalTokens =
-		EzIPC.Init(typeof(BMRInfo_IPCSubscriber), "BossMod", SafeWrapper.AnyException);
+		EzIPC.Init(typeof(BMRInfo_IPCSubscriber), "BossModReborn", SafeWrapper.AnyException);
 
 	internal static bool IsEnabled => IPCSubscriber_Common.IsReady("BossModReborn");
 

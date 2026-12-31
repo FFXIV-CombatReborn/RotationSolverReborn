@@ -280,7 +280,7 @@ internal static partial class DataCenter
 		}
 	}
 
-	internal static void AddCommandAction(IAction act, double time, CommandTarget? target = null)
+	internal static void AddCommandAction(IAction act, double time, CommandTarget? target = null, bool fromPlan = false)
 	{
 		lock (_nextActsLock)
 		{
@@ -294,7 +294,12 @@ internal static partial class DataCenter
 				}
 			}
 
-			NextAct newItem = new(act, DateTime.Now.AddSeconds(time), target);
+			var existing = index < 0 ? null : NextActs[index];
+			NextAct newItem = new(act, DateTime.Now.AddSeconds(time), target)
+			{
+				FromPlan = fromPlan,
+				Manual = !fromPlan ? null : existing is { FromPlan: true } ? existing.Manual : existing,
+			};
 			if (index < 0)
 			{
 				NextActs.Add(newItem);
@@ -302,6 +307,33 @@ internal static partial class DataCenter
 			else
 			{
 				NextActs[index] = newItem;
+			}
+
+			NextActs.Sort((a, b) => a.DeadTime.CompareTo(b.DeadTime));
+		}
+	}
+
+	internal static void RemovePlannedActions()
+	{
+		lock (_nextActsLock)
+		{
+			var now = DateTime.Now;
+			for (var i = NextActs.Count - 1; i >= 0; i--)
+			{
+				var next = NextActs[i];
+				if (!next.FromPlan)
+				{
+					continue;
+				}
+
+				if (next.Manual is { } manual && manual.DeadTime >= now)
+				{
+					NextActs[i] = manual;
+				}
+				else
+				{
+					NextActs.RemoveAt(i);
+				}
 			}
 
 			NextActs.Sort((a, b) => a.DeadTime.CompareTo(b.DeadTime));
